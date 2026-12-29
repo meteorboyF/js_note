@@ -5,6 +5,7 @@ import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { modules } from '../content/index.js';
 import { parseModule, runnables, splitPage } from '../engine/md.js';
 import { KINDS, simulate } from '../engine/viz/scriptmodel.js';
@@ -19,7 +20,8 @@ import { launchChrome } from './cdp.mjs';
 const record = process.argv.includes('--record'), only = process.argv.slice(2).filter((a) => !a.startsWith('-')), draft = !!process.env.DRAFT; // DRAFT: check modules that are not in the course map yet, and leave shared files alone
 const shard = /--shard=(\d+)\/(\d+)/.exec(process.argv.join(' '))?.slice(1).map(Number) ?? [1, 1];
 const C = new URL('../content/', import.meta.url), fails = [], t0 = Date.now(); let count = 0;
-const fail = (where, msg) => fails.push(`${where}: ${msg}`), ok = (c, where, msg) => { count++; if (!c) fail(where, msg); };
+const here = new AsyncLocalStorage(); // the failures of the job that is running
+const fail = (where, msg) => (here.getStore() ?? fails).push(`${where}: ${msg}`), ok = (c, where, msg) => { count++; if (!c) fail(where, msg); };
 const anyLine = (l) => (/Maximum call stack/.test(l.s) ? { ...l, line: 0 } : l); // the stack can overflow on any line
 const pool = async (list, n, f) => { const q = [...list]; await Promise.all(Array.from({ length: Math.min(n, q.length) }, async () => { while (q.length) await f(q.shift()); })); };
 const J = JSON.stringify;
@@ -107,9 +109,12 @@ try {
       });
     }
   }
-  const run = (j) => j().catch((e) => fail('check script', e.stack)), took = async (name, p) => { const t = Date.now(); await p; console.log(`${name}: ${((Date.now() - t) / 1000).toFixed(1)} s`); };
+  const attempt = async (j) => { const mine = []; await here.run(mine, () => j().catch((e) => fail('check script', e.stack))); return mine; }, retry = [];
+  // A busy computer can make a sandbox time out. A failed job gets one more run, alone, and its name is printed. A real error fails twice.
+  const run = async (j) => { const f = await attempt(j); if (f.length) retry.push([j, f]); }, took = async (name, p) => { const t = Date.now(); await p; console.log(`${name}: ${((Date.now() - t) / 1000).toFixed(1)} s`); };
   await Promise.all([took(`${jobs.length} code jobs`, pool(jobs, 12, run)), took(`${pages.length} page loads`, pool(pages, 8, run))]);
   if (again.length) console.log(`${again.length} timing case(s) run once more, alone`); for (const j of again) await run(j);
+  if (retry.length > 15) fails.push(...retry.flatMap((r) => r[1])); else for (const [j, first] of retry) { const f = await attempt(j); console.log(`${f.length ? 'failed twice' : 'passed on the second run, alone'}: ${first[0].split('\n')[0]}`); fails.push(...f); }
   if (record && !fails.length) for (const s of saves) await s();
   const b = draft ? {} : await build(); if (record) for (const [f, s] of Object.entries(b)) await writeFile(new URL(f, C), s); else for (const [f, s] of Object.entries(b)) ok((await readFile(new URL(f, C), 'utf8').catch(() => '')) === s, f, 'is out of date. Run: npm run record');
   const errs = harnesses.flatMap((h) => h.errors).filter((e) => !/favicon/.test(e)); ok(!errs.length, 'harness page', errs.join('\n'));

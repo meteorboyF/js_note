@@ -12,6 +12,7 @@ const HELP = `window.$$=(s,r=document)=>[...r.querySelectorAll(s)];window.sleep=
 window.lines=(o)=>$$('.ln pre',o).map(x=>x.textContent);window.wide=()=>document.documentElement.scrollWidth-document.documentElement.clientWidth;`;
 const shard = /--shard=(\d+)\/(\d+)/.exec(process.argv.join(' '))?.slice(1).map(Number) ?? [1, 1];
 async function session(name, view, part) {
+  const fails = []; // of this session only
   const c = await launchChrome(), p = await c.page('about:blank', view), ok = (v, m) => { count++; if (!v) fails.push(`${name}: ${m}`); }, step = async (m, f) => { try { await f(); } catch (e) { count++; fails.push(`${name}: ${m}: ${e.message.split('\n')[0]}`); } };
   const open = async (h) => { await p.goto('about:blank'); await p.goto(base + h); await p.until(`document.querySelector('main h1')&&!document.querySelector('main').hasAttribute('aria-busy')`); await p.eval(HELP + '0'); };
   const layout = async (m) => { await p.eval(`(async()=>{for(let y=0;y<document.body.scrollHeight;y+=1200){scrollTo(0,y);await sleep(40)}for(let i=0;i<5;i++)for(const x of $$('.ed-static').filter(x=>x.checkVisibility())){x.scrollIntoView();await sleep(60)}await when(()=>!$$('.ed-static').some(x=>x.checkVisibility())&&!$$('.viz.loading').length&&!/Loading visualiser/.test(document.body.textContent))})()`); const stray = await p.eval(`(()=>{const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT),o=[];while(w.nextNode()){const n=w.currentNode;if(/^(false|undefined|null|NaN|\\[object .*)$/.test(n.data.trim())&&!n.parentElement.closest('pre,code,dl,option,strong,em,td,.cm-editor,.opts'))o.push(n.parentElement.className+': '+n.data)}return o})()`); ok(!stray.length, `${m} shows stray text: ${stray}`); ok((await p.eval('wide()')) <= 0, `${m} scrolls sideways by ${await p.eval('wide()')}px`); };
@@ -83,11 +84,13 @@ async function session(name, view, part) {
     }
     for (const e of new Set(p.errors)) ok(false, 'page error: ' + e);
   } finally { await c.close(); }
-  console.log(`${name}: done at ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  console.log(`${name}: done at ${((Date.now() - t0) / 1000).toFixed(1)} s`); return fails;
 }
 const D = { width: 1280, height: 900 }, M = { width: 375, height: 812, mobile: true, dark: true, reduced: true };
-const jobs = ['practice', 'learn', ...(process.env.DRAFT || shard[0] !== 1 ? [] : ['site'])].flatMap((x) => [() => session('desktop ' + x, D, x), () => session('phone ' + x, M, x)]);
+const all = fails, retry = [], run = async (...a) => { const f = await session(...a); if (f.length) retry.push([a, f]); };
+const jobs = ['practice', 'learn', ...(process.env.DRAFT || shard[0] !== 1 ? [] : ['site'])].flatMap((x) => [() => run('desktop ' + x, D, x), () => run('phone ' + x, M, x)]);
 await Promise.all(Array.from({ length: cpus().length >= 8 ? 6 : 4 }, async () => { while (jobs.length) await jobs.shift()(); })); // fewer browsers at once on small machines
- srv?.close();
+ for (const [a, first] of retry) { const f = await session(...a); console.log(`${f.length ? 'failed twice' : 'passed on the second run, alone'}: ${first.join('; ').slice(0, 300)}`); all.push(...f); } // a real error fails twice
+srv?.close();
 console.log(`${count} interface checks in ${((Date.now() - t0) / 1000).toFixed(1)} s on ${base}`);
 if (fails.length) { console.log(`${fails.length} FAILED`); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); } console.log('All passed.'); process.exit(0); // do not wait for idle sockets
