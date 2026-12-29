@@ -1,0 +1,574 @@
+{
+ "first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "likes: 1"
+   },
+   {
+    "l": "log",
+    "s": "likes: 2"
+   }
+  ]
+ },
+ "called-now": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "saved"
+   },
+   {
+    "l": "log",
+    "s": "now the click:"
+   }
+  ]
+ },
+ "event-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "click b b"
+   },
+   {
+    "l": "log",
+    "s": "true true false"
+   },
+   {
+    "l": "log",
+    "s": "true true"
+   }
+  ]
+ },
+ "onclick-one": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "onclick 2"
+   },
+   {
+    "l": "log",
+    "s": "listener 1"
+   },
+   {
+    "l": "log",
+    "s": "listener 2"
+   }
+  ]
+ },
+ "phases": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "capturing on card"
+   },
+   {
+    "l": "log",
+    "s": "capturing on row"
+   },
+   {
+    "l": "log",
+    "s": "at target on buy"
+   },
+   {
+    "l": "log",
+    "s": "at target on buy"
+   },
+   {
+    "l": "log",
+    "s": "bubbling on row"
+   },
+   {
+    "l": "log",
+    "s": "bubbling on card"
+   }
+  ]
+ },
+ "targets": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "target: icon"
+   },
+   {
+    "l": "log",
+    "s": "currentTarget: save"
+   },
+   {
+    "l": "log",
+    "s": "this: save"
+   }
+  ]
+ },
+ "late-current": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "null b b"
+   }
+  ]
+ },
+ "no-bubble": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "form hears focusin"
+   },
+   {
+    "l": "log",
+    "s": "form hears click"
+   },
+   {
+    "l": "log",
+    "s": "bubbles: false"
+   }
+  ]
+ },
+ "delegation": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "delete 3"
+   },
+   {
+    "l": "log",
+    "s": "rows left: 2"
+   }
+  ]
+ },
+ "data-action": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "make it bold"
+   },
+   {
+    "l": "log",
+    "s": "clear the text"
+   },
+   {
+    "l": "log",
+    "s": "no action: toString"
+   }
+  ]
+ },
+ "prevent": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "link defaultPrevented: true"
+   },
+   {
+    "l": "log",
+    "s": "check defaultPrevented: true"
+   },
+   {
+    "l": "log",
+    "s": "checked: false"
+   }
+  ]
+ },
+ "return-false": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "stops": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "click 1"
+   },
+   {
+    "l": "log",
+    "s": "  one, second listener"
+   },
+   {
+    "l": "log",
+    "s": "click 2"
+   }
+  ]
+ },
+ "no-stop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "inside: stay open"
+   },
+   {
+    "l": "log",
+    "s": "outside: close"
+   }
+  ]
+ },
+ "once": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "paid"
+   }
+  ]
+ },
+ "passive": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "passive: false"
+   },
+   {
+    "l": "log",
+    "s": "not passive: true"
+   }
+  ]
+ },
+ "remove": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "arrow"
+   },
+   {
+    "l": "log",
+    "s": "hello"
+   },
+   {
+    "l": "log",
+    "s": "--"
+   },
+   {
+    "l": "log",
+    "s": "arrow"
+   },
+   {
+    "l": "log",
+    "s": "hello"
+   },
+   {
+    "l": "log",
+    "s": "--"
+   },
+   {
+    "l": "log",
+    "s": "arrow"
+   }
+  ]
+ },
+ "signal": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "click a"
+   },
+   {
+    "l": "log",
+    "s": "aborted: true"
+   }
+  ]
+ },
+ "handle-event": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "click 1"
+   },
+   {
+    "l": "log",
+    "s": "click 2"
+   }
+  ]
+ },
+ "keys": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "\"z\" KeyY ctrl: false repeat: false"
+   },
+   {
+    "l": "log",
+    "s": "\"Z\" KeyY ctrl: false repeat: false"
+   },
+   {
+    "l": "log",
+    "s": "\"s\" KeyS ctrl: true repeat: false"
+   },
+   {
+    "l": "log",
+    "s": "\" \" Space ctrl: false repeat: false"
+   },
+   {
+    "l": "log",
+    "s": "\"ArrowDown\" ArrowDown ctrl: false repeat: true"
+   },
+   {
+    "l": "log",
+    "s": "text in the field: \"\""
+   }
+  ]
+ },
+ "composing": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "send: ni hao"
+   }
+  ]
+ },
+ "drag": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "50px 25px"
+   }
+  ]
+ },
+ "custom": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "shop heard: 7 2"
+   },
+   {
+    "l": "log",
+    "s": "done"
+   }
+  ]
+ },
+ "cancelable": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "allowed: false in page: true"
+   },
+   {
+    "l": "log",
+    "s": "allowed: true in page: false"
+   }
+  ]
+ },
+ "sync": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 before"
+   },
+   {
+    "l": "log",
+    "s": "2 listener"
+   },
+   {
+    "l": "log",
+    "s": "3 after"
+   }
+  ]
+ },
+ "listener-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught Error: broken",
+    "line": 2
+   },
+   {
+    "l": "log",
+    "s": "second listener"
+   },
+   {
+    "l": "log",
+    "s": "nothing to catch"
+   }
+  ]
+ },
+ "event-target": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "size: 120"
+   }
+  ]
+ },
+ "order-same": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "log",
+    "s": "B"
+   },
+   {
+    "l": "log",
+    "s": "C"
+   }
+  ]
+ },
+ "bubble-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "button"
+   },
+   {
+    "l": "log",
+    "s": "div"
+   }
+  ]
+ },
+ "capture-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "down"
+   },
+   {
+    "l": "log",
+    "s": "button"
+   },
+   {
+    "l": "log",
+    "s": "up"
+   }
+  ]
+ },
+ "which-target": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "i u l"
+   }
+  ]
+ },
+ "stop-same": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "stop-capture": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "down"
+   }
+  ]
+ },
+ "remove-arrow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "f"
+   },
+   {
+    "l": "log",
+    "s": "f"
+   },
+   {
+    "l": "log",
+    "s": "f"
+   }
+  ]
+ },
+ "added-twice": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "prevent-check": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "custom-bubble": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "down 1"
+   },
+   {
+    "l": "log",
+    "s": "down 2"
+   },
+   {
+    "l": "log",
+    "s": "up 2"
+   }
+  ]
+ },
+ "removed-path": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "div hears it false false"
+   }
+  ]
+ },
+ "return-value": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ }
+}
