@@ -1,0 +1,640 @@
+{
+ "async-returns": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true object"
+   },
+   {
+    "l": "log",
+    "s": "7"
+   }
+  ]
+ },
+ "await-basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "loading"
+   },
+   {
+    "l": "log",
+    "s": "this line does not wait"
+   },
+   {
+    "l": "log",
+    "s": "user: Ada"
+   }
+  ]
+ },
+ "async-forms": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "store: item 3"
+   }
+  ]
+ },
+ "await-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 before the call"
+   },
+   {
+    "l": "log",
+    "s": "2 inside, before await"
+   },
+   {
+    "l": "log",
+    "s": "3 after the call"
+   },
+   {
+    "l": "log",
+    "s": "4 inside, after await"
+   }
+  ]
+ },
+ "async-blocks": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the caller was blocked: true"
+   }
+  ]
+ },
+ "same-as-then": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "then: 11"
+   },
+   {
+    "l": "log",
+    "s": "await: 11"
+   }
+  ]
+ },
+ "generator-runner": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "result: 6"
+   }
+  ]
+ },
+ "try-await": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "DATA OF /HOME"
+   },
+   {
+    "l": "log",
+    "s": "hide the spinner"
+   },
+   {
+    "l": "log",
+    "s": "could not show it: 404 /broken"
+   },
+   {
+    "l": "log",
+    "s": "hide the spinner"
+   }
+  ]
+ },
+ "missing-await": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "looks fine"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught (in promise) Error: lost",
+    "line": 2
+   }
+  ]
+ },
+ "promise-truthy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "without await: access granted"
+   },
+   {
+    "l": "log",
+    "s": "with await: access denied"
+   }
+  ]
+ },
+ "catch-top": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada's profile"
+   },
+   {
+    "l": "log",
+    "s": "Sorry: no id"
+   }
+  ]
+ },
+ "inline-catch": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "theme: light"
+   }
+  ]
+ },
+ "return-await": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "rejected: no data"
+   },
+   {
+    "l": "log",
+    "s": "default"
+   }
+  ]
+ },
+ "return-finally": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "plain: connection closed"
+   },
+   {
+    "l": "log",
+    "s": "work done"
+   },
+   {
+    "l": "log",
+    "s": "work done"
+   },
+   {
+    "l": "log",
+    "s": "awaited: connection closed"
+   }
+  ]
+ },
+ "return-ticks": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "return await p"
+   },
+   {
+    "l": "log",
+    "s": "return p"
+   }
+  ]
+ },
+ "async-stack": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "plain: false"
+   },
+   {
+    "l": "log",
+    "s": "await: true"
+   }
+  ]
+ },
+ "sequential": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'user', 'posts', 'ads' ] at the same time: 1"
+   },
+   {
+    "l": "log",
+    "s": "[ 'user', 'posts', 'ads' ] at the same time: 3"
+   }
+  ]
+ },
+ "start-then-await": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught (in promise) Error: too early",
+    "line": 3
+   },
+   {
+    "l": "log",
+    "s": "slow"
+   },
+   {
+    "l": "log",
+    "s": "caught: too early"
+   }
+  ]
+ },
+ "mixed": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ '/posts/7 ok', '/friends/7 ok' ] [ '/me', '/posts/7', '/friends/7' ]"
+   }
+  ]
+ },
+ "loop-sequential": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start a"
+   },
+   {
+    "l": "log",
+    "s": "end a"
+   },
+   {
+    "l": "log",
+    "s": "start b"
+   },
+   {
+    "l": "log",
+    "s": "end b"
+   },
+   {
+    "l": "log",
+    "s": "all saved"
+   }
+  ]
+ },
+ "loop-concurrent": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start a"
+   },
+   {
+    "l": "log",
+    "s": "start b"
+   },
+   {
+    "l": "log",
+    "s": "end a"
+   },
+   {
+    "l": "log",
+    "s": "end b"
+   },
+   {
+    "l": "log",
+    "s": "all saved"
+   }
+  ]
+ },
+ "foreach-async": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "all saved?"
+   },
+   {
+    "l": "log",
+    "s": "saved a"
+   },
+   {
+    "l": "log",
+    "s": "saved b"
+   }
+  ]
+ },
+ "filter-async": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 2, 3, 4 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 2, 4 ]"
+   }
+  ]
+ },
+ "pool": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 4, 9, 16, 25 ] at most: 2"
+   }
+  ]
+ },
+ "lost-update": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "wrong: 2"
+   },
+   {
+    "l": "log",
+    "s": "right: 3"
+   }
+  ]
+ },
+ "stale": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "unsafe: results for a"
+   },
+   {
+    "l": "log",
+    "s": "safe: results for ab"
+   }
+  ]
+ },
+ "async-executor": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught (in promise) Error: inside the executor",
+    "line": 3
+   },
+   {
+    "l": "log",
+    "s": "p is pending"
+   }
+  ]
+ },
+ "event-async": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "disabled while saving: true"
+   },
+   {
+    "l": "log",
+    "s": "Error: server is down / disabled: true"
+   }
+  ]
+ },
+ "top-level": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "en"
+   }
+  ]
+ },
+ "await-syntax": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: await is only valid in async functions and the top level bodies of modules",
+    "line": 2
+   }
+  ]
+ },
+ "return-type": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "order-1": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a"
+   },
+   {
+    "l": "log",
+    "s": "c"
+   },
+   {
+    "l": "log",
+    "s": "b"
+   }
+  ]
+ },
+ "no-await-inside": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "caught": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "B no"
+   },
+   {
+    "l": "log",
+    "s": "C"
+   }
+  ]
+ },
+ "truthy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "yes"
+   },
+   {
+    "l": "log",
+    "s": "no"
+   }
+  ]
+ },
+ "foreach": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "done"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "two-functions": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "x 1"
+   },
+   {
+    "l": "log",
+    "s": "y 1"
+   },
+   {
+    "l": "log",
+    "s": "end"
+   },
+   {
+    "l": "log",
+    "s": "x 2"
+   },
+   {
+    "l": "log",
+    "s": "y 2"
+   }
+  ]
+ },
+ "with-timer": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start"
+   },
+   {
+    "l": "log",
+    "s": "end"
+   },
+   {
+    "l": "log",
+    "s": "after await"
+   },
+   {
+    "l": "log",
+    "s": "then"
+   },
+   {
+    "l": "log",
+    "s": "timer"
+   }
+  ]
+ },
+ "return-try": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "rejected x"
+   }
+  ]
+ },
+ "plus-await": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "11"
+   }
+  ]
+ },
+ "start-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start a"
+   },
+   {
+    "l": "log",
+    "s": "start b"
+   },
+   {
+    "l": "log",
+    "s": "end a"
+   },
+   {
+    "l": "log",
+    "s": "end b"
+   },
+   {
+    "l": "log",
+    "s": "sum"
+   }
+  ]
+ },
+ "full-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "script start"
+   },
+   {
+    "l": "log",
+    "s": "a1 start"
+   },
+   {
+    "l": "log",
+    "s": "a2"
+   },
+   {
+    "l": "log",
+    "s": "p1"
+   },
+   {
+    "l": "log",
+    "s": "script end"
+   },
+   {
+    "l": "log",
+    "s": "a1 end"
+   },
+   {
+    "l": "log",
+    "s": "then"
+   },
+   {
+    "l": "log",
+    "s": "timeout"
+   }
+  ]
+ }
+}
