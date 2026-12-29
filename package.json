@@ -1,0 +1,12 @@
+{
+  "name": "js_note",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs 8080",
+    "record": "node tools/build.mjs && node tools/check.mjs --record",
+    "check": "node tools/check.mjs",
+    "check:ui": "node tools/ui-check.mjs",
+    "check:firefox": "node tools/firefox.mjs"
+  }
+}

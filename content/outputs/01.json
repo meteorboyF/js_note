@@ -1,0 +1,508 @@
+{
+ "hello": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Hello, JavaScript!"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   },
+   {
+    "l": "log",
+    "s": "2 + 3 is 5"
+   }
+  ]
+ },
+ "comments": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "one"
+   },
+   {
+    "l": "log",
+    "s": "three"
+   }
+  ]
+ },
+ "console-tools": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "warn",
+    "s": "Careful: this is a warning"
+   },
+   {
+    "l": "error",
+    "s": "This is an error message"
+   },
+   {
+    "l": "log",
+    "s": "┌─────────┬─────────┬───────┐\n│ (index) │ name    │ score │\n├─────────┼─────────┼───────┤\n│ 0       │ 'Ada'   │ 91    │\n│ 1       │ 'Linus' │ 78    │\n└─────────┴─────────┴───────┘"
+   },
+   {
+    "l": "log",
+    "s": "Order 17"
+   },
+   {
+    "l": "log",
+    "s": "  2 x tea"
+   },
+   {
+    "l": "log",
+    "s": "  1 x cake"
+   },
+   {
+    "l": "error",
+    "s": "Assertion failed: 1 is not greater than 2"
+   }
+  ]
+ },
+ "error-continues": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "error",
+    "s": "Something looks wrong"
+   },
+   {
+    "l": "log",
+    "s": "still running"
+   }
+  ]
+ },
+ "label-logs": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "42 3"
+   },
+   {
+    "l": "log",
+    "s": "{ total: 42, count: 3 }"
+   }
+  ]
+ },
+ "five-minutes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Hello, Dhaka"
+   },
+   {
+    "l": "log",
+    "s": "i is 0"
+   },
+   {
+    "l": "log",
+    "s": "i is 1"
+   },
+   {
+    "l": "log",
+    "s": "i is 2"
+   },
+   {
+    "l": "log",
+    "s": "red 2 Ada"
+   }
+  ]
+ },
+ "asi-return": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "value"
+   }
+  ]
+ },
+ "asi-bracket": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of undefined (reading 'forEach')",
+    "line": 2
+   }
+  ]
+ },
+ "node-globals": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "object"
+   },
+   {
+    "l": "log",
+    "s": "object"
+   }
+  ]
+ },
+ "browser-globals": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "object"
+   },
+   {
+    "l": "log",
+    "s": "object"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "object"
+   }
+  ]
+ },
+ "missing-document": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "before"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: document is not defined",
+    "line": 2
+   }
+  ]
+ },
+ "script-basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "title changed"
+   }
+  ]
+ },
+ "script-too-early": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot set properties of null (setting 'textContent')",
+    "html": 2
+   }
+  ]
+ },
+ "src-and-inline": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "code from app.js"
+   }
+  ]
+ },
+ "defer-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "inline script"
+   },
+   {
+    "l": "log",
+    "s": "deferred script"
+   },
+   {
+    "l": "log",
+    "s": "I am below the script tag."
+   }
+  ]
+ },
+ "defer-inline": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "I said defer!"
+   },
+   {
+    "l": "log",
+    "s": "second script"
+   }
+  ]
+ },
+ "module-scope": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "classic script runs first"
+   },
+   {
+    "l": "log",
+    "s": "module sees shared: from classic"
+   },
+   {
+    "l": "log",
+    "s": "other module sees secret: undefined"
+   }
+  ]
+ },
+ "read-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of undefined (reading 'length')",
+    "line": 2
+   }
+  ]
+ },
+ "syntax-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: Unexpected token ';'",
+    "line": 2
+   }
+  ]
+ },
+ "runtime-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "line 1 is fine"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: notDefined is not defined",
+    "line": 2
+   }
+  ]
+ },
+ "separate-scripts": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "script 1 starts"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: missingFunction is not defined",
+    "html": 3
+   },
+   {
+    "l": "log",
+    "s": "script 2 runs"
+   }
+  ]
+ },
+ "log-snapshot": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "snapshot: { items: 1 }"
+   },
+   {
+    "l": "log",
+    "s": "now: { items: 99 }"
+   }
+  ]
+ },
+ "debug-me": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "16.666666666666668"
+   }
+  ]
+ },
+ "order-simple": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "log",
+    "s": "C"
+   }
+  ]
+ },
+ "log-many": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "12"
+   },
+   {
+    "l": "log",
+    "s": "1 2"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "crash-middle": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: undefinedFunction is not defined",
+    "line": 2
+   }
+  ]
+ },
+ "syntax-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: missing ) after argument list",
+    "line": 3
+   }
+  ]
+ },
+ "error-vs-throw": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "error",
+    "s": "failed"
+   },
+   {
+    "l": "log",
+    "s": "done"
+   }
+  ]
+ },
+ "asi": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "called-later": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "one"
+   },
+   {
+    "l": "log",
+    "s": "three"
+   },
+   {
+    "l": "log",
+    "s": "two"
+   }
+  ]
+ },
+ "script-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "inline 1"
+   },
+   {
+    "l": "log",
+    "s": "inline 2"
+   },
+   {
+    "l": "log",
+    "s": "a.js"
+   },
+   {
+    "l": "log",
+    "s": "module"
+   }
+  ]
+ },
+ "early-lookup": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "null"
+   },
+   {
+    "l": "log",
+    "s": "box"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of null (reading 'id')",
+    "html": 7
+   }
+  ]
+ },
+ "two-scripts": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of null (reading 'foo')",
+    "html": 3
+   },
+   {
+    "l": "log",
+    "s": "C"
+   }
+  ]
+ },
+ "bracket-join": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of undefined (reading 'forEach')",
+    "line": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+// Reruns every example, drill, challenge and visualiser, and compares them with what the site shows.
+//   node tools/check.mjs            check everything     node tools/check.mjs 01 02   only these modules
+//   node tools/check.mjs --record   run everything and save the real output to content/outputs/
+import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { modules } from '../content/index.js';
+import { parseModule, runnables, splitPage } from '../engine/md.js';
+import { KINDS, simulate } from '../engine/viz/scriptmodel.js';
+import { build } from './build.mjs';
+import { serve } from './serve.mjs';
+import { launchChrome } from './cdp.mjs';
+
+const record = process.argv.includes('--record'), only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
+const C = new URL('../content/', import.meta.url), fails = [], t0 = Date.now(); let count = 0;
+const fail = (where, msg) => fails.push(`${where}: ${msg}`), ok = (c, where, msg) => { count++; if (!c) fail(where, msg); };
+const pool = async (list, n, f) => { const q = [...list]; await Promise.all(Array.from({ length: Math.min(n, q.length) }, async () => { while (q.length) await f(q.shift()); })); };
+const J = JSON.stringify;
+
+function structure(id, m, src, defs) {
+  const w = id + ' structure', uniq = (l, k) => ok(new Set(l).size === l.length, w, `duplicate ${k} ids: ${l.filter((x, i) => l.indexOf(x) !== i)}`);
+  ok(m.drills.length >= 8, w, `only ${m.drills.length} drills`); ok(m.interview.length >= 10, w, `only ${m.interview.length} interview questions`); ok(m.challenges.length >= 5, w, `only ${m.challenges.length} challenges`);
+  ok(m.quiz.length >= 5, w, 'fewer than 5 quiz questions'); ok(m.summary.length > 2 && m.checklist.length >= 5 && m.glossary.length > 0, w, 'summary, checklist or glossary is missing');
+  for (const q of [...m.quiz, ...m.drills.filter((d) => d.opts.length)]) ok(q.opts.filter((o) => o.ok).length === 1 && q.opts.length >= 3 && q.opts.every((o) => o.why), w, `bad options in "${q.q || q.id}"`);
+  for (const l of ['junior', 'mid', 'senior']) ok(m.interview.some((q) => q.level === l), w, `no ${l} question`);
+  for (const q of m.interview) { ok(['junior', 'mid', 'senior'].includes(q.level), w, `unknown level in "${q.q}"`); ok(q.answer.length && q.follow.length, w, `"${q.q}" needs an answer and a follow-up`); }
+  for (const c of m.challenges) { ok(c.hints.length >= 1 && c.explain.length, w, `${c.id} needs hints and an explanation`); ok(/\bhidden\(/.test(c.tests), w, `${c.id} has no hidden edge case`); }
+  const r = runnables(m); ok(r.every((x) => x.id), w, 'a runnable example has no id'); uniq(r.map((x) => x.id), 'example'); uniq(m.challenges.map((c) => c.id), 'challenge'); uniq(m.learn.map((s) => s.id), 'section');
+  const used = [...src.matchAll(/^::: viz (\S+)/gm)].map((x) => x[1]); for (const v of used) ok(defs[v], w, `unknown visualiser ${v}`);
+  for (const [, u] of src.matchAll(/\]\(([^)\s]+)\)/g)) ok(/^(https:\/\/|#\/)/.test(u), w, `bad link ${u}`);
+}
+const lines = (ev) => ev.filter((e) => e.k === 'log' || e.k === 'uncaught').map((e) => (e.k === 'uncaught' ? { l: 'uncaught', s: e.text, ...(e.line ? { line: e.line } : {}), ...(e.html ? { html: e.html } : {}) } : { l: e.level, s: e.text }));
+async function runNode(code, mode) {
+  const d = await mkdtemp(join(tmpdir(), 'jsnote-node-')), f = join(d, mode === 'module' ? 'example.mjs' : 'example.cjs'); await writeFile(f, code);
+  try { return await new Promise((res) => execFile(process.execPath, [f], { cwd: d, timeout: 10000, env: { ...process.env, NO_COLOR: '1' } }, (e, out, err) => {
+    const L = out.split('\n').slice(0, -1).map((s) => ({ l: 'log', s })); const m = e && /^(?:Uncaught )?(\w*Error.*)$/m.exec(err); if (e) L.push({ l: 'uncaught', s: 'Uncaught ' + (m ? m[1] : e.message) }); res(L); })); } finally { await rm(d, { recursive: true, force: true }); }
+}
+const slow = async (u, req, res) => {
+  if (!u.pathname.startsWith('/__slow/')) return false; const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), q = u.searchParams, X = 2;
+  if (u.pathname === '/__slow/s.js') { await sleep(+q.get('ms') * X); res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' }); res.end(`order.push(${J(q.get('n'))});{const t=performance.now();while(performance.now()-t<${40 * X});}`); return true; }
+  const tag = (n, k, ms) => `<script ${k === 'plain' ? '' : k === 'module' ? 'type=module' : k} src="/__slow/s.js?n=${n}&ms=${ms}"></script>`;
+  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+  res.write(`<!doctype html><script>var order=[];addEventListener('DOMContentLoaded',()=>order.push('dcl'));addEventListener('load',()=>{order.push('load');window.finished=1})</script><p>top</p>${' '.repeat(1200)}${tag('A', q.get('a'), q.get('ms'))}<p>x</p>`);
+  await sleep(100 * X); res.write(`<p>middle</p>${tag('B', q.get('b'), 60)}<p>x</p>`); await sleep(300 * X); res.end('<p>bottom</p><script>order.push("parsed")</script>'); return true;
+};
+
+const srv = await serve(0, slow), chrome = await launchChrome(), harness = await chrome.page(srv.base + 'tools/harness.html');
+try {
+  await harness.until('window.ready');
+  const js = (code, o = {}) => harness.eval(`js(${J(code)},${J(o)})`), page = (o) => harness.eval(`page(${J(o)})`), jq = async (lib) => (lib ? readFile(new URL(`../vendor/jquery/${lib === 'jquery3' ? 'jquery-3.8.0' : 'jquery-4.1.0'}.min.js`, import.meta.url), 'utf8') : '');
+  const todo = modules.filter((m) => m.ready && (!only.length || only.includes(m.id)));
+  const jobs = [], pages = [], saves = [];
+  for (const { id } of todo) {
+    const src = await readFile(new URL(id + '.md', C), 'utf8'), m = parseModule(src), defs = await import(new URL(id + '.viz.js', C)).then((x) => x.default, () => ({}));
+    structure(id, m, src, defs);
+    const file = new URL(`outputs/${id}.json`, C), old = JSON.parse(await readFile(file, 'utf8').catch(() => '{}')), fresh = {};
+    saves.push(async () => { const o = {}; for (const r of runnables(m)) o[r.id] = fresh[r.id]; await writeFile(file, J(o, null, 1) + '\n'); });
+    for (const { id: ex, fence: f } of runnables(m)) jobs.push(async () => {
+      const w = `${id} example ${ex}`, kind = f.flags[0], crash = f.flags.includes('crash'), vary = f.flags.includes('vary'); let L, end = 'done';
+      if (kind === 'node') L = await runNode(f.text, f.mode);
+      else { const r = kind === 'play' ? await page({ ...splitPage(f.text), lib: await jq(f.lib), wait: +f.wait || 0 }) : await js(f.text, { mode: f.mode || 'script', wait: +f.wait || 0 }); L = lines(r.ev); end = r.end; }
+      const crashed = L.some((l) => l.l === 'uncaught'); ok(crashed === crash, w, crashed ? `crashed but is not marked as a crash: ${L.find((l) => l.l === 'uncaught').s}` : 'is marked as a crash but did not crash');
+      if (!f.flags.includes('stops')) ok(['done', 'idle', 'tests'].includes(end), w, `did not finish (${end})`);
+      if (!crash && f.flags[0] !== 'node' && !f.flags.includes('traced-off') && kind === 'run' && f.mode !== 'module') { const t = await js(f.text, { traced: true }); if (!vary) ok(J(lines(t.ev).map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))) === J(L.map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))), w, 'the Step button changes the output: ' + J(lines(t.ev).map((x) => x.s)).slice(0, 300)); }
+      fresh[ex] = { env: kind === 'node' ? 'Node ' + process.versions.node : chrome.version.replace(/^Headless/, '').replace('/', ' '), ...(vary ? { vary: true } : {}), lines: L };
+      if (record) return; const was = old[ex]; if (!was) return fail(w, 'has no recorded output. Run: npm run record');
+      ok(vary ? was.lines.length === L.length : J(was.lines) === J(L), w, `output changed\n    saved: ${J(was.lines)}\n    now:   ${J(L)}`);
+    });
+    if (!record) ok(Object.keys(old).length === runnables(m).length, id, 'the output file has extra or missing entries');
+    for (const c of m.challenges) for (const k of ['solution', 'starter']) jobs.push(async () => {
+      const w = `${id} challenge ${c.id} ${k}`, r = c.lang === 'html' ? await page({ ...splitPage(c[k]), tests: c.tests }) : await js(c[k], { tests: c.tests }), t = r.ev.find((e) => e.k === 'tests')?.results;
+      if (k === 'solution') ok(t?.length && t.every((x) => x.pass), w, 'fails: ' + J(t?.filter((x) => !x.pass) ?? lines(r.ev))); else ok(!t || t.some((x) => !x.pass), w, 'the unfinished starter passes every test');
+    });
+    for (const [v, d] of Object.entries(defs)) {
+      if (d.type === 'stepper') jobs.push(async () => {
+        const w = `${id} visualiser ${v}`, tr = await js(d.code, { traced: true }), real = await js(d.code), got = tr.ev.find((e) => e.k === 'trace').data.map((s) => s.line);
+        ok(J(lines(tr.ev)) === J(lines(real.ev)), w, 'traced output differs from the real output'); ok(J([...got, null]) === J(d.steps.map((s) => s[0])), w, `lines differ\n    real:    ${J([...got, null])}\n    written: ${J(d.steps.map((s) => s[0]))}`);
+      });
+      if (d.type === 'scriptload') for (const a of KINDS) for (const b of KINDS) for (const ms of [250, 650]) pages.push(async () => {
+        const p = await chrome.page('about:blank'); /* own hostname: Chrome allows only 6 connections per host */ try { await p.s('Page.navigate', { url: `http://${a}-${b}-${ms}.localhost:${srv.port}/__slow/page?a=${a}&b=${b}&ms=${ms}` }); await p.until('window.finished===1'); const real = await p.eval('order'), model = simulate(a, b, ms).order; ok(J(real) === J(model), `${id} visualiser ${v} (${a}, ${b}, ${ms})`, `browser ${real} but model ${model}`); } finally { await p.close(); }
+      });
+    }
+  }
+  const run = (j) => j().catch((e) => fail('check script', e.stack)), took = async (name, p) => { const t = Date.now(); await p; console.log(`${name}: ${((Date.now() - t) / 1000).toFixed(1)} s`); };
+  await Promise.all([took(`${jobs.length} code jobs`, pool(jobs, 8, run)), took(`${pages.length} page loads`, pool(pages, 8, run))]);
+  if (record && !fails.length) for (const s of saves) await s();
+  const b = await build(); if (record) for (const [f, s] of Object.entries(b)) await writeFile(new URL(f, C), s); else for (const [f, s] of Object.entries(b)) ok((await readFile(new URL(f, C), 'utf8').catch(() => '')) === s, f, 'is out of date. Run: npm run record');
+  ok(!harness.errors.filter((e) => !/favicon/.test(e)).length, 'harness page', harness.errors.join('\n'));
+} finally { await chrome.close(); srv.close(); }
+console.log(`${count} checks in ${((Date.now() - t0) / 1000).toFixed(1)} s with ${chrome.version} and Node ${process.versions.node}`);
+if (fails.length) { console.log(`\n${fails.length} FAILED`); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); } console.log(record ? 'Recorded.' : 'All passed.'); process.exit(0);

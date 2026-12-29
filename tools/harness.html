@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Check harness</title><div id="hold" style="width:600px"></div>
+<script type="module">
+import { runJS, runHTML } from '../engine/runner.js';
+import { traceLines } from '../engine/instrument.js';
+window.js = async (code, o = {}) => { const ev = []; const r = runJS(o.traced ? traceLines(code) : code, { ...o, on: (d) => ev.push(d) }); const end = await r.promise; return { end, ev }; };
+window.page = async (o, ms = 6000) => { const h = document.createElement('div'); document.getElementById('hold').append(h); const ev = []; const r = runHTML(h, o, (d) => ev.push(d)); const end = await Promise.race([r.done, new Promise((s) => setTimeout(s, ms, 'timeout'))]); await new Promise((s) => setTimeout(s, o.wait || 30)); r.stop(); h.remove(); return { end, ev }; };
+window.ready = true;
+</script></html>
