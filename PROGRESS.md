@@ -48,3 +48,13 @@ Useful while working: `node tools/check.mjs 02` and `node tools/ui-check.mjs 02`
 - The Step button follows line order only. It does not draw queues or waiting time for async code.
 - The Step view marks a `for...of` line once, not once per turn.
 - Not tested: Safari, real phones, and screen readers. Phone width is tested in Chrome's device emulation.
+
+## Parallel authors (since 30 December 2026)
+Modules 12 to 58b are written by agents, each in a git worktree `.worktrees/W` on a local branch `part-W`. They follow `AUTHORING.md`, commit one module at a time ("Draft module NN: Title") and never push. The lead reads each draft, looks at the screenshots, then runs `tools/merge.sh part-W "NN MM" "Add modules ..."`, which merges, marks the modules ready, runs all checks and pushes.
+| Wave | Branches |
+|---|---|
+| 1 | B1: 12, 13. B2: 14, 15, 16a, 16b. C1: 17, 18. C2: 19, 20, 21. D: 22, 23, 24. E: 25 to 28. F1: 29, 30, 31 |
+| 2 | F2: 32, 33a, 33b. G1: 34, 35, 36. G2: 37a, 37b, 38. H1: 39, 40. H2: 41, 42a, 42b. I: 43 to 46 |
+| 3 | J1: 47, 48, 49. J2: 50a, 50b, 51. K1: "write it from memory" mode, 52, 53. K2: 54a, 54b. K3: 55a, 55b, 56. K4: 57a, 57b. K5: 58a, 58b |
+
+After merging K1, add its memory marker to the challenges of 54a to 57b. `git log main..part-W` shows what a branch has ready. New view types load by themselves from `engine/viz/NAME.js`, with a check in `tools/viz-checks/NAME.mjs`.
