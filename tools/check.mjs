@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { modules } from '../content/index.js';
 import { parseModule, runnables, splitPage } from '../engine/md.js';
 import { KINDS, simulate } from '../engine/viz/scriptmodel.js';
+import { dissect } from '../engine/viz/textmodel.js';
 import { reduce } from '../engine/viz/exprmodel.js';
 import { build } from './build.mjs';
 import { serve } from './serve.mjs';
@@ -83,6 +84,7 @@ try {
         const mine = m2.crash || m2.error ? 'Uncaught ' + (m2.crash || m2.error) : `${typeof m2.value} ${typeof m2.value === 'object' ? JSON.stringify(m2.value) : String(m2.value)} ${Object.is(m2.value, -0)}`;
         ok(m2.error?.startsWith('SyntaxError') ? /SyntaxError/.test(real) : real === mine, `${id} visualiser ${v} "${x}"`, `browser ${real} but model ${mine}`);
       });
+      if (d.type === 'text') for (const x of d.presets) jobs.push(async () => { const r = lines((await js(`const s = ${J(x)}; console.log([...new Intl.Segmenter('en').segment(s)].length, [...s].length, s.length, new TextEncoder().encode(s).length)`)).ev)[0].s, c = dissect(x).counts; ok(r === Object.values(c).join(' '), `${id} visualiser ${v} "${x}"`, `browser ${r} but model ${Object.values(c)}`); });
       if (d.type === 'scriptload') for (const a of KINDS) for (const b of KINDS) for (const ms of [250, 650]) pages.push(async () => {
         const p = await chrome.page('about:blank'); /* own hostname: Chrome allows only 6 connections per host */ try { await p.s('Page.navigate', { url: `http://${a}-${b}-${ms}.localhost:${srv.port}/__slow/page?a=${a}&b=${b}&ms=${ms}` }); await p.until('window.finished===1'); const real = await p.eval('order'), model = simulate(a, b, ms).order; ok(J(real) === J(model), `${id} visualiser ${v} (${a}, ${b}, ${ms})`, `browser ${real} but model ${model}`); } finally { await p.close(); }
       });

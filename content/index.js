@@ -1,7 +1,7 @@
 // The course map. A module becomes clickable when `ready` is true.
 const P = (id, title, project, mods) => ({ id, title, project, mods: mods.map(([mid, t, ready]) => ({ id: mid, title: t, ready: !!ready, part: id })) });
 export const parts = [
-  P('A', 'Basics from zero', 'Expense tracker in the console', [['01', 'Setup and tools', 1], ['02', 'Variables and types', 1], ['03', 'Operators and truthiness', 1], ['04', 'Conditions and loops', 1], ['05', 'Strings'], ['06', 'Numbers and Math'], ['07', 'Functions'], ['08', 'Arrays'], ['09', 'Objects'], ['10', 'Errors and debugging']]),
+  P('A', 'Basics from zero', 'Expense tracker in the console', [['01', 'Setup and tools', 1], ['02', 'Variables and types', 1], ['03', 'Operators and truthiness', 1], ['04', 'Conditions and loops', 1], ['05', 'Strings', 1], ['06', 'Numbers and Math'], ['07', 'Functions'], ['08', 'Arrays'], ['09', 'Objects'], ['10', 'Errors and debugging']]),
   P('B', 'DOM and jQuery', 'Task board, in jQuery and then vanilla', [['11', 'DOM'], ['12', 'Events'], ['13', 'Forms and validation'], ['14', 'jQuery fundamentals'], ['15', 'jQuery events and effects'], ['16a', 'jQuery AJAX and plugins'], ['16b', 'jQuery to vanilla JS']]),
   P('C', 'Engine internals', 'Tiny tokeniser and interpreter', [['17', 'Execution context and call stack'], ['18', 'Scope, hoisting and TDZ'], ['19', 'Coercion and equality'], ['20', 'Memory and garbage collection'], ['21', 'How engines run code']]),
   P('D', 'Functions, closures, this', 'Mini utility library', [['22', 'Closures'], ['23', 'this'], ['24', 'Strict mode']]),

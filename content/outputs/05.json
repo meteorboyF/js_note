@@ -1,0 +1,581 @@
+{
+ "quotes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "single double backtick"
+   },
+   {
+    "l": "log",
+    "s": "It's fine She said \"hi\""
+   },
+   {
+    "l": "log",
+    "s": "Hello, Ada! 2 + 3 is 5."
+   },
+   {
+    "l": "log",
+    "s": "line one\nline two"
+   }
+  ]
+ },
+ "escapes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a\tb\nc"
+   },
+   {
+    "l": "log",
+    "s": "C:\\new\\table"
+   },
+   {
+    "l": "log",
+    "s": "C:\new\table"
+   },
+   {
+    "l": "log",
+    "s": "C:\\new\\table"
+   },
+   {
+    "l": "log",
+    "s": "😀 1"
+   }
+  ]
+ },
+ "template-spaces": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Dear Ada,\n          welcome."
+   }
+  ]
+ },
+ "template-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "User: [object Object]"
+   },
+   {
+    "l": "log",
+    "s": "User: {\"name\":\"Ada\"}"
+   },
+   {
+    "l": "log",
+    "s": "List: 1,2,3"
+   }
+  ]
+ },
+ "read": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10"
+   },
+   {
+    "l": "log",
+    "s": "J J J"
+   },
+   {
+    "l": "log",
+    "s": "t t"
+   },
+   {
+    "l": "log",
+    "s": "undefined undefined []"
+   }
+  ]
+ },
+ "slice": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Java"
+   },
+   {
+    "l": "log",
+    "s": "Script"
+   },
+   {
+    "l": "log",
+    "s": "Script"
+   },
+   {
+    "l": "log",
+    "s": "Java"
+   },
+   {
+    "l": "log",
+    "s": "[]"
+   }
+  ]
+ },
+ "substring": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true Java"
+   },
+   {
+    "l": "log",
+    "s": "Script JavaScript"
+   }
+  ]
+ },
+ "search": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "0 8"
+   },
+   {
+    "l": "log",
+    "s": "8"
+   },
+   {
+    "l": "log",
+    "s": "-1"
+   }
+  ]
+ },
+ "indexof-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "no slash?"
+   },
+   {
+    "l": "log",
+    "s": "true true"
+   }
+  ]
+ },
+ "change": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[Ab-Ab]"
+   },
+   {
+    "l": "log",
+    "s": "ab-ab"
+   },
+   {
+    "l": "log",
+    "s": "x-Ab x-x"
+   },
+   {
+    "l": "log",
+    "s": "007 ababab"
+   },
+   {
+    "l": "log",
+    "s": "[  Ab-Ab ]"
+   }
+  ]
+ },
+ "lost-result": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ ADA@EXAMPLE.COM ]"
+   },
+   {
+    "l": "log",
+    "s": "[ada@example.com]"
+   }
+  ]
+ },
+ "replace-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a+b-c"
+   },
+   {
+    "l": "log",
+    "s": "a+b+c"
+   },
+   {
+    "l": "log",
+    "s": "a+b+c"
+   }
+  ]
+ },
+ "replace-dollar": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Total: PRICE5"
+   },
+   {
+    "l": "log",
+    "s": "Total: $&5"
+   }
+  ]
+ },
+ "split-join": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'Ada', 'Linus', 'Grace' ]"
+   },
+   {
+    "l": "log",
+    "s": "Ada & Linus & Grace"
+   },
+   {
+    "l": "log",
+    "s": "[ 'a', 'b', '', 'c' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ '' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 2025, 3, 9 ]"
+   }
+  ]
+ },
+ "split-empty": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "one-liners": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "The Lord Of The Rings"
+   },
+   {
+    "l": "log",
+    "s": "[ 'many', 'spaces', 'here' ]"
+   },
+   {
+    "l": "log",
+    "s": "png"
+   },
+   {
+    "l": "log",
+    "s": "[ 'line1', 'line2', 'line3' ]"
+   }
+  ]
+ },
+ "compare-text": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true false"
+   },
+   {
+    "l": "log",
+    "s": "[ 'Zoo', 'apple', 'zebra', 'Äpfel' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'Äpfel', 'apple', 'zebra', 'Zoo' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'file2', 'file10' ]"
+   }
+  ]
+ },
+ "case-length": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "STRASSE 6 7"
+   },
+   {
+    "l": "log",
+    "s": "I İ"
+   }
+  ]
+ },
+ "emoji-length": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "128512 55357"
+   },
+   {
+    "l": "log",
+    "s": "😀"
+   }
+  ]
+ },
+ "cut-emoji": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4 false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "Hi 😀"
+   }
+  ]
+ },
+ "graphemes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "8 5 1"
+   },
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "normalize": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "café café false 4 5"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "to-text": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "42 42 42 42"
+   },
+   {
+    "l": "log",
+    "s": "null undefined 1,2,3 [object Object]"
+   },
+   {
+    "l": "log",
+    "s": "ff 101 3.14"
+   }
+  ]
+ },
+ "immut": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hello"
+   }
+  ]
+ },
+ "slice-neg": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "de"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "split-count": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "replace-one": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1000.000"
+   },
+   {
+    "l": "log",
+    "s": "1000000"
+   }
+  ]
+ },
+ "at-vs-index": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "z"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "template-math": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "52 10 52"
+   }
+  ]
+ },
+ "indexof-if": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "no"
+   },
+   {
+    "l": "log",
+    "s": "yes"
+   }
+  ]
+ },
+ "emoji-count": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4 2 3"
+   }
+  ]
+ },
+ "compare-case": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "join-holes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a--b-"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "x"
+   }
+  ]
+ },
+ "raw-newline": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 4"
+   },
+   {
+    "l": "log",
+    "s": "2 1"
+   }
+  ]
+ },
+ "dollar": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "$"
+   },
+   {
+    "l": "log",
+    "s": "[x]"
+   },
+   {
+    "l": "log",
+    "s": "$$"
+   }
+  ]
+ }
+}
