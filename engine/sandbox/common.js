@@ -260,9 +260,9 @@
     } return out;
   };
   const tr = {
-    mem: false,
+    mem: false, full: null,
     L(line, get) {
-      if (trace.length >= 2000) throw new RangeError('Trace limit reached (2000 steps)');
+      if (trace.length >= 2000) { if (tr.full) { tr.full(); tr.full = null; } return; }
       let vars = {}; const raw = {}, cells = {};
       if (get) for (const [k, f] of Object.entries(get)) { try { const v = f(); vars[k] = inspect(v, { depth: 1 }); if (tr.mem) { raw[k] = v; cells[k] = cell(v); } } catch (e) { vars[k] = e instanceof ReferenceError ? '<not initialised yet>' : '<error>'; } }
       if (!frames.length) frames.push({ name: 'global', vars: {} });

@@ -30,7 +30,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Collect the site
@@ -43,4 +43,11 @@ jobs:
         with:
           path: _site
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # GitHub sometimes does not see the new artifact yet ("Found 0 artifacts"), so try once more.
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5

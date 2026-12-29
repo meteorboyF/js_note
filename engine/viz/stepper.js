@@ -6,12 +6,12 @@ import { traceLines } from '../instrument.js';
 import { player } from './player.js';
 
 export async function record(code, mem = false) {
-  let trace = []; const logs = []; let crash = null;
+  let trace = [], cut = false; const logs = []; let crash = null;
   let inst; try { inst = traceLines(code); } catch (e) { throw new Error(`Syntax error on line ${e.loc?.line ?? '?'}: ${e.message.replace(/ \(\d+:\d+\)$/, '')}`); }
-  await runJS(inst, { traced: mem ? 'mem' : true, total: 3000, on: (d) => { if (d.k === 'trace') trace = d.data; else if (d.k === 'log' && d.level !== 'note') logs.push(d.text); else if (d.k === 'log') crash = d.text; else if (d.k === 'uncaught') { logs.push(d.text); crash = d.text; } } }).promise;
+  await runJS(inst, { traced: mem ? 'mem' : true, total: 3000, on: (d) => { if (d.k === 'trace') { trace = d.data; cut = !!d.cut; } else if (d.k === 'log' && d.level !== 'note') logs.push(d.text); else if (d.k === 'log') crash = d.text; else if (d.k === 'uncaught') { logs.push(d.text); crash = d.text; } } }).promise;
   if (!trace.length) throw new Error(crash || 'There is nothing to step through. Add at least one statement.');
   const steps = trace.map((s) => ({ ...s, out: logs.slice(0, s.logs) }));
-  const last = steps[steps.length - 1]; steps.push({ line: null, heap: last.heap, stack: [last.stack[0]], out: logs, end: true, crash });
+  const last = steps[steps.length - 1]; steps.push({ line: null, heap: last.heap, stack: [last.stack[0]], out: logs, end: true, crash, cut });
   return steps;
 }
 const diff = (a, b) => { // variables that changed in the same frame since the previous step
@@ -19,6 +19,7 @@ const diff = (a, b) => { // variables that changed in the same frame since the p
   return Object.keys(y).filter((k) => x[k] !== y[k] && !(x[k] === undefined && y[k][0] === '<')).map((k) => `\`${k}\` is now ${y[k]}`.replaceAll('`', ''));
 };
 export const autoSay = (s, prev) => {
+  if (s.cut) return 'Recording stopped after 2000 steps, but the program ran on. The console shows everything it printed.' + (s.crash ? ' ' + s.crash : '');
   if (s.end) return s.crash ? 'The program stopped: ' + s.crash : 'The program has finished.';
   const f = s.stack[s.stack.length - 1].name, parts = [];
   if (prev && s.stack.length > prev.stack.length) parts.push(`${f}() was called, so a new frame is on the stack.`);

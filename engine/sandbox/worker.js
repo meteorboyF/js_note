@@ -29,12 +29,12 @@
     extraWait = wait || 0;
     const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
     sb.init({ send: post, urls: [url], hideUrl: W.location.href });
-    sb.T.source = code; sb.trace.mem = traced === 'mem';
+    sb.T.source = code; sb.trace.mem = traced === 'mem'; let sent = false; sb.trace.full = () => { sent = true; post({ k: 'trace', data: sb.traceData, cut: true }); };
     post({ k: 'start' });
     let failed = false;
     try { if (mode === 'module') await import(url); else W.importScripts(url); } catch (e) { failed = true; sb.uncaught(e, false); }
     post({ k: 'sync-done' });
-    if (traced) post({ k: 'trace', data: sb.traceData });
+    if (traced && !sent) post({ k: 'trace', data: sb.traceData });
     if (tests) {
       if (failed) { post({ k: 'tests', results: null }); done = true; return post({ k: 'done' }); }
       const { test, hidden, eq, ok, throws, logs, wait: sleep } = sb.T;

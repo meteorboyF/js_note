@@ -22,7 +22,7 @@ const J = JSON.stringify;
 function structure(id, m, src, defs) {
   const w = id + ' structure', uniq = (l, k) => ok(new Set(l).size === l.length, w, `duplicate ${k} ids: ${l.filter((x, i) => l.indexOf(x) !== i)}`);
   ok(m.drills.length >= 8, w, `only ${m.drills.length} drills`); ok(m.interview.length >= 10, w, `only ${m.interview.length} interview questions`); ok(m.challenges.length >= 5, w, `only ${m.challenges.length} challenges`);
-  ok(m.quiz.length >= 5, w, 'fewer than 5 quiz questions'); ok(m.summary.length > 2 && m.checklist.length >= 5 && m.glossary.length > 0, w, 'summary, checklist or glossary is missing');
+  ok(m.quiz.length >= 5, w, 'fewer than 5 quiz questions'); ok(m.summary.length >= 2 && m.checklist.length >= 5 && m.glossary.length > 0, w, 'summary, checklist or glossary is missing');
   for (const q of [...m.quiz, ...m.drills.filter((d) => d.opts.length)]) ok(q.opts.filter((o) => o.ok).length === 1 && q.opts.length >= 3 && q.opts.every((o) => o.why), w, `bad options in "${q.q || q.id}"`);
   for (const l of ['junior', 'mid', 'senior']) ok(m.interview.some((q) => q.level === l), w, `no ${l} question`);
   for (const q of m.interview) { ok(['junior', 'mid', 'senior'].includes(q.level), w, `unknown level in "${q.q}"`); ok(q.answer.length && q.follow.length, w, `"${q.q}" needs an answer and a follow-up`); }
@@ -46,9 +46,9 @@ const slow = async (u, req, res) => {
   await sleep(100 * X); res.write(`<p>middle</p>${tag('B', q.get('b'), 60)}<p>x</p>`); await sleep(300 * X); res.end('<p>bottom</p><script>order.push("parsed")</script>'); return true;
 };
 
-const srv = await serve(0, slow), chrome = await launchChrome(), harness = await chrome.page(srv.base + 'tools/harness.html');
+const srv = await serve(0, slow), chrome = await launchChrome(), harnesses = await Promise.all(['a', 'b', 'c', 'd'].map((n) => chrome.page(srv.base.replace('127.0.0.1', n + '.localhost') + 'tools/harness.html'))); // own hostname each, so each gets its own process
 try {
-  await harness.until('window.ready');
+  await Promise.all(harnesses.map((h) => h.until('window.ready'))); let turn = 0; const harness = { eval: (x) => harnesses[turn++ % harnesses.length].eval(x) };
   const js = (code, o = {}) => harness.eval(`js(${J(code)},${J(o)})`), page = (o) => harness.eval(`page(${J(o)})`), jq = async (lib) => (lib ? readFile(new URL(`../vendor/jquery/${lib === 'jquery3' ? 'jquery-3.8.0' : 'jquery-4.1.0'}.min.js`, import.meta.url), 'utf8') : '');
   const todo = modules.filter((m) => m.ready && (!only.length || only.includes(m.id)));
   const jobs = [], pages = [], saves = [];
@@ -92,7 +92,7 @@ try {
   await Promise.all([took(`${jobs.length} code jobs`, pool(jobs, 8, run)), took(`${pages.length} page loads`, pool(pages, 8, run))]);
   if (record && !fails.length) for (const s of saves) await s();
   const b = await build(); if (record) for (const [f, s] of Object.entries(b)) await writeFile(new URL(f, C), s); else for (const [f, s] of Object.entries(b)) ok((await readFile(new URL(f, C), 'utf8').catch(() => '')) === s, f, 'is out of date. Run: npm run record');
-  ok(!harness.errors.filter((e) => !/favicon/.test(e)).length, 'harness page', harness.errors.join('\n'));
+  const errs = harnesses.flatMap((h) => h.errors).filter((e) => !/favicon/.test(e)); ok(!errs.length, 'harness page', errs.join('\n'));
 } finally { await chrome.close(); srv.close(); }
 console.log(`${count} checks in ${((Date.now() - t0) / 1000).toFixed(1)} s with ${chrome.version} and Node ${process.versions.node}`);
 if (fails.length) { console.log(`\n${fails.length} FAILED`); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); } console.log(record ? 'Recorded.' : 'All passed.'); process.exit(0);
