@@ -1,0 +1,417 @@
+{
+ "blocked": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "timer ran during the work on the main thread: false"
+   },
+   {
+    "l": "log",
+    "s": "timer ran during the work in a worker: true"
+   }
+  ]
+ },
+ "first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "sent"
+   },
+   {
+    "l": "log",
+    "s": "answer: 42"
+   }
+  ]
+ },
+ "inside": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "document: undefined"
+   },
+   {
+    "l": "log",
+    "s": "window: undefined"
+   },
+   {
+    "l": "log",
+    "s": "localStorage: undefined"
+   },
+   {
+    "l": "log",
+    "s": "self: object"
+   },
+   {
+    "l": "log",
+    "s": "fetch: function"
+   },
+   {
+    "l": "log",
+    "s": "setTimeout: function"
+   },
+   {
+    "l": "log",
+    "s": "indexedDB: object"
+   }
+  ]
+ },
+ "worker-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "contains the message: true"
+   },
+   {
+    "l": "log",
+    "s": "result: 3"
+   }
+  ]
+ },
+ "terminate": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "started"
+   },
+   {
+    "l": "log",
+    "s": "terminated"
+   }
+  ]
+ },
+ "rpc": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "answer for id 1"
+   },
+   {
+    "l": "log",
+    "s": "answer for id 0"
+   },
+   {
+    "l": "log",
+    "s": "[ 'SLOW', 'FAST' ]"
+   }
+  ]
+ },
+ "clone-ok": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true Set(2) { 'a', 'b' } Map(1) { 'x' => 1 }"
+   },
+   {
+    "l": "log",
+    "s": "Uint8Array(3) [ 1, 2, 3 ] true 10n"
+   },
+   {
+    "l": "log",
+    "s": "RangeError true false"
+   }
+  ]
+ },
+ "clone-lost": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false Ada undefined"
+   },
+   {
+    "l": "log",
+    "s": "42"
+   },
+   {
+    "l": "log",
+    "s": "function DataCloneError"
+   },
+   {
+    "l": "log",
+    "s": "object DataCloneError"
+   },
+   {
+    "l": "log",
+    "s": "symbol DataCloneError"
+   }
+  ]
+ },
+ "transfer": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "after sending: 0 true"
+   },
+   {
+    "l": "log",
+    "s": "back: Float64Array(2) [ 3, 5 ]"
+   }
+  ]
+ },
+ "transfer-time": {
+  "env": "Chrome 158.0.8127.107",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "copy:     173.6 ms"
+   },
+   {
+    "l": "log",
+    "s": "transfer: 11.5 ms"
+   }
+  ]
+ },
+ "transfer-view": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 0"
+   }
+  ]
+ },
+ "channel": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "B received: hello from A"
+   }
+  ]
+ },
+ "split": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1229, 1033, 983 ] 3245"
+   }
+  ]
+ },
+ "shared-denied": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "SecurityError"
+   }
+  ]
+ },
+ "no-sab": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "SharedArrayBuffer: undefined"
+   },
+   {
+    "l": "log",
+    "s": "isolated: false"
+   }
+  ]
+ },
+ "shared-node": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "42"
+   }
+  ]
+ },
+ "lost-node": {
+  "env": "Node 22.22.1",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "expected 2000000, got 1419352"
+   }
+  ]
+ },
+ "atomic-node": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "expected 2000000, got 2000000"
+   }
+  ]
+ },
+ "atomics-api": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "add returns the old value: 0"
+   },
+   {
+    "l": "log",
+    "s": "load: 5"
+   },
+   {
+    "l": "log",
+    "s": "store returns the new value: 10"
+   },
+   {
+    "l": "log",
+    "s": "old: 10 now: 99"
+   },
+   {
+    "l": "log",
+    "s": "old: 99 now: 99"
+   }
+  ]
+ },
+ "atomic-gap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "seats left: -1"
+   }
+  ]
+ },
+ "mutex-node": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "60000"
+   }
+  ]
+ },
+ "sent-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "main"
+   },
+   {
+    "l": "log",
+    "s": "worker"
+   }
+  ]
+ },
+ "copy-or-same": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 3"
+   }
+  ]
+ },
+ "no-dom": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "clone-class": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4 false undefined"
+   }
+  ]
+ },
+ "clone-date": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "string false"
+   },
+   {
+    "l": "log",
+    "s": "object true"
+   }
+  ]
+ },
+ "clone-function": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "DataCloneError"
+   }
+  ]
+ },
+ "detached": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 3"
+   }
+  ]
+ },
+ "identity": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "add-returns": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 5 10"
+   }
+  ]
+ },
+ "cas": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "interleave": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "11"
+   }
+  ]
+ },
+ "order-kept": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10,20,30"
+   }
+  ]
+ }
+}

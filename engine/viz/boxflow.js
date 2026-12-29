@@ -11,7 +11,7 @@ export function boxflow(def) {
   const most = Object.fromEntries(names.map((n) => [n, Math.max(1, ...def.cases.flatMap((c) => c.steps.map(([s]) => String(s[n]).split('\n').length)))]));
   vals.forEach((v, i) => { v.style.minHeight = most[names[i]] * 1.5 + 'em'; });
   const view = { el: h('div', {}, h('div', { class: 'boxflow', style: `--n:${names.length}` }, boxes), detail), show({ s }, i, list) {
-    code.textContent = shown(cur.code); const was = list[i - 1]?.s;
+    code.textContent = cur.show ?? shown(cur.code); const was = list[i - 1]?.s;
     names.forEach((n, j) => { const v = String(s[n]); vals[j].textContent = v || ' '; vals[j].className = was && String(was[n]) !== v ? 'new' : ''; boxes[j].classList.toggle('on', s.on === n); s.on === n ? boxes[j].setAttribute('aria-current', 'step') : boxes[j].removeAttribute('aria-current'); });
   } };
   const controls = def.cases.length > 1 && h('div', { class: 'row ctl' }, h('label', {}, h('span', {}, def.pick || 'Case'), h('select', { onchange: (e) => { cur = def.cases[+e.target.value]; p.set(steps(cur)); } }, def.cases.map((c, i) => h('option', { value: i }, c.label)))));

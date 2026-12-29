@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Shared worker demo</title>
+<link rel="icon" href="data:,">
+<style>:root{color-scheme:light dark}body{font:1rem/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem 1rem 3rem}button{font:inherit;min-height:44px;padding:.4rem 1rem;margin:.2rem .4rem .2rem 0}code,pre{font-family:ui-monospace,monospace;font-size:.9em}pre{overflow-x:auto}#status{font-weight:600}</style>
+</head>
+<body>
+<p><a href="../../../#/m/33a/learn">Back to module 33a</a></p>
+<h1>One worker for all tabs</h1>
+<p>Open this page in two tabs and click in both of them. The number is kept in one shared worker, so both tabs show the same value.</p>
+<p><button id="add">Add 1</button> <a href="./" target="_blank">Open a second tab</a></p>
+<p id="status" role="status">Connecting</p>
+<p>When the last tab is closed, the browser ends the worker, and the number is lost.</p>
+<script>
+const status = document.getElementById("status");
+if ("SharedWorker" in window) {
+  const worker = new SharedWorker("counter.js", { name: "js_note-33a-counter" });
+  worker.onerror = () => { status.textContent = "The shared worker could not start."; };
+  worker.port.onmessage = ({ data }) => { status.textContent = `Clicks: ${data.clicks}, tabs: ${data.tabs}`; };
+  document.getElementById("add").onclick = () => worker.port.postMessage("click");
+  addEventListener("pagehide", (event) => { if (!event.persisted) worker.port.postMessage("bye"); });
+} else {
+  status.textContent = "This browser has no shared workers.";
+}
+</script>
+</body>
+</html>
