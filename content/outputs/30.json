@@ -1,0 +1,709 @@
+{
+ "sync-async": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "before"
+   },
+   {
+    "l": "log",
+    "s": "forEach 1"
+   },
+   {
+    "l": "log",
+    "s": "forEach 2"
+   },
+   {
+    "l": "log",
+    "s": "after"
+   },
+   {
+    "l": "log",
+    "s": "setTimeout"
+   }
+  ]
+ },
+ "return-late": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "error-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "user: Ada"
+   },
+   {
+    "l": "log",
+    "s": "failed: bad id -1"
+   }
+  ]
+ },
+ "callback-hell": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada's order, paid"
+   }
+  ]
+ },
+ "inversion": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "parcel sent 1"
+   },
+   {
+    "l": "log",
+    "s": "parcel sent 2"
+   }
+  ]
+ },
+ "inversion-fixed": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "parcel sent 1"
+   }
+  ]
+ },
+ "zalgo": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "after the first call"
+   },
+   {
+    "l": "log",
+    "s": "first call: user 1"
+   },
+   {
+    "l": "log",
+    "s": "second call: user 1"
+   },
+   {
+    "l": "log",
+    "s": "after the second call"
+   }
+  ]
+ },
+ "create": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the promise exists, the value does not"
+   },
+   {
+    "l": "log",
+    "s": "value: data"
+   }
+  ]
+ },
+ "settle-once": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the executor continues"
+   },
+   {
+    "l": "log",
+    "s": "first"
+   },
+   {
+    "l": "log",
+    "s": "rejected: from the executor"
+   }
+  ]
+ },
+ "many-readers": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "one: 42"
+   },
+   {
+    "l": "log",
+    "s": "two: 42"
+   },
+   {
+    "l": "log",
+    "s": "much later: 42"
+   }
+  ]
+ },
+ "resolved-pending": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "rejected: inner failed"
+   }
+  ]
+ },
+ "eager": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "work starts"
+   },
+   {
+    "l": "log",
+    "s": "nobody has called then"
+   },
+   {
+    "l": "log",
+    "s": "plan starts"
+   },
+   {
+    "l": "log",
+    "s": "plan starts"
+   }
+  ]
+ },
+ "chaining": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada's order, paid"
+   }
+  ]
+ },
+ "forgot-return": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "next step got undefined"
+   },
+   {
+    "l": "log",
+    "s": "inner work finished"
+   }
+  ]
+ },
+ "fork": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "fork: 1"
+   },
+   {
+    "l": "log",
+    "s": "chain: 3"
+   }
+  ]
+ },
+ "passthrough": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "got again: start"
+   },
+   {
+    "l": "log",
+    "s": "got: start"
+   }
+  ]
+ },
+ "thenable": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "sync code"
+   },
+   {
+    "l": "log",
+    "s": "then was called"
+   },
+   {
+    "l": "log",
+    "s": "from a thenable false"
+   }
+  ]
+ },
+ "resolve-same": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "ticks": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "inner"
+   },
+   {
+    "l": "log",
+    "s": "4"
+   }
+  ]
+ },
+ "recover": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3. log and rethrow"
+   },
+   {
+    "l": "log",
+    "s": "1. recover: value from the cache"
+   },
+   {
+    "l": "log",
+    "s": "2. translate: could not load the profile / offline"
+   },
+   {
+    "l": "log",
+    "s": "the caller sees: offline"
+   }
+  ]
+ },
+ "swallow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "logged: offline"
+   },
+   {
+    "l": "log",
+    "s": "rendering user undefined"
+   }
+  ]
+ },
+ "two-args": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "next catch: bug in the success function"
+   }
+  ]
+ },
+ "finally": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hide the spinner"
+   },
+   {
+    "l": "log",
+    "s": "value: ok"
+   },
+   {
+    "l": "log",
+    "s": "hide the spinner"
+   },
+   {
+    "l": "log",
+    "s": "error: bad"
+   }
+  ]
+ },
+ "unhandled": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the script goes on"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught (in promise) Error: nobody listens",
+    "line": 1
+   }
+  ]
+ },
+ "unhandled-node": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the script goes on"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught Error: nobody listens"
+   }
+  ]
+ },
+ "unhandled-event": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "script end"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught (in promise) Error: forgotten",
+    "line": 6
+   },
+   {
+    "l": "log",
+    "s": "report: forgotten"
+   }
+  ]
+ },
+ "promisify": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ id: 7, name: 'Ada' }"
+   },
+   {
+    "l": "log",
+    "s": "bad id"
+   }
+  ]
+ },
+ "constructor-trap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "good reports: no"
+   },
+   {
+    "l": "log",
+    "s": "bad is still pending"
+   }
+  ]
+ },
+ "all": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "fast is ready"
+   },
+   {
+    "l": "log",
+    "s": "slow is ready"
+   },
+   {
+    "l": "log",
+    "s": "[ 'slow', 'fast', 'plain value' ]"
+   }
+  ]
+ },
+ "all-settled": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "fulfilled a.jpg"
+   },
+   {
+    "l": "log",
+    "s": "rejected too large"
+   },
+   {
+    "l": "log",
+    "s": "fulfilled c.jpg"
+   }
+  ]
+ },
+ "any-race": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "race: server A is down"
+   },
+   {
+    "l": "log",
+    "s": "any: server B"
+   },
+   {
+    "l": "log",
+    "s": "any: AggregateError [ 'x', 'y' ]"
+   }
+  ]
+ },
+ "all-continues": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A finished"
+   },
+   {
+    "l": "log",
+    "s": "all: A failed"
+   },
+   {
+    "l": "log",
+    "s": "B finished"
+   }
+  ]
+ },
+ "empty": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "all: []"
+   },
+   {
+    "l": "log",
+    "s": "allSettled: []"
+   },
+   {
+    "l": "log",
+    "s": "any: AggregateError"
+   },
+   {
+    "l": "log",
+    "s": "race after 100 ms: pending"
+   }
+  ]
+ },
+ "timeout": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "in time"
+   },
+   {
+    "l": "log",
+    "s": "timeout after 50 ms"
+   }
+  ]
+ },
+ "sequence": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start a"
+   },
+   {
+    "l": "log",
+    "s": "end a"
+   },
+   {
+    "l": "log",
+    "s": "start b"
+   },
+   {
+    "l": "log",
+    "s": "end b"
+   },
+   {
+    "l": "log",
+    "s": "all saved"
+   }
+  ]
+ },
+ "with-resolvers": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "waiting"
+   },
+   {
+    "l": "log",
+    "s": "the gate is open: by a timer"
+   }
+  ]
+ },
+ "promise-try": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "no try block was needed"
+   },
+   {
+    "l": "log",
+    "s": "value: { a: 1 }"
+   },
+   {
+    "l": "log",
+    "s": "rejected: SyntaxError"
+   }
+  ]
+ },
+ "then-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a"
+   },
+   {
+    "l": "log",
+    "s": "c"
+   },
+   {
+    "l": "log",
+    "s": "b"
+   }
+  ]
+ },
+ "once": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "no"
+   }
+  ]
+ },
+ "return-value": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "after-catch": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "B"
+   },
+   {
+    "l": "log",
+    "s": "C"
+   }
+  ]
+ },
+ "no-function": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "finally-value": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "value"
+   },
+   {
+    "l": "log",
+    "s": "cleanup"
+   }
+  ]
+ },
+ "neighbour": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "next 1"
+   }
+  ]
+ },
+ "all-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "abc"
+   }
+  ]
+ },
+ "race-any": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "race failed 1"
+   },
+   {
+    "l": "log",
+    "s": "any ok 2"
+   }
+  ]
+ },
+ "executor-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok"
+   }
+  ]
+ },
+ "catch-throws": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "abc"
+   }
+  ]
+ },
+ "inner-tick": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "direct"
+   },
+   {
+    "l": "log",
+    "s": "same"
+   },
+   {
+    "l": "log",
+    "s": "wrapped"
+   }
+  ]
+ }
+}
