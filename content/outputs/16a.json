@@ -1,0 +1,442 @@
+{
+ "first-get": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1. the next line runs first: 0 users"
+   },
+   {
+    "l": "log",
+    "s": "2. the answer is here: 2 users"
+   }
+  ]
+ },
+ "ajax-options": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "created 7 Grace"
+   },
+   {
+    "l": "log",
+    "s": "failed 422 A name is needed"
+   }
+  ]
+ },
+ "form-or-json": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "application/x-www-form-urlencoded; charset=UTF-8"
+   },
+   {
+    "l": "log",
+    "s": "name=Pen+%26+ink&amounts%5B%5D=1&amounts%5B%5D=2"
+   },
+   {
+    "l": "log",
+    "s": "application/json"
+   },
+   {
+    "l": "log",
+    "s": "{\"name\":\"Pen & ink\",\"amounts\":[1,2]}"
+   }
+  ]
+ },
+ "fail": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1: 404 error Not Found"
+   },
+   {
+    "l": "log",
+    "s": "1: hide the spinner"
+   },
+   {
+    "l": "log",
+    "s": "2: 200 parsererror"
+   }
+  ]
+ },
+ "three-ways": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "option: Ada"
+   },
+   {
+    "l": "log",
+    "s": "method: Ada"
+   },
+   {
+    "l": "log",
+    "s": "await: Ada"
+   },
+   {
+    "l": "log",
+    "s": "caught: 404 false"
+   }
+  ]
+ },
+ "parallel": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 Ada success 3"
+   },
+   {
+    "l": "log",
+    "s": "Ada 3"
+   }
+  ]
+ },
+ "deferred": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "pending undefined"
+   },
+   {
+    "l": "log",
+    "s": "done: great"
+   },
+   {
+    "l": "log",
+    "s": "fail: maybe later"
+   }
+  ]
+ },
+ "done-throws": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the caller of resolve gets it: in done"
+   },
+   {
+    "l": "log",
+    "s": "catch gets it: in then"
+   }
+  ]
+ },
+ "serialize": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "name=Ada%20%26%20Co&colour=red&colour=blue"
+   },
+   {
+    "l": "log",
+    "s": "name colour colour"
+   },
+   {
+    "l": "log",
+    "s": "name=Ada+%26+Co&colour=red&colour=blue"
+   }
+  ]
+ },
+ "form-submit": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Thanks, email=ada%40example.com | button disabled: false"
+   }
+  ]
+ },
+ "load": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "success <ul id=\"top\"><li>One</li></ul>"
+   }
+  ]
+ },
+ "race": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "bad:  results for ja"
+   },
+   {
+    "l": "log",
+    "s": "good: results for java"
+   }
+  ]
+ },
+ "xss-attack": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "elements in safe: 0"
+   },
+   {
+    "l": "log",
+    "s": "the stranger runs code here"
+   }
+  ]
+ },
+ "xss-create": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "nothing was inserted: 0"
+   },
+   {
+    "l": "log",
+    "s": "attack"
+   }
+  ]
+ },
+ "xss-link": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "javascript: # https://example.com/shop?id=1"
+   }
+  ]
+ },
+ "plugin-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ONE!TWO! 2"
+   }
+  ]
+ },
+ "plugin-full": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ '3 of 10', '16 left' ]"
+   },
+   {
+    "l": "log",
+    "s": "5 of 10"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "extend": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the defaults are now blue"
+   },
+   {
+    "l": "log",
+    "s": "undefined 1"
+   },
+   {
+    "l": "log",
+    "s": "1 undefined"
+   }
+  ]
+ },
+ "no-conflict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined function true"
+   },
+   {
+    "l": "log",
+    "s": "inside, $ is jQuery again: Text"
+   }
+  ]
+ },
+ "batch": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ a: 100, b: 1 }"
+   }
+  ]
+ },
+ "next-line": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "B 0"
+   },
+   {
+    "l": "log",
+    "s": "A 5"
+   }
+  ]
+ },
+ "callbacks-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "success"
+   },
+   {
+    "l": "log",
+    "s": "always"
+   },
+   {
+    "l": "log",
+    "s": "done"
+   },
+   {
+    "l": "log",
+    "s": "complete"
+   }
+  ]
+ },
+ "bad-json": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 hello"
+   },
+   {
+    "l": "log",
+    "s": "2 parsererror"
+   }
+  ]
+ },
+ "param-text": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a=1&b=x%20y"
+   },
+   {
+    "l": "log",
+    "s": "ids[]=1&ids[]=2"
+   },
+   {
+    "l": "log",
+    "s": "ids=1&ids=2"
+   }
+  ]
+ },
+ "deferred-sync": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "done"
+   },
+   {
+    "l": "log",
+    "s": "end"
+   },
+   {
+    "l": "log",
+    "s": "then"
+   }
+  ]
+ },
+ "deferred-late": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a resolved"
+   }
+  ]
+ },
+ "when-array": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "plugin-return": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "plugin-this": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true 1"
+   },
+   {
+    "l": "log",
+    "s": "false P"
+   }
+  ]
+ },
+ "extend-target": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 9"
+   }
+  ]
+ },
+ "text-or-html": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "conflict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined function function"
+   }
+  ]
+ }
+}
