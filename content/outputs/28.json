@@ -1,0 +1,673 @@
+{
+ "first-proxy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "somebody reads name"
+   },
+   {
+    "l": "log",
+    "s": "Ada"
+   },
+   {
+    "l": "log",
+    "s": "somebody reads age"
+   },
+   {
+    "l": "log",
+    "s": "37"
+   }
+  ]
+ },
+ "set-trap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Bad value for age: -1"
+   },
+   {
+    "l": "log",
+    "s": "Unknown field agee"
+   },
+   {
+    "l": "log",
+    "s": "{ name: 'Ada', age: 37 }"
+   }
+  ]
+ },
+ "set-return": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "small-proxies": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "c a 3"
+   },
+   {
+    "l": "log",
+    "s": "2 0"
+   }
+  ]
+ },
+ "hidden-reads": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "get Symbol(Symbol.toPrimitive)"
+   },
+   {
+    "l": "log",
+    "s": "get toString"
+   },
+   {
+    "l": "log",
+    "s": "get Symbol(Symbol.toStringTag)"
+   },
+   {
+    "l": "log",
+    "s": "get toJSON"
+   },
+   {
+    "l": "log",
+    "s": "get then"
+   }
+  ]
+ },
+ "all-traps": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "p.a = 1 -> set, getOwnPropertyDescriptor, defineProperty"
+   },
+   {
+    "l": "log",
+    "s": "p.a -> get"
+   },
+   {
+    "l": "log",
+    "s": "'a' in p -> has"
+   },
+   {
+    "l": "log",
+    "s": "Object.keys(p) -> ownKeys, getOwnPropertyDescriptor"
+   },
+   {
+    "l": "log",
+    "s": "Object.getOwnPropertyDescriptor(p, 'a') -> getOwnPropertyDescriptor"
+   },
+   {
+    "l": "log",
+    "s": "Object.defineProperty(p, 'b', ...) -> defineProperty"
+   },
+   {
+    "l": "log",
+    "s": "delete p.a -> deleteProperty"
+   },
+   {
+    "l": "log",
+    "s": "p() -> apply"
+   },
+   {
+    "l": "log",
+    "s": "new p() -> construct, get"
+   },
+   {
+    "l": "log",
+    "s": "Object.getPrototypeOf(p) -> getPrototypeOf"
+   },
+   {
+    "l": "log",
+    "s": "p instanceof Array -> getPrototypeOf"
+   },
+   {
+    "l": "log",
+    "s": "Object.setPrototypeOf(p, ...) -> setPrototypeOf"
+   },
+   {
+    "l": "log",
+    "s": "Object.isExtensible(p) -> isExtensible"
+   },
+   {
+    "l": "log",
+    "s": "Object.preventExtensions(p) -> preventExtensions"
+   }
+  ]
+ },
+ "hide-keys": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined false [ 'name' ]"
+   },
+   {
+    "l": "log",
+    "s": "{\"name\":\"Ada\"} false"
+   }
+  ]
+ },
+ "virtual-keys": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[] [ 'a', 'b' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'a', 'b' ]"
+   }
+  ]
+ },
+ "apply-trap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5 add 2"
+   },
+   {
+    "l": "log",
+    "s": "Numbers only"
+   }
+  ]
+ },
+ "receiver": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Hi Ada"
+   },
+   {
+    "l": "log",
+    "s": "Hi Eva"
+   }
+  ]
+ },
+ "receiver-tracking": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "total"
+   },
+   {
+    "l": "log",
+    "s": "total, price, count"
+   }
+  ]
+ },
+ "invariants": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError: another value for a fixed property"
+   },
+   {
+    "l": "log",
+    "s": "TypeError: say that it is not there"
+   },
+   {
+    "l": "log",
+    "s": "TypeError: leave it out of the key list"
+   },
+   {
+    "l": "log",
+    "s": "TypeError: say that it was deleted"
+   },
+   {
+    "l": "log",
+    "s": "TypeError: invent a key in a closed object"
+   },
+   {
+    "l": "log",
+    "s": "TypeError: lie about isExtensible"
+   },
+   {
+    "l": "log",
+    "s": "TypeError: return a number from construct"
+   },
+   {
+    "l": "log",
+    "s": "allowed: another value for a normal property 8"
+   }
+  ]
+ },
+ "frozen-target": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "revocable": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "100 { balance: 100 }"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "<Revoked Proxy> object 100"
+   }
+  ]
+ },
+ "private-proxy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "bind-target": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 1 1"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "identity": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false false false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "symbol-basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "symbol false id"
+   },
+   {
+    "l": "log",
+    "s": "42 undefined"
+   },
+   {
+    "l": "log",
+    "s": "{ name: 'Ada', [Symbol(id)]: 42 }"
+   },
+   {
+    "l": "log",
+    "s": "[ 'name' ] {\"name\":\"Ada\"}"
+   }
+  ]
+ },
+ "symbol-for": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "app.id undefined"
+   }
+  ]
+ },
+ "symbol-text": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "key: Symbol(s) | Symbol(s) | s"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "well-known": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 2, 3, 4, 5 ] 5"
+   },
+   {
+    "l": "log",
+    "s": "hint: string"
+   },
+   {
+    "l": "log",
+    "s": "2..5"
+   },
+   {
+    "l": "log",
+    "s": "hint: number"
+   },
+   {
+    "l": "log",
+    "s": "4"
+   },
+   {
+    "l": "log",
+    "s": "hint: default"
+   },
+   {
+    "l": "log",
+    "s": "2..5"
+   },
+   {
+    "l": "log",
+    "s": "[object Range]"
+   }
+  ]
+ },
+ "well-known-more": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'a', 'x', 'y' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'ab', 'cd', 'e' ]"
+   }
+  ]
+ },
+ "dispose": {
+  "env": "Chrome 158.0.8127.107",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "working"
+   },
+   {
+    "l": "log",
+    "s": "closed"
+   }
+  ]
+ },
+ "project-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok    good data works"
+   },
+   {
+    "l": "log",
+    "s": "todo  a missing field throws"
+   },
+   {
+    "l": "log",
+    "s": "todo  a wrong type throws"
+   },
+   {
+    "l": "log",
+    "s": "todo  a bad assignment throws"
+   },
+   {
+    "l": "log",
+    "s": "todo  an unknown key throws"
+   }
+  ]
+ },
+ "project-solution": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "User is not valid\n  adress: is not a known field. Did you mean \"address\"?\n  name: must have a length of at least 1\n  age: must be a whole number, got 3.5\n  address.city: must be text, got 5\n  address.zip: must be 4 digits\n  tags.1: must be text, got 1"
+   },
+   {
+    "l": "log",
+    "s": "Rome reader 0"
+   },
+   {
+    "l": "log",
+    "s": "change: address.city \"Rome\" -> \"Oslo\""
+   },
+   {
+    "l": "log",
+    "s": "change: age undefined -> 36"
+   },
+   {
+    "l": "log",
+    "s": "change: age 36 -> undefined"
+   },
+   {
+    "l": "log",
+    "s": "change: tags [] -> [\"js\",\"css\"]"
+   },
+   {
+    "l": "log",
+    "s": "User is not valid\n  age: must be a number, got \"old\""
+   },
+   {
+    "l": "log",
+    "s": "User is not valid\n  nmae: is not a known field. Did you mean \"name\"?"
+   },
+   {
+    "l": "log",
+    "s": "User is not valid\n  name: is required"
+   },
+   {
+    "l": "log",
+    "s": "User is not valid\n  address.zip: is required"
+   },
+   {
+    "l": "log",
+    "s": "User is not valid\n  tags: must have at most 3 items, got 4\n  tags.3: must be text, got 7"
+   },
+   {
+    "l": "log",
+    "s": "User is not valid\n  tags.9: would leave a gap in the array"
+   },
+   {
+    "l": "log",
+    "s": "[ 'js', 'css' ]"
+   },
+   {
+    "l": "log",
+    "s": "change: phones [{\"kind\":\"home\",\"number\":\"1\"},{\"kind\":\"work\",\"number\":\"2\"}] -> [{\"kind\":\"work\",\"number\":\"2\"},{\"kind\":\"home\",\"number\":\"1\"}]"
+   },
+   {
+    "l": "log",
+    "s": "change: phones.0.number \"2\" -> \"22\""
+   },
+   {
+    "l": "log",
+    "s": "User is not valid\n  phones.0.kind: must be one of \"home\", \"work\", got \"mobile\""
+   },
+   {
+    "l": "log",
+    "s": "change: phones [{\"kind\":\"work\",\"number\":\"22\"},{\"kind\":\"home\",\"number\":\"1\"}] -> [{\"kind\":\"home\",\"number\":\"1\"}]"
+   },
+   {
+    "l": "log",
+    "s": "{\"name\":\"Eva\",\"role\":\"reader\",\"active\":true,\"address\":{\"city\":\"Oslo\",\"zip\":\"0010\"},\"tags\":[\"js\",\"css\"],\"phones\":[{\"kind\":\"home\",\"number\":\"1\"}]}"
+   },
+   {
+    "l": "log",
+    "s": "[ { kind: 'home', number: '1' } ] [ { path: 'name', message: 'must be text, got 1' } ]"
+   }
+  ]
+ },
+ "read-missing": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 none false"
+   }
+  ]
+ },
+ "through": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5 6 false"
+   }
+  ]
+ },
+ "key-type": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "string string symbol"
+   }
+  ]
+ },
+ "unique": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false 2 1 1"
+   }
+  ]
+ },
+ "set-false": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 false"
+   }
+  ]
+ },
+ "count-gets": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "wrong-this": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 1"
+   }
+  ]
+ },
+ "apply-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 function [ 3, 4 ]"
+   }
+  ]
+ },
+ "map-proxy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "to-primitive": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10 text text1 true"
+   }
+  ]
+ },
+ "keys-traps": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a a,z"
+   }
+  ]
+ },
+ "invariant": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "inherits-proxy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 no b"
+   }
+  ]
+ }
+}
