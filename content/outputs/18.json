@@ -1,0 +1,571 @@
+{
+ "first-scope": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "outside function block"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "var-escapes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 b"
+   }
+  ]
+ },
+ "bare-block": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "42"
+   },
+   {
+    "l": "log",
+    "s": "again"
+   }
+  ]
+ },
+ "switch-block": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "9 ReferenceError"
+   }
+  ]
+ },
+ "global-parts": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "two-scripts": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "from script 1 | undefined | also from script 1"
+   }
+  ]
+ },
+ "script-clash": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "script 1 is ready"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: Identifier 'config' has already been declared"
+   },
+   {
+    "l": "log",
+    "s": "script 3: library"
+   }
+  ]
+ },
+ "window-name": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "string"
+   },
+   {
+    "l": "log",
+    "s": "number"
+   }
+  ]
+ },
+ "module-private": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false false"
+   }
+  ]
+ },
+ "fn-expr-name": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "24 undefined"
+   }
+  ]
+ },
+ "param-scope": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "outer"
+   }
+  ]
+ },
+ "not-found": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: unknown is not defined",
+    "line": 3
+   }
+  ]
+ },
+ "lexical-callback": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "inches [ '1 cm', '2 cm' ]"
+   }
+  ]
+ },
+ "shadow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "changed"
+   },
+   {
+    "l": "log",
+    "s": "outer"
+   }
+  ]
+ },
+ "extra-let": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ '' ]"
+   }
+  ]
+ },
+ "illegal-shadow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: Identifier 'x' has already been declared",
+    "line": 4
+   }
+  ]
+ },
+ "fn-below": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "User: Ada Lovelace"
+   }
+  ]
+ },
+ "fn-var-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   }
+  ]
+ },
+ "var-twice": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "tdz-basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "read: ReferenceError"
+   },
+   {
+    "l": "log",
+    "s": "write: ReferenceError"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   }
+  ]
+ },
+ "two-messages": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "temporal": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10"
+   }
+  ]
+ },
+ "temporal-early": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   },
+   {
+    "l": "log",
+    "s": "10"
+   }
+  ]
+ },
+ "self-init": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   },
+   {
+    "l": "log",
+    "s": "1 undefined"
+   }
+  ]
+ },
+ "param-tdz": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   },
+   {
+    "l": "log",
+    "s": "[ 5, 100 ]"
+   }
+  ]
+ },
+ "typeof-both": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   }
+  ]
+ },
+ "class-tdz": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "block-fn-strict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ready"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "block-fn-skipped": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "block-fn-better": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "run"
+   }
+  ]
+ },
+ "implicit": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "6"
+   },
+   {
+    "l": "log",
+    "s": "6 true"
+   }
+  ]
+ },
+ "implicit-strict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: total is not defined",
+    "line": 3
+   }
+  ]
+ },
+ "loop-let-var": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 0, 1, 2 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 3, 3, 3 ]"
+   }
+  ]
+ },
+ "loop-two-scopes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "body"
+   },
+   {
+    "l": "log",
+    "s": "body"
+   }
+  ]
+ },
+ "d-chain": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "d-var-block": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number undefined"
+   }
+  ]
+ },
+ "d-hoist-var": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "d-lexical": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "red"
+   },
+   {
+    "l": "log",
+    "s": "black"
+   }
+  ]
+ },
+ "d-tdz-block": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   },
+   {
+    "l": "log",
+    "s": "inner"
+   }
+  ]
+ },
+ "d-typeof": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   }
+  ]
+ },
+ "d-fn-types": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "function undefined"
+   },
+   {
+    "l": "log",
+    "s": "number function"
+   }
+  ]
+ },
+ "d-shadow-param": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "11 10"
+   }
+  ]
+ },
+ "d-param-default": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "outer outer! inner"
+   },
+   {
+    "l": "log",
+    "s": "given given! inner"
+   }
+  ]
+ },
+ "d-ab": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10"
+   },
+   {
+    "l": "log",
+    "s": "undefined number"
+   }
+  ]
+ },
+ "d-block-fn": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "function"
+   },
+   {
+    "l": "log",
+    "s": "function"
+   }
+  ]
+ },
+ "d-loop-timer": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "var 2"
+   },
+   {
+    "l": "log",
+    "s": "var 2"
+   },
+   {
+    "l": "log",
+    "s": "let 0"
+   },
+   {
+    "l": "log",
+    "s": "let 1"
+   }
+  ]
+ }
+}

@@ -92,7 +92,7 @@ export function runHTML(holder, { html = '', css = '', js = '', files = {}, test
       if (!f.isConnected) return end('gone');
       f.contentWindow?.postMessage('sb-ping', '*');
     }, 500);
-    const wrap = on; on = (d) => { if (d.k === 'uncaught' && bad && /SyntaxError/.test(d.text)) d.line = bad.line; wrap(d); };
+    const wrap = on; on = (d) => { if (d.k === 'uncaught' && bad && /SyntaxError/.test(d.text)) d.line = bad.line; if (d.k === 'uncaught') d.text = d.text.replace("Failed to execute 'write' on 'Document': ", ''); /* the sandbox writes the page, the reader's code does not */ wrap(d); };
     // Chrome can run a new page's scripts before the page has a size: offsetHeight is 0 and innerText shows hidden text.
     // So an empty frame loads first (sandbox/boot.js), reports when it has a size, and then writes the page into itself.
     const sized = (e) => { if (e.source !== f.contentWindow || e.data !== 'sb-sized') return; removeEventListener('message', sized); if (!over) f.contentWindow.postMessage({ plain: build(false), padded: build(true) }, '*'); };
