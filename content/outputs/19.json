@@ -1,0 +1,658 @@
+{
+ "explicit": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "6"
+   },
+   {
+    "l": "log",
+    "s": "51"
+   },
+   {
+    "l": "log",
+    "s": "4"
+   },
+   {
+    "l": "log",
+    "s": "51 10"
+   }
+  ]
+ },
+ "to-boolean": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true"
+   },
+   {
+    "l": "log",
+    "s": "true true true"
+   }
+  ]
+ },
+ "to-number": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 0"
+   },
+   {
+    "l": "log",
+    "s": "0 NaN"
+   },
+   {
+    "l": "log",
+    "s": "0 0 0"
+   },
+   {
+    "l": "log",
+    "s": "42 42 NaN NaN"
+   },
+   {
+    "l": "log",
+    "s": "31 1000 -0 Infinity"
+   }
+  ]
+ },
+ "parse-vs-number": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "\"42px\" NaN 42 42"
+   },
+   {
+    "l": "log",
+    "s": "\"\" 0 NaN NaN"
+   },
+   {
+    "l": "log",
+    "s": "\"1e3\" 1000 1 1000"
+   },
+   {
+    "l": "log",
+    "s": "\"0x1f\" 31 0 0"
+   },
+   {
+    "l": "log",
+    "s": "\"3.9\" 3.9 3 3.9"
+   },
+   {
+    "l": "log",
+    "s": "\"1_000\" NaN 1 1"
+   }
+  ]
+ },
+ "empty-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 0"
+   },
+   {
+    "l": "log",
+    "s": "null 12.5 null"
+   }
+  ]
+ },
+ "refuse": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Number(symbol) TypeError"
+   },
+   {
+    "l": "log",
+    "s": "+symbol TypeError"
+   },
+   {
+    "l": "log",
+    "s": "Number(10n) 10"
+   },
+   {
+    "l": "log",
+    "s": "+10n TypeError"
+   },
+   {
+    "l": "log",
+    "s": "10n + 1 TypeError"
+   },
+   {
+    "l": "log",
+    "s": "10n + BigInt(1) 11n"
+   }
+  ]
+ },
+ "to-string": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "null undefined true"
+   },
+   {
+    "l": "log",
+    "s": "0 1e+21 0.30000000000000004 10"
+   },
+   {
+    "l": "log",
+    "s": "1,2  1,2,3"
+   },
+   {
+    "l": "log",
+    "s": ",,3 [object Object]"
+   },
+   {
+    "l": "log",
+    "s": "Symbol(id)"
+   }
+  ]
+ },
+ "symbol-text": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Symbol(id) Symbol(id) id"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot convert a Symbol value to a string",
+    "line": 3
+   }
+  ]
+ },
+ "property-keys": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ '1': 'ONE', '[object Object]': 'second object' }"
+   },
+   {
+    "l": "log",
+    "s": "number text 2"
+   }
+  ]
+ },
+ "inherited": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true 1,2"
+   },
+   {
+    "l": "log",
+    "s": "true [object Object]"
+   },
+   {
+    "l": "log",
+    "s": "0 7 NaN NaN"
+   }
+  ]
+ },
+ "own-methods": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3000 true"
+   },
+   {
+    "l": "log",
+    "s": "1.5 km 1.5 km"
+   },
+   {
+    "l": "log",
+    "s": "Distance: 1500"
+   },
+   {
+    "l": "log",
+    "s": "1.5 km true"
+   }
+  ]
+ },
+ "symbol-to-primitive": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "21 °C 22 true"
+   },
+   {
+    "l": "log",
+    "s": "string default true true"
+   }
+  ]
+ },
+ "date-hint": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "86400000"
+   },
+   {
+    "l": "log",
+    "s": "string number"
+   },
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "value-of-throws": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5.00 EUR"
+   },
+   {
+    "l": "log",
+    "s": "Compare Money with money.compare(other)"
+   }
+  ]
+ },
+ "plus": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "12 12 33 123"
+   },
+   {
+    "l": "log",
+    "s": "2 true 1 NaN"
+   },
+   {
+    "l": "log",
+    "s": " [object Object] 12 12"
+   }
+  ]
+ },
+ "minus": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5 14 NaN"
+   },
+   {
+    "l": "log",
+    "s": "3 0 0"
+   },
+   {
+    "l": "log",
+    "s": "7 7"
+   }
+  ]
+ },
+ "famous-total": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "105"
+   },
+   {
+    "l": "log",
+    "s": "15"
+   }
+  ]
+ },
+ "relational": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false false"
+   },
+   {
+    "l": "log",
+    "s": "true false true"
+   },
+   {
+    "l": "log",
+    "s": "true true false false"
+   },
+   {
+    "l": "log",
+    "s": "false false"
+   }
+  ]
+ },
+ "null-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false false true"
+   }
+  ]
+ },
+ "sort-text": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 10, 100, 9 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 1, 9, 10, 100 ]"
+   }
+  ]
+ },
+ "four-equalities": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "==        false true"
+   },
+   {
+    "l": "log",
+    "s": "===       false true"
+   },
+   {
+    "l": "log",
+    "s": "Object.is true false"
+   },
+   {
+    "l": "log",
+    "s": "includes  true true"
+   },
+   {
+    "l": "log",
+    "s": "indexOf   -1 0"
+   },
+   {
+    "l": "log",
+    "s": "Set size  1 1"
+   }
+  ]
+ },
+ "object-identity": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false false false true"
+   },
+   {
+    "l": "log",
+    "s": "false true true"
+   },
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "loose": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true false"
+   },
+   {
+    "l": "log",
+    "s": "true true false false"
+   },
+   {
+    "l": "log",
+    "s": "true false false false"
+   },
+   {
+    "l": "log",
+    "s": "true true false true"
+   }
+  ]
+ },
+ "famous": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false 0  0"
+   }
+  ]
+ },
+ "not-transitive": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true false"
+   }
+  ]
+ },
+ "equals-true": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false false"
+   },
+   {
+    "l": "log",
+    "s": "the normal test works"
+   }
+  ]
+ },
+ "is-nan": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "null true true"
+   },
+   {
+    "l": "log",
+    "s": "\"abc\" true false"
+   },
+   {
+    "l": "log",
+    "s": "undefined true false"
+   },
+   {
+    "l": "log",
+    "s": "\"\" false false"
+   },
+   {
+    "l": "log",
+    "s": "\"5\" false false"
+   }
+  ]
+ },
+ "wrappers": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "this runs"
+   },
+   {
+    "l": "log",
+    "s": "object true false"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "text-false": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "debug is on?!"
+   },
+   {
+    "l": "log",
+    "s": "false 0"
+   }
+  ]
+ },
+ "switch-strict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "no match for string"
+   }
+  ]
+ },
+ "plus-minus": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "34 -1 12"
+   }
+  ]
+ },
+ "empty-things": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 0 NaN"
+   }
+  ]
+ },
+ "null-undefined": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 NaN"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "bool-math": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "21"
+   },
+   {
+    "l": "log",
+    "s": "1truetrue"
+   }
+  ]
+ },
+ "truthy-loose": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false true"
+   }
+  ]
+ },
+ "array-loose": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "chain-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "banana": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "baNaNa"
+   }
+  ]
+ },
+ "hint-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 21 3 21"
+   }
+  ]
+ },
+ "value-of-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "9 101 true"
+   }
+  ]
+ },
+ "same-value": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "-1 true true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "key-collision": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 text true"
+   }
+  ]
+ },
+ "loose-triangle": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true false"
+   },
+   {
+    "l": "log",
+    "s": "false false"
+   }
+  ]
+ }
+}
