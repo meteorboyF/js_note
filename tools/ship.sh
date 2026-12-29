@@ -5,8 +5,8 @@ PREV=$(git rev-parse origin/main); LIVE=$(curl -s "https://meteorboyf.github.io/
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 timeout 120 node tools/check.mjs >"$T/code" 2>&1 & A=$!
 timeout 120 node tools/ui-check.mjs "$1" >"$T/ui" 2>&1 & B=$!
-wait $A; a=$?; wait $B; b=$?
-timeout 60 node tools/firefox.mjs "$1" >"$T/ff" 2>&1; f=$?
+timeout 90 node tools/firefox.mjs "$1" >"$T/ff" 2>&1 & C=$!
+wait $A; a=$?; wait $B; b=$?; wait $C; f=$?
 tail -4 "$T/code"; tail -3 "$T/ui"; grep -A2 'OUTPUT DIFFERS' "$T/ff"; tail -1 "$T/ff"
 [ $a = 0 ] || cat "$T/code"; [ $b = 0 ] || cat "$T/ui"
 [ $a$b = 00 ] || { echo "NOT PUSHED"; exit 1; }

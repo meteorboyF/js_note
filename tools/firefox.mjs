@@ -26,7 +26,7 @@ try {
     const C = new URL('../content/', import.meta.url), m = parseModule(await readFile(new URL(mod + '.md', C), 'utf8')), rec = JSON.parse(await readFile(new URL(`outputs/${mod}.json`, C), 'utf8')), list = runnables(m).filter((r) => r.fence.flags[0] !== 'node'); let same = 0;
     await Promise.all(list.map(async ({ id: ex, fence: f }) => {
       const o = JSON.stringify(f.flags[0] === 'play' ? { ...splitPage(f.text), wait: +f.wait || 0 } : { mode: f.mode || 'script', wait: +f.wait || 0 });
-      const r = await ev(f.flags[0] === 'play' ? `page(${o})` : `js(${JSON.stringify(f.text)},${o})`), got = r.ev.filter((e) => e.k === 'log' || e.k === 'uncaught').map((e) => e.text), want = rec[ex].lines.map((l) => l.s);
+      const r = await ev(f.flags[0] === 'play' ? `page(${o})` : `js(${JSON.stringify(f.text)},${o})`), shape = (t) => (f.flags.includes('vary') || f.vary !== undefined ? t.replace(/\d+/g, '#') : t), got = r.ev.filter((e) => e.k === 'log' || e.k === 'uncaught').map((e) => shape(e.text)), want = rec[ex].lines.map((l) => shape(l.s)); // random examples: compare the form only
       if (JSON.stringify(got) === JSON.stringify(want)) return same++;
       const type = (x) => (/^Uncaught/.test(x) ? /(\w*Error)/.exec(x)?.[1] || x : x), wording = JSON.stringify(got.map(type)) === JSON.stringify(want.map(type)); if (!wording) bad++;
       console.log(`${mod} ${ex}: ${wording ? 'only the error wording differs' : 'OUTPUT DIFFERS'}\n   Chrome:  ${want.join(' / ')}\n   Firefox: ${got.join(' / ')}`);

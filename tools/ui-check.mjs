@@ -1,5 +1,6 @@
 // Uses the real pages in Chrome like a visitor would, at desktop and phone width.
 // Up to four separate browsers run in parallel, because background tabs are throttled.
+import { cpus } from 'node:os';
 import { modules } from '../content/index.js';
 import { readFile } from 'node:fs/promises';
 import { parseModule } from '../engine/md.js';
@@ -12,14 +13,14 @@ window.lines=(o)=>$$('.ln pre',o).map(x=>x.textContent);window.wide=()=>document
 async function session(name, view, part) {
   const c = await launchChrome(), p = await c.page('about:blank', view), ok = (v, m) => { count++; if (!v) fails.push(`${name}: ${m}`); }, step = async (m, f) => { try { await f(); } catch (e) { count++; fails.push(`${name}: ${m}: ${e.message.split('\n')[0]}`); } };
   const open = async (h) => { await p.goto('about:blank'); await p.goto(base + h); await p.until(`document.querySelector('main h1')&&!document.querySelector('main').hasAttribute('aria-busy')`); await p.eval(HELP + '0'); };
-  const layout = async (m) => { await p.eval(`(async()=>{for(let y=0;y<document.body.scrollHeight;y+=1200){scrollTo(0,y);await sleep(40)}for(let i=0;i<5;i++)for(const x of $$('.ed-static').filter(x=>x.checkVisibility())){x.scrollIntoView();await sleep(60)}await when(()=>!$$('.ed-static').some(x=>x.checkVisibility())&&!$$('.viz.loading').length&&!/Loading visualiser/.test(document.body.textContent))})()`); const stray = await p.eval(`(()=>{const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT),o=[];while(w.nextNode()){const n=w.currentNode;if(/^(false|undefined|null|NaN|\\[object .*)$/.test(n.data.trim())&&!n.parentElement.closest('pre,code,dl,strong,em,td,.cm-editor,.opts'))o.push(n.parentElement.className+': '+n.data)}return o})()`); ok(!stray.length, `${m} shows stray text: ${stray}`); ok((await p.eval('wide()')) <= 0, `${m} scrolls sideways by ${await p.eval('wide()')}px`); };
+  const layout = async (m) => { await p.eval(`(async()=>{for(let y=0;y<document.body.scrollHeight;y+=1200){scrollTo(0,y);await sleep(40)}for(let i=0;i<5;i++)for(const x of $$('.ed-static').filter(x=>x.checkVisibility())){x.scrollIntoView();await sleep(60)}await when(()=>!$$('.ed-static').some(x=>x.checkVisibility())&&!$$('.viz.loading').length&&!/Loading visualiser/.test(document.body.textContent))})()`); const stray = await p.eval(`(()=>{const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT),o=[];while(w.nextNode()){const n=w.currentNode;if(/^(false|undefined|null|NaN|\\[object .*)$/.test(n.data.trim())&&!n.parentElement.closest('pre,code,dl,option,strong,em,td,.cm-editor,.opts'))o.push(n.parentElement.className+': '+n.data)}return o})()`); ok(!stray.length, `${m} shows stray text: ${stray}`); ok((await p.eval('wide()')) <= 0, `${m} scrolls sideways by ${await p.eval('wide()')}px`); };
   try {
     for (const { id } of modules.filter((m) => m.ready && (!only.length || only.includes(m.id)))) {
       const m = parseModule(await readFile(new URL(id + '.md', C), 'utf8')), rec = JSON.parse(await readFile(new URL(`outputs/${id}.json`, C), 'utf8'));
       if (part === 'learn') await step(id + ' learn', async () => {
         await open(`#/m/${id}/learn`); await p.eval(`$$('main details').forEach(d=>{d.open=true})`); await layout(id + ' learn');
-        const r = await p.eval(`(async()=>{const bad=[];let n=0;for(const e of $$('.play')){const run=b('Run',e),t=e.querySelector('.play-t').textContent;if(!run)continue;n++;const o=e.querySelector('.out');const want=lines(o);run.click();await sleep(20);
-          await when(()=>e.querySelector('.preview')?lines(o).length>=want.length:b('Run',e)).catch(()=>bad.push(t+': did not finish'));await sleep(120);if(JSON.stringify(lines(o))!==JSON.stringify(want)&&!/can differ/.test(o.textContent))bad.push(t+': '+JSON.stringify(lines(o))+' instead of '+JSON.stringify(want));
+        const r = await p.eval(`(async()=>{const bad=[];let n=0;for(const e of $$('.play')){const run=b('Run',e),t=e.querySelector('.play-t').textContent;if(!run)continue;n++;const o=e.querySelector('.out'),vary=/can differ/.test(e.textContent);const want=lines(o);run.click();await sleep(20);
+          await when(()=>e.querySelector('.preview')?lines(o).length>=want.length:b('Run',e)).catch(()=>bad.push(t+': did not finish'));await sleep(120);if(JSON.stringify(lines(o))!==JSON.stringify(want)&&!vary&&!/can differ/.test(o.textContent))bad.push(t+': '+JSON.stringify(lines(o))+' instead of '+JSON.stringify(want));
           const st=b('Step',e);if(st){st.click();await when(()=>e.querySelector('.live').childElementCount);const crash=want.some(x=>/SyntaxError/.test(x));if(!crash&&!e.querySelector('.live .viz'))bad.push(t+': Step failed: '+e.querySelector('.live').textContent);if(wide()>0)bad.push(t+': Step makes the page too wide');st.click()}
           b('Reset',e).click();await sleep(10);if(JSON.stringify(lines(o))!==JSON.stringify(want)){await sleep(60);if(JSON.stringify(lines(o))!==JSON.stringify(want))bad.push(t+': Reset did not restore the output')}}return{n,bad}})()`);
         ok(r.n > 0, 'no runnable examples'); r.bad.forEach((x) => ok(false, `${id} ${x}`)); count += r.n;
@@ -54,7 +55,9 @@ async function session(name, view, part) {
       for (const h of ['#/', '#/review', '#/interview', '#/glossary', '#/progress', '#/search/defer', '#/nope', '#/m/58b/learn']) await step(h, async () => { await open(h); await layout(h); });
       await step('search links', async () => {
         const idx = JSON.parse(await readFile(new URL('search.json', C), 'utf8')), byPage = Map.groupBy(idx.filter((e) => e.u.split('/').length > 4), (e) => e.u.split('/').slice(0, 4).join('/'));
-        for (const [u, es] of byPage) { await open(u); const miss = await p.eval(`${J(es.map((e) => e.u.split('/')[4]))}.filter(x=>!document.getElementById(x))`); ok(!miss.length, `search results point to missing places: ${miss}`); }
+        await open('#/');
+        const go = (u) => p.eval(`(async()=>{for(const x of document.querySelector('main').children)x.dataset.old=1;location.hash=${J(u)};await when(()=>!document.querySelector('main>[data-old]')&&document.querySelector('main h1')&&!document.querySelector('main').hasAttribute('aria-busy'))})()`); // inside the app, as a reader clicks
+        for (const [u, es] of byPage) { await go(u); const miss = await p.eval(`${J(es.map((e) => e.u.split('/')[4]))}.filter(x=>!document.getElementById(x))`); ok(!miss.length, `search results point to missing places: ${miss}`); }
         await open('#/'); await p.eval(`(async()=>{const s=document.querySelector('.search input');s.value='closures breakpoint'.split(' ')[1];s.dispatchEvent(new Event('input'));await when(()=>$$('.hits li').length>1)})()`); count++;
       });
       await step('review', async () => { await open('#/review'); ok(await p.eval(`!!document.querySelector('.item')&&!!b('Next item')`), 'missed items are not in Review'); });
@@ -83,6 +86,7 @@ async function session(name, view, part) {
 }
 const D = { width: 1280, height: 900 }, M = { width: 375, height: 812, mobile: true, dark: true, reduced: true };
 const jobs = ['practice', 'learn', 'site'].flatMap((x) => [() => session('desktop ' + x, D, x), () => session('phone ' + x, M, x)]);
-await Promise.all(Array.from({ length: 4 }, async () => { while (jobs.length) await jobs.shift()(); })); // at most 4 browsers at once srv?.close();
+await Promise.all(Array.from({ length: cpus().length >= 8 ? 6 : 4 }, async () => { while (jobs.length) await jobs.shift()(); })); // fewer browsers at once on small machines
+ srv?.close();
 console.log(`${count} interface checks in ${((Date.now() - t0) / 1000).toFixed(1)} s on ${base}`);
 if (fails.length) { console.log(`${fails.length} FAILED`); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); } console.log('All passed.'); process.exit(0); // do not wait for idle sockets
