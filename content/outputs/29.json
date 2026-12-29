@@ -1,0 +1,627 @@
+{
+ "run-to-completion": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "loop is done"
+   },
+   {
+    "l": "log",
+    "s": "timer: waited at least 200 ms? true"
+   }
+  ]
+ },
+ "micro-before-task": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 script"
+   },
+   {
+    "l": "log",
+    "s": "2 script end"
+   },
+   {
+    "l": "log",
+    "s": "3 first then"
+   },
+   {
+    "l": "log",
+    "s": "4 second then"
+   },
+   {
+    "l": "log",
+    "s": "5 timeout"
+   }
+  ]
+ },
+ "queue-microtask": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "script"
+   },
+   {
+    "l": "log",
+    "s": "a: queueMicrotask"
+   },
+   {
+    "l": "log",
+    "s": "b: then"
+   },
+   {
+    "l": "log",
+    "s": "c: queueMicrotask"
+   }
+  ]
+ },
+ "executor-sync": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "log",
+    "s": "B"
+   },
+   {
+    "l": "log",
+    "s": "C"
+   },
+   {
+    "l": "log",
+    "s": "D"
+   },
+   {
+    "l": "log",
+    "s": "E"
+   }
+  ]
+ },
+ "timeout-basics": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "registered"
+   },
+   {
+    "l": "log",
+    "s": "Hello Ada!"
+   }
+  ]
+ },
+ "zero-not-now": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "next line: false"
+   },
+   {
+    "l": "log",
+    "s": "microtask: false"
+   },
+   {
+    "l": "log",
+    "s": "in the timer: true"
+   }
+  ]
+ },
+ "timer-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 ms, first"
+   },
+   {
+    "l": "log",
+    "s": "0 ms, second"
+   },
+   {
+    "l": "log",
+    "s": "no delay given"
+   },
+   {
+    "l": "log",
+    "s": "100 ms"
+   }
+  ]
+ },
+ "clear-queued": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "first clears second"
+   }
+  ]
+ },
+ "clamping": {
+  "env": "Chrome 158.0.8127.107",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 12, 0, 0, 0, 0, 0, 4, 7, 8, 8 ]"
+   }
+  ]
+ },
+ "max-delay": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "30 days are over"
+   },
+   {
+    "l": "log",
+    "s": "200 ms are over"
+   }
+  ]
+ },
+ "measure-time": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "measured at least 300: true"
+   },
+   {
+    "l": "log",
+    "s": "counted less than measured: true"
+   }
+  ]
+ },
+ "interval-chain": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start 1 open requests: 1"
+   },
+   {
+    "l": "log",
+    "s": "start 2 open requests: 1"
+   },
+   {
+    "l": "log",
+    "s": "start 3 open requests: 1"
+   },
+   {
+    "l": "log",
+    "s": "stop"
+   }
+  ]
+ },
+ "try-timer": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "try block is over"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught Error: from the timer",
+    "line": 3
+   },
+   {
+    "l": "log",
+    "s": "the next task still runs"
+   }
+  ]
+ },
+ "loading-bug": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": []
+ },
+ "loading-fix": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": []
+ },
+ "raf-animation": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "end: translateX(200px)"
+   }
+  ]
+ },
+ "idle": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "page is ready"
+   },
+   {
+    "l": "log",
+    "s": "job: index"
+   },
+   {
+    "l": "log",
+    "s": "job: stats"
+   },
+   {
+    "l": "log",
+    "s": "job: cache"
+   },
+   {
+    "l": "log",
+    "s": "all jobs done"
+   }
+  ]
+ },
+ "starvation": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "script end, count is 1"
+   },
+   {
+    "l": "log",
+    "s": "timer runs, count is 100000"
+   }
+  ]
+ },
+ "starve-forever": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the script has ended"
+   },
+   {
+    "l": "note",
+    "s": "Stopped: the code blocked its thread for 2 seconds. This is usually an infinite loop."
+   }
+  ]
+ },
+ "chunks": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "one block, frames painted: 0"
+   },
+   {
+    "l": "log",
+    "s": "ten parts, frames painted > 0: true"
+   }
+  ]
+ },
+ "yield-helper": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the script goes on"
+   },
+   {
+    "l": "log",
+    "s": "sum 15"
+   }
+  ]
+ },
+ "click-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "listener 1"
+   },
+   {
+    "l": "log",
+    "s": "listener 2"
+   },
+   {
+    "l": "log",
+    "s": "after click()"
+   },
+   {
+    "l": "log",
+    "s": "microtask 1"
+   },
+   {
+    "l": "log",
+    "s": "microtask 2"
+   }
+  ]
+ },
+ "batching": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "all set"
+   },
+   {
+    "l": "log",
+    "s": "update the page: { name: 'Ada', age: 36, city: 'London' }"
+   }
+  ]
+ },
+ "node-order": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 script"
+   },
+   {
+    "l": "log",
+    "s": "2 nextTick"
+   },
+   {
+    "l": "log",
+    "s": "3 promise"
+   },
+   {
+    "l": "log",
+    "s": "4 microtask"
+   },
+   {
+    "l": "log",
+    "s": "5 timeout"
+   },
+   {
+    "l": "log",
+    "s": "6 immediate from a file callback"
+   },
+   {
+    "l": "log",
+    "s": "7 timeout from a file callback"
+   }
+  ]
+ },
+ "sync-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "B"
+   },
+   {
+    "l": "log",
+    "s": "A"
+   }
+  ]
+ },
+ "promise-timer": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "script"
+   },
+   {
+    "l": "log",
+    "s": "promise"
+   },
+   {
+    "l": "log",
+    "s": "timer"
+   }
+  ]
+ },
+ "executor": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "delay-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "fast"
+   },
+   {
+    "l": "log",
+    "s": "fast too"
+   },
+   {
+    "l": "log",
+    "s": "slow"
+   }
+  ]
+ },
+ "called-now": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hello"
+   },
+   {
+    "l": "log",
+    "s": "end"
+   }
+  ]
+ },
+ "chain-vs-queue": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a1"
+   },
+   {
+    "l": "log",
+    "s": "b1"
+   },
+   {
+    "l": "log",
+    "s": "a2"
+   },
+   {
+    "l": "log",
+    "s": "b2"
+   }
+  ]
+ },
+ "micro-in-timer": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "t1"
+   },
+   {
+    "l": "log",
+    "s": "m"
+   },
+   {
+    "l": "log",
+    "s": "t2"
+   }
+  ]
+ },
+ "timer-in-micro": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "D"
+   },
+   {
+    "l": "log",
+    "s": "C"
+   },
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "log",
+    "s": "B"
+   }
+  ]
+ },
+ "var-loop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "clear-inside": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start 0"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "late-flag": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false 1000"
+   }
+  ]
+ },
+ "full-mix": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "4"
+   },
+   {
+    "l": "log",
+    "s": "8"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   },
+   {
+    "l": "log",
+    "s": "7"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "6"
+   }
+  ]
+ },
+ "error-task": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "caught"
+   },
+   {
+    "l": "log",
+    "s": "finally"
+   },
+   {
+    "l": "log",
+    "s": "m"
+   },
+   {
+    "l": "log",
+    "s": "next"
+   }
+  ]
+ }
+}
