@@ -2,7 +2,7 @@ import { h } from '../ui.js';
 import { player } from './player.js';
 import { show, runCase } from './arraymodel.js';
 export function arraylab(def) {
-  const box = h('div', { class: 'lab' }), pick = (i) => def.cases[i];
+  const box = h('div', { class: 'alab' }), pick = (i) => def.cases[i];
   const row = (name, v, old) => h('div', { class: 'lr' }, h('span', {}, name), Array.isArray(v) ? h('div', { class: 'cells' }, v.length ? v.map((x, i) => h('div', { class: 'cell' + (old && (i >= old.length || show(old[i]) !== show(x)) ? ' new' : '') }, h('small', {}, i), h('code', {}, show(x)))) : h('em', {}, 'an empty array')) : h('code', { class: 'val' }, show(v)));
   const steps = (c) => { const r = runCase(def, c); return [
     { c, a: r.before, say: `This is the array a. Next, ${c.call} will run. Will a change? What comes back?` },

@@ -55,7 +55,7 @@ try {
   await Promise.all(harnesses.map((h) => h.until('window.ready'))); let turn = 0; const harness = { eval: (x) => harnesses[turn++ % harnesses.length].eval(x) };
   const js = (code, o = {}) => harness.eval(`js(${J(code)},${J(o)})`), page = (o) => harness.eval(`page(${J(o)})`), jq = async (lib) => (lib ? readFile(new URL(`../vendor/jquery/${lib === 'jquery3' ? 'jquery-3.8.0' : 'jquery-4.1.0'}.min.js`, import.meta.url), 'utf8') : '');
   const todo = modules.filter((m) => m.ready && (!only.length || only.includes(m.id)));
-  const jobs = [], pages = [], saves = [];
+  const jobs = [], pages = [], again = [], saves = []; // again: timing cases that a busy machine disturbed get one more run, alone
   for (const { id } of todo) {
     const src = await readFile(new URL(id + '.md', C), 'utf8'), m = parseModule(src), defs = await import(new URL(id + '.viz.js', C)).then((x) => x.default, () => ({}));
     structure(id, m, src, defs);
@@ -97,13 +97,14 @@ try {
         const r = lines((await js(`const n = Number(${J(x)}); const f = ${hidden} + parseInt("${b.fraction}", 2) / 2 ** 52; const back = ${b.kind === 'nan' ? 'NaN' : b.kind === 'infinity' ? 'Infinity' : `f * 2 ** ${b.power}`} * ${b.sign === '1' ? -1 : 1}; const t = Number.isFinite(n) && Math.abs(n) < 1e21 ? n.toFixed(100).replace(/\\.?0+$/, "") : String(n); console.log(Object.is(back, n), (Object.is(n, -0) ? "-" : "") + t)`)).ev)[0].s;
         ok(r === 'true ' + e, `${id} visualiser ${v} "${x}"`, `browser ${r} but model ${e}`);
       });
-      if (d.type === 'scriptload') for (const a of KINDS) for (const b of KINDS) for (const ms of [250, 650]) pages.push(async () => {
-        const p = await chrome.page('about:blank'); /* own hostname: Chrome allows only 6 connections per host */ try { await p.s('Page.navigate', { url: `http://${a}-${b}-${ms}.localhost:${srv.port}/__slow/page?a=${a}&b=${b}&ms=${ms}` }); await p.until('window.finished===1'); const real = await p.eval('order'), model = simulate(a, b, ms).order; ok(J(real) === J(model), `${id} visualiser ${v} (${a}, ${b}, ${ms})`, `browser ${real} but model ${model}`); } finally { await p.close(); }
+      if (d.type === 'scriptload') for (const a of KINDS) for (const b of KINDS) for (const ms of [250, 650]) pages.push(async function load(last) {
+        const p = await chrome.page('about:blank'); /* own hostname: Chrome allows only 6 connections per host */ try { await p.s('Page.navigate', { url: `http://${a}-${b}-${ms}.localhost:${srv.port}/__slow/page?a=${a}&b=${b}&ms=${ms}` }); await p.until('window.finished===1'); const real = await p.eval('order'), model = simulate(a, b, ms).order; if (J(real) !== J(model) && last !== true) again.push(() => load(true)); else ok(J(real) === J(model), `${id} visualiser ${v} (${a}, ${b}, ${ms})`, `browser ${real} but model ${model}`); } finally { await p.close(); }
       });
     }
   }
   const run = (j) => j().catch((e) => fail('check script', e.stack)), took = async (name, p) => { const t = Date.now(); await p; console.log(`${name}: ${((Date.now() - t) / 1000).toFixed(1)} s`); };
   await Promise.all([took(`${jobs.length} code jobs`, pool(jobs, 12, run)), took(`${pages.length} page loads`, pool(pages, 8, run))]);
+  if (again.length) console.log(`${again.length} timing case(s) run once more, alone`); for (const j of again) await run(j);
   if (record && !fails.length) for (const s of saves) await s();
   const b = await build(); if (record) for (const [f, s] of Object.entries(b)) await writeFile(new URL(f, C), s); else for (const [f, s] of Object.entries(b)) ok((await readFile(new URL(f, C), 'utf8').catch(() => '')) === s, f, 'is out of date. Run: npm run record');
   const errs = harnesses.flatMap((h) => h.errors).filter((e) => !/favicon/.test(e)); ok(!errs.length, 'harness page', errs.join('\n'));

@@ -1,0 +1,431 @@
+{
+ "basics": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada 36 green"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "{ name: 'Ada', age: 37, email: 'ada@example.com' }"
+   }
+  ]
+ },
+ "brackets": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "read-undefined": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of undefined (reading 'city')",
+    "line": 3
+   }
+  ]
+ },
+ "has-key": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "short": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{\n  name: 'Ada',\n  age: 36,\n  email: 'ada@example.com',\n  isAdmin: true,\n  greet: [Function: greet]\n}"
+   },
+   {
+    "l": "log",
+    "s": "Hi, I am Ada"
+   }
+  ]
+ },
+ "object-keys": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ '[object Object]': 'second' }"
+   },
+   {
+    "l": "log",
+    "s": "a b"
+   }
+  ]
+ },
+ "destructure": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "7 new"
+   },
+   {
+    "l": "log",
+    "s": "7"
+   },
+   {
+    "l": "log",
+    "s": "Ada London pen"
+   },
+   {
+    "l": "log",
+    "s": "{ customer: { name: 'Ada', city: 'London' }, items: [ 'pen', 'book' ] }"
+   }
+  ]
+ },
+ "destructure-params": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada (admin) Linus (user)"
+   },
+   {
+    "l": "log",
+    "s": "pen 3"
+   },
+   {
+    "l": "log",
+    "s": "book 0"
+   }
+  ]
+ },
+ "destructure-null": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot destructure property 'city' of '{}' as it is null.",
+    "line": 4
+   }
+  ]
+ },
+ "destructure-assign": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10 20"
+   }
+  ]
+ },
+ "spread": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ theme: 'dark', size: 12 }"
+   },
+   {
+    "l": "log",
+    "s": "{ theme: 'light', size: 12 }"
+   },
+   {
+    "l": "log",
+    "s": "{ theme: 'dark', size: 20 }"
+   },
+   {
+    "l": "log",
+    "s": "{ theme: 'light', size: 12 }"
+   }
+  ]
+ },
+ "spread-undefined": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ size: undefined }"
+   }
+  ]
+ },
+ "nested-update": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true"
+   },
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "spread-condition": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ name: 'Ada' }"
+   }
+  ]
+ },
+ "iterate": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'pen', 'book', 'bag' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 3, 0, 5 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ [ 'pen', 3 ], [ 'book', 0 ], [ 'bag', 5 ] ]"
+   },
+   {
+    "l": "log",
+    "s": "{ pen: 6, bag: 10 }"
+   },
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "compare": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "json": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{\"name\":\"Ada\",\"tags\":[\"math\"],\"active\":true} string"
+   },
+   {
+    "l": "log",
+    "s": "{\n  \"name\": \"Ada\",\n  \"tags\": [\n    \"math\"\n  ],\n  \"active\": true\n}"
+   },
+   {
+    "l": "log",
+    "s": "math false"
+   }
+  ]
+ },
+ "json-loss": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{\"date\":\"1970-01-01T00:00:00.000Z\",\"nan\":null,\"list\":[null,null],\"map\":{}}"
+   },
+   {
+    "l": "log",
+    "s": "string"
+   }
+  ]
+ },
+ "json-cycle": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Converting circular structure to JSON\n    --> starting at object with constructor 'Object'\n    --- property 'self' closes the circle",
+    "line": 3
+   }
+  ]
+ },
+ "json-bad": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: Expected double-quoted property name in JSON at position 10 (line 1 column 11)",
+    "line": 1
+   }
+  ]
+ },
+ "json-advanced": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{\"name\":\"Ada\",\"born\":\"1970-01-01T00:00:00.000Z\"}"
+   },
+   {
+    "l": "log",
+    "s": "true 0"
+   },
+   {
+    "l": "log",
+    "s": "\"five\""
+   }
+  ]
+ },
+ "dot-bracket": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 1 2"
+   }
+  ]
+ },
+ "const-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ n: 2, m: 5 }"
+   }
+  ]
+ },
+ "merge-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ x: 2, y: 1 } { x: 1, y: 1 }"
+   }
+  ]
+ },
+ "rename": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 3"
+   }
+  ]
+ },
+ "missing-key": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false true"
+   }
+  ]
+ },
+ "default-values": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "null 0 1"
+   }
+  ]
+ },
+ "json-list": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[null,null,null]"
+   },
+   {
+    "l": "log",
+    "s": "{\"b\":null}"
+   },
+   {
+    "l": "log",
+    "s": "4"
+   }
+  ]
+ },
+ "shared-inner": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ list: [ 1, 2 ], n: 1 }"
+   }
+  ]
+ },
+ "object-key": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 b c"
+   }
+  ]
+ },
+ "number-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4213"
+   }
+  ]
+ },
+ "tojson-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{\"d\":{\"v\":2}} {\"d\":{}}"
+   }
+  ]
+ },
+ "spread-getter": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 1 1 2"
+   }
+  ]
+ }
+}
