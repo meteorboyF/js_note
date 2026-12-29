@@ -18,6 +18,7 @@ import { launchChrome } from './cdp.mjs';
 const record = process.argv.includes('--record'), only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const C = new URL('../content/', import.meta.url), fails = [], t0 = Date.now(); let count = 0;
 const fail = (where, msg) => fails.push(`${where}: ${msg}`), ok = (c, where, msg) => { count++; if (!c) fail(where, msg); };
+const anyLine = (l) => (/Maximum call stack/.test(l.s) ? { ...l, line: 0 } : l); // the stack can overflow on any line
 const pool = async (list, n, f) => { const q = [...list]; await Promise.all(Array.from({ length: Math.min(n, q.length) }, async () => { while (q.length) await f(q.shift()); })); };
 const J = JSON.stringify;
 
@@ -31,7 +32,7 @@ function structure(id, m, src, defs) {
   for (const c of m.challenges) { ok(c.hints.length >= 1 && c.explain.length, w, `${c.id} needs hints and an explanation`); ok(/\bhidden\(/.test(c.tests), w, `${c.id} has no hidden edge case`); }
   const r = runnables(m); ok(r.every((x) => x.id), w, 'a runnable example has no id'); uniq(r.map((x) => x.id), 'example'); uniq(m.challenges.map((c) => c.id), 'challenge'); uniq(m.learn.map((s) => s.id), 'section');
   const used = [...src.matchAll(/^::: viz (\S+)/gm)].map((x) => x[1]); for (const v of used) ok(defs[v], w, `unknown visualiser ${v}`);
-  for (const [, u] of src.matchAll(/\]\(([^)\s]+)\)/g)) ok(/^(https:\/\/|#\/)/.test(u), w, `bad link ${u}`);
+  for (const [, u] of src.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '').matchAll(/\]\(([^)\s]+)\)/g)) ok(/^(https:\/\/|#\/)/.test(u), w, `bad link ${u}`);
 }
 const lines = (ev) => ev.filter((e) => e.k === 'log' || e.k === 'uncaught').map((e) => (e.k === 'uncaught' ? { l: 'uncaught', s: e.text, ...(e.line ? { line: e.line } : {}), ...(e.html ? { html: e.html } : {}) } : { l: e.level, s: e.text }));
 async function runNode(code, mode) {
@@ -68,7 +69,7 @@ try {
       if (!crash && !f.flags.includes('stops') && f.flags[0] !== 'node' && !f.flags.includes('traced-off') && kind === 'run' && f.mode !== 'module') { const t = await js(f.text, { traced: true }); if (!vary) ok(J(lines(t.ev).map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))) === J(L.map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))), w, 'the Step button changes the output: ' + J(lines(t.ev).map((x) => x.s)).slice(0, 300)); }
       fresh[ex] = { env: kind === 'node' ? 'Node ' + process.versions.node : chrome.version.replace(/^Headless/, '').replace('/', ' '), ...(vary ? { vary: true } : {}), lines: L };
       if (record) return; const was = old[ex]; if (!was) return fail(w, 'has no recorded output. Run: npm run record');
-      ok(vary ? was.lines.length === L.length : J(was.lines) === J(L), w, `output changed\n    saved: ${J(was.lines)}\n    now:   ${J(L)}`);
+      ok(vary ? was.lines.length === L.length : J(was.lines) === J(L) || J(was.lines.map(anyLine)) === J(L.map(anyLine)), w, `output changed\n    saved: ${J(was.lines)}\n    now:   ${J(L)}`);
     });
     if (!record) ok(Object.keys(old).length === runnables(m).length, id, 'the output file has extra or missing entries');
     for (const c of m.challenges) for (const k of ['solution', 'starter']) jobs.push(async () => {

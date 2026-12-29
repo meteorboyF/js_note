@@ -19,7 +19,7 @@ const diff = (a, b) => { // variables that changed in the same frame since the p
   return Object.keys(y).filter((k) => x[k] !== y[k] && !(x[k] === undefined && y[k][0] === '<')).map((k) => `\`${k}\` is now ${y[k]}`.replaceAll('`', ''));
 };
 export const autoSay = (s, prev) => {
-  if (s.cut) return 'Recording stopped after 2000 steps, but the program ran on. The console shows everything it printed.' + (s.crash ? ' ' + s.crash : '');
+  if (s.cut) return 'Recording stopped here, because this program has too many steps to show. The program itself ran on. The console shows everything it printed.' + (s.crash ? ' ' + s.crash : '');
   if (s.end) return s.crash ? 'The program stopped: ' + s.crash : 'The program has finished.';
   const f = s.stack[s.stack.length - 1].name, parts = [];
   if (prev && s.stack.length > prev.stack.length) parts.push(`${f}() was called, so a new frame is on the stack.`);

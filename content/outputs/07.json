@@ -1,0 +1,465 @@
+{
+ "declare": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5"
+   },
+   {
+    "l": "log",
+    "s": "23"
+   }
+  ]
+ },
+ "no-return": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "return-newline": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "arg-count": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 undefined"
+   },
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "no-overload": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "NaN"
+   }
+  ]
+ },
+ "defaults": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Hello, friend!"
+   },
+   {
+    "l": "log",
+    "s": "Hello, Ada!"
+   },
+   {
+    "l": "log",
+    "s": "Hello, friend?"
+   },
+   {
+    "l": "log",
+    "s": "Hello, null! Hello, !"
+   }
+  ]
+ },
+ "default-eval": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "25 10"
+   },
+   {
+    "l": "log",
+    "s": "[ 'a' ] [ 'b' ]"
+   }
+  ]
+ },
+ "options": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada admin=false level=3"
+   },
+   {
+    "l": "log",
+    "s": "undefined admin=false level=1"
+   }
+  ]
+ },
+ "rest": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Sum: 6"
+   },
+   {
+    "l": "log",
+    "s": "Nothing: 0"
+   }
+  ]
+ },
+ "spread-call": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "NaN"
+   },
+   {
+    "l": "log",
+    "s": "9"
+   }
+  ]
+ },
+ "arguments": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 a"
+   },
+   {
+    "l": "log",
+    "s": "false [ 'a', 'b' ]"
+   }
+  ]
+ },
+ "three-ways": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "8 8 8"
+   }
+  ]
+ },
+ "hoist-ok": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "9"
+   }
+  ]
+ },
+ "hoist-crash": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: Cannot access 'square' before initialization",
+    "line": 1
+   }
+  ]
+ },
+ "arrows": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 25 no parameters 6"
+   }
+  ]
+ },
+ "arrow-braces": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "{ name: 'Ada' }"
+   }
+  ]
+ },
+ "arrow-this": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "arrow-new": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: User is not a constructor",
+    "line": 2
+   }
+  ]
+ },
+ "first-class": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "42 unknown sign"
+   },
+   {
+    "l": "log",
+    "s": "function calculate 3"
+   }
+  ]
+ },
+ "pass-or-call": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "type: function"
+   },
+   {
+    "l": "log",
+    "s": "hello"
+   },
+   {
+    "l": "log",
+    "s": "type: string"
+   }
+  ]
+ },
+ "higher-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 2, 4, 6 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 5, 6 ]"
+   }
+  ]
+ },
+ "return-function": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "20 30 50"
+   }
+  ]
+ },
+ "extra-args": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 100, 200, 300 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 150, 150, 150 ]"
+   }
+  ]
+ },
+ "iife": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ size: 3 } undefined"
+   }
+  ]
+ },
+ "recursion-tree": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4"
+   }
+  ]
+ },
+ "stack-overflow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught RangeError: Maximum call stack size exceeded",
+    "line": 2
+   }
+  ]
+ },
+ "sharing": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ score: 0 }"
+   }
+  ]
+ },
+ "pure": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'js' ] [ 'js', 'new' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'js', 'oops' ]"
+   }
+  ]
+ },
+ "no-return-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "missing": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "NaN"
+   },
+   {
+    "l": "log",
+    "s": "aundefined"
+   }
+  ]
+ },
+ "default-null": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 6 5"
+   }
+  ]
+ },
+ "braces": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 2, 4 ] [ undefined, undefined ]"
+   }
+  ]
+ },
+ "call-or-pass": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "function number"
+   }
+  ]
+ },
+ "last-wins": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "second"
+   },
+   {
+    "l": "log",
+    "s": "second"
+   }
+  ]
+ },
+ "counter-default": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 10 2 2"
+   }
+  ]
+ },
+ "object-or-block": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined { a: 1 }"
+   }
+  ]
+ },
+ "param-change": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 4 ] 5"
+   }
+  ]
+ },
+ "recursion-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "in 2"
+   },
+   {
+    "l": "log",
+    "s": "in 1"
+   },
+   {
+    "l": "log",
+    "s": "out 1"
+   },
+   {
+    "l": "log",
+    "s": "out 2"
+   }
+  ]
+ },
+ "length-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "arguments-link": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 1"
+   }
+  ]
+ }
+}
