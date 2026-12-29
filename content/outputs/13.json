@@ -1,0 +1,490 @@
+{
+ "parts": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4 Ada"
+   },
+   {
+    "l": "log",
+    "s": "string 36"
+   },
+   {
+    "l": "log",
+    "s": "false on"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "empty-number": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 NaN"
+   },
+   {
+    "l": "log",
+    "s": "\"\""
+   }
+  ]
+ },
+ "clobber": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "object BUTTON INPUT"
+   }
+  ]
+ },
+ "button-type": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "click a submit"
+   },
+   {
+    "l": "log",
+    "s": "submit by a"
+   },
+   {
+    "l": "log",
+    "s": "click b button"
+   }
+  ]
+ },
+ "input-change": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "input ok"
+   },
+   {
+    "l": "log",
+    "s": "change ok"
+   },
+   {
+    "l": "log",
+    "s": "city was set by code"
+   }
+  ]
+ },
+ "submit": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "would send: user=ada"
+   }
+  ]
+ },
+ "request-submit": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1: submit(), empty"
+   },
+   {
+    "l": "log",
+    "s": "dialog open: false"
+   },
+   {
+    "l": "log",
+    "s": "2: requestSubmit(), empty"
+   },
+   {
+    "l": "log",
+    "s": "invalid event"
+   },
+   {
+    "l": "log",
+    "s": "dialog open: true"
+   },
+   {
+    "l": "log",
+    "s": "3: requestSubmit(), filled"
+   },
+   {
+    "l": "log",
+    "s": "submit event"
+   }
+  ]
+ },
+ "reset": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "in the event: Oslo"
+   },
+   {
+    "l": "log",
+    "s": "after: Rome"
+   }
+  ]
+ },
+ "formdata": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "user = ada"
+   },
+   {
+    "l": "log",
+    "s": "fixed = 2"
+   },
+   {
+    "l": "log",
+    "s": "terms = on"
+   },
+   {
+    "l": "log",
+    "s": "color = red"
+   },
+   {
+    "l": "log",
+    "s": "color = blue"
+   },
+   {
+    "l": "log",
+    "s": "null false"
+   },
+   {
+    "l": "log",
+    "s": "red [ 'red', 'blue' ]"
+   }
+  ]
+ },
+ "from-entries": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ user: 'ada', color: 'blue' }"
+   },
+   {
+    "l": "log",
+    "s": "{ user: 'ada', color: [ 'red', 'blue' ] }"
+   }
+  ]
+ },
+ "validity": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "name: valueMissing"
+   },
+   {
+    "l": "log",
+    "s": "email: typeMismatch"
+   },
+   {
+    "l": "log",
+    "s": "zip: patternMismatch"
+   },
+   {
+    "l": "log",
+    "s": "age: rangeUnderflow"
+   },
+   {
+    "l": "log",
+    "s": "price: stepMismatch"
+   },
+   {
+    "l": "log",
+    "s": "ok: valid"
+   }
+  ]
+ },
+ "weak-rules": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "blank true"
+   },
+   {
+    "l": "log",
+    "s": "mail true"
+   },
+   {
+    "l": "log",
+    "s": "zip true"
+   },
+   {
+    "l": "log",
+    "s": "nick true"
+   },
+   {
+    "l": "log",
+    "s": "fixed true"
+   }
+  ]
+ },
+ "step-base": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a false"
+   },
+   {
+    "l": "log",
+    "s": "a true"
+   },
+   {
+    "l": "log",
+    "s": "b true"
+   },
+   {
+    "l": "log",
+    "s": "b false"
+   }
+  ]
+ },
+ "custom": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true The passwords are different"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "custom-stuck": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "novalidate": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Enter your email address"
+   },
+   {
+    "l": "log",
+    "s": "Enter an address like name@example.com"
+   },
+   {
+    "l": "log",
+    "s": "everything is fine"
+   }
+  ]
+ },
+ "show-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true Enter your email address"
+   },
+   {
+    "l": "log",
+    "s": "false mail-hint mail-error"
+   }
+  ]
+ },
+ "focus-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "focus goes to c"
+   }
+  ]
+ },
+ "busy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ignored"
+   },
+   {
+    "l": "log",
+    "s": "Paid"
+   }
+  ]
+ },
+ "hidden-required": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "value-type": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "51 6"
+   }
+  ]
+ },
+ "unchecked": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "null on"
+   }
+  ]
+ },
+ "set-by-code": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "input"
+   },
+   {
+    "l": "log",
+    "s": "a"
+   }
+  ]
+ },
+ "who-submits": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a"
+   },
+   {
+    "l": "log",
+    "s": "c"
+   }
+  ]
+ },
+ "required-space": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ false, true, true, true ]"
+   }
+  ]
+ },
+ "pattern-whole": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "custom-clear": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "same-name": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2 2"
+   }
+  ]
+ },
+ "snapshot": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "readonly-disabled": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "r"
+   }
+  ]
+ },
+ "invalid-events": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "down a"
+   },
+   {
+    "l": "log",
+    "s": "down b"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "reset-value": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "typed"
+   },
+   {
+    "l": "log",
+    "s": "y"
+   }
+  ]
+ }
+}
