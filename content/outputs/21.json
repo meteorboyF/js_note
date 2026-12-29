@@ -1,0 +1,410 @@
+{
+ "tokens": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[\n  'name total',\n  'symbol =',\n  'name price',\n  'symbol *',\n  'number 2',\n  'symbol ;'\n]"
+   }
+  ]
+ },
+ "longest": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 2"
+   }
+  ]
+ },
+ "early-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: Identifier 'count' has already been declared",
+    "line": 3
+   }
+  ]
+ },
+ "error-times": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "accepted: return missing.name;"
+   },
+   {
+    "l": "log",
+    "s": "accepted: const x = 1; x = 2;"
+   },
+   {
+    "l": "log",
+    "s": "SyntaxError: let a; let a;"
+   },
+   {
+    "l": "log",
+    "s": "SyntaxError: return 1 +;"
+   }
+  ]
+ },
+ "same-map": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "same literal form: true"
+   },
+   {
+    "l": "log",
+    "s": "other order: false"
+   },
+   {
+    "l": "log",
+    "s": "other type of value: true"
+   },
+   {
+    "l": "log",
+    "s": "one property more: false"
+   },
+   {
+    "l": "log",
+    "s": "two classes, same fields: false"
+   },
+   {
+    "l": "log",
+    "s": "literal, and added later: false"
+   }
+  ]
+ },
+ "ic-cost": {
+  "env": "Node 22.22.1",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 shape(s): 41 ms for 5 million reads"
+   },
+   {
+    "l": "log",
+    "s": "4 shape(s): 57 ms for 5 million reads"
+   },
+   {
+    "l": "log",
+    "s": "50 shape(s): 137 ms for 5 million reads"
+   }
+  ]
+ },
+ "deopt-code": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "12"
+   }
+  ]
+ },
+ "elements": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "normal: false"
+   },
+   {
+    "l": "log",
+    "s": "after a gap: true"
+   },
+   {
+    "l": "log",
+    "s": "after filling the gap: true"
+   },
+   {
+    "l": "log",
+    "s": "new Array(3): true"
+   },
+   {
+    "l": "log",
+    "s": "Array.from: false"
+   }
+  ]
+ },
+ "conditional-props": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'name' ] [ 'name', 'admin' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'name', 'admin' ] [ 'name', 'admin' ]"
+   }
+  ]
+ },
+ "delete-slow": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "after delete: false"
+   },
+   {
+    "l": "log",
+    "s": "after = undefined: true"
+   }
+  ]
+ },
+ "project-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "todo  stage 1: tokens"
+   },
+   {
+    "l": "log",
+    "s": "todo  stage 3: arithmetic"
+   },
+   {
+    "l": "log",
+    "s": "todo  stage 4: a loop"
+   },
+   {
+    "l": "log",
+    "s": "todo  stage 5: a function"
+   }
+  ]
+ },
+ "project-tokens": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 keyword let"
+   },
+   {
+    "l": "log",
+    "s": "1 name a"
+   },
+   {
+    "l": "log",
+    "s": "1 symbol ="
+   },
+   {
+    "l": "log",
+    "s": "1 number 1.5"
+   },
+   {
+    "l": "log",
+    "s": "1 symbol ;"
+   },
+   {
+    "l": "log",
+    "s": "2 keyword if"
+   },
+   {
+    "l": "log",
+    "s": "2 symbol ("
+   },
+   {
+    "l": "log",
+    "s": "2 name a"
+   },
+   {
+    "l": "log",
+    "s": "2 symbol >="
+   },
+   {
+    "l": "log",
+    "s": "2 number 1"
+   },
+   {
+    "l": "log",
+    "s": "2 symbol )"
+   },
+   {
+    "l": "log",
+    "s": "2 symbol {"
+   },
+   {
+    "l": "log",
+    "s": "2 name print"
+   },
+   {
+    "l": "log",
+    "s": "2 symbol ("
+   },
+   {
+    "l": "log",
+    "s": "2 text big"
+   },
+   {
+    "l": "log",
+    "s": "2 symbol )"
+   },
+   {
+    "l": "log",
+    "s": "2 symbol ;"
+   },
+   {
+    "l": "log",
+    "s": "2 symbol }"
+   }
+  ]
+ },
+ "project-scope": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true null"
+   }
+  ]
+ },
+ "project-solution": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "22 tests passed"
+   },
+   {
+    "l": "log",
+    "s": "Line 1: The program was stopped, because it runs too long"
+   },
+   {
+    "l": "log",
+    "s": "[ 'count: 2' ]"
+   }
+  ]
+ },
+ "key-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "x,y y,x"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "delete-or-undefined": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true true"
+   }
+  ]
+ },
+ "lazy-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "fine"
+   },
+   {
+    "l": "log",
+    "s": "function"
+   }
+  ]
+ },
+ "early-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok"
+   },
+   {
+    "l": "log",
+    "s": "SyntaxError"
+   },
+   {
+    "l": "log",
+    "s": "SyntaxError"
+   }
+  ]
+ },
+ "longest-token": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 4"
+   }
+  ]
+ },
+ "line-break": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "conditional-shape": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4"
+   }
+  ]
+ },
+ "numbers-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1,2,b,a"
+   }
+  ]
+ },
+ "source-kept": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true string"
+   }
+  ]
+ },
+ "spread-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "x,y,z 9"
+   }
+  ]
+ },
+ "tree-depth": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number1"
+   },
+   {
+    "l": "log",
+    "s": "10"
+   }
+  ]
+ },
+ "holes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 2 false"
+   }
+  ]
+ }
+}
