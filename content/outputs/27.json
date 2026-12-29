@@ -1,0 +1,553 @@
+{
+ "first-class": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Account { balance: 70, owner: 'Ada' }"
+   },
+   {
+    "l": "log",
+    "s": "70 true"
+   }
+  ]
+ },
+ "class-is-function": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "function"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "class-vs-function": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "OldDog"
+   },
+   {
+    "l": "log",
+    "s": "  call without new: undefined"
+   },
+   {
+    "l": "log",
+    "s": "  this in a lost method: object"
+   },
+   {
+    "l": "log",
+    "s": "  methods in for...in: 1"
+   },
+   {
+    "l": "log",
+    "s": "  prototype can be replaced: true"
+   },
+   {
+    "l": "log",
+    "s": "NewDog"
+   },
+   {
+    "l": "log",
+    "s": "  call without new: TypeError"
+   },
+   {
+    "l": "log",
+    "s": "  this in a lost method: undefined"
+   },
+   {
+    "l": "log",
+    "s": "  methods in for...in: 0"
+   },
+   {
+    "l": "log",
+    "s": "  prototype can be replaced: false"
+   }
+  ]
+ },
+ "class-tdz": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   },
+   {
+    "l": "log",
+    "s": "Later {}"
+   }
+  ]
+ },
+ "class-expression": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "20"
+   }
+  ]
+ },
+ "fields-per-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 0"
+   },
+   {
+    "l": "log",
+    "s": "Cart { items: [], created: 'Cart is new', size: undefined }"
+   }
+  ]
+ },
+ "lost-this": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "this is lost"
+   },
+   {
+    "l": "log",
+    "s": "Save"
+   },
+   {
+    "l": "log",
+    "s": "Save"
+   },
+   {
+    "l": "log",
+    "s": "Save"
+   }
+  ]
+ },
+ "class-accessor": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Tea: 4.50"
+   },
+   {
+    "l": "log",
+    "s": "Bad price: -1"
+   },
+   {
+    "l": "log",
+    "s": "[ 'name' ] {\"name\":\"Tea\"}"
+   }
+  ]
+ },
+ "half-accessor": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10"
+   }
+  ]
+ },
+ "static-basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5 1 undefined"
+   }
+  ]
+ },
+ "static-block": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "#f00 #000"
+   }
+  ]
+ },
+ "static-inherit": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 false"
+   },
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "extends-basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Rex makes a sound: woof"
+   },
+   {
+    "l": "log",
+    "s": "true true"
+   }
+  ]
+ },
+ "before-super": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   },
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   }
+  ]
+ },
+ "super-home": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "C>B>A"
+   },
+   {
+    "l": "log",
+    "s": "B>A"
+   }
+  ]
+ },
+ "early-call": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "items: undefined"
+   },
+   {
+    "l": "log",
+    "s": "items: undefined"
+   },
+   {
+    "l": "log",
+    "s": "items: [ 'a', 'b' ]"
+   }
+  ]
+ },
+ "field-overwrites": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Admin { name: undefined, role: 'admin' }"
+   }
+  ]
+ },
+ "private-basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "closed open"
+   },
+   {
+    "l": "log",
+    "s": "undefined [] []"
+   },
+   {
+    "l": "log",
+    "s": "Safe {}"
+   }
+  ]
+ },
+ "private-syntax": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: Private field '#code' must be declared in an enclosing class",
+    "line": 5
+   }
+  ]
+ },
+ "private-other": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "private-in": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "private-static": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "extend-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true HttpError 503 true"
+   },
+   {
+    "l": "log",
+    "s": "HttpError: Request failed with status 503"
+   }
+  ]
+ },
+ "extend-array": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 3"
+   },
+   {
+    "l": "log",
+    "s": "6"
+   },
+   {
+    "l": "log",
+    "s": "Stack(0) []"
+   }
+  ]
+ },
+ "abstract-class": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4"
+   },
+   {
+    "l": "log",
+    "s": "Shape is abstract"
+   },
+   {
+    "l": "log",
+    "s": "Blob must implement area()"
+   }
+  ]
+ },
+ "mixin": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true {\"type\":\"Task\",\"id\":1,\"priority\":1}"
+   }
+  ]
+ },
+ "composition": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Dragon at 6 shoots for 9"
+   },
+   {
+    "l": "log",
+    "s": "Dragon at 7 shoots for 9"
+   },
+   {
+    "l": "log",
+    "s": "Turret at 0 shoots for 3 | Rabbit at 4 does nothing"
+   }
+  ]
+ },
+ "fragile-base": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 6"
+   }
+  ]
+ },
+ "factory": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "7 undefined"
+   }
+  ]
+ },
+ "typeof-class": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "function function object"
+   }
+  ]
+ },
+ "own-or-shared": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false true"
+   }
+  ]
+ },
+ "static-access": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5 1 undefined"
+   }
+  ]
+ },
+ "last-method": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "NaN"
+   }
+  ]
+ },
+ "super-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "B1"
+   },
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "log",
+    "s": "field"
+   },
+   {
+    "l": "log",
+    "s": "B2"
+   }
+  ]
+ },
+ "default-constructor": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4 8"
+   }
+  ]
+ },
+ "override-this": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "area=9"
+   }
+  ]
+ },
+ "lost-method": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined 7"
+   }
+  ]
+ },
+ "brand": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false false"
+   }
+  ]
+ },
+ "static-counter": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 3"
+   }
+  ]
+ },
+ "field-define": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "set 2"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "species": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false 2"
+   }
+  ]
+ },
+ "early-render": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "field"
+   }
+  ]
+ }
+}
