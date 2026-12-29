@@ -16,7 +16,8 @@ import { build } from './build.mjs';
 import { serve } from './serve.mjs';
 import { launchChrome } from './cdp.mjs';
 
-const record = process.argv.includes('--record'), only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
+const record = process.argv.includes('--record'), only = process.argv.slice(2).filter((a) => !a.startsWith('-')), draft = !!process.env.DRAFT; // DRAFT: check modules that are not in the course map yet, and leave shared files alone
+const shard = /--shard=(\d+)\/(\d+)/.exec(process.argv.join(' '))?.slice(1).map(Number) ?? [1, 1];
 const C = new URL('../content/', import.meta.url), fails = [], t0 = Date.now(); let count = 0;
 const fail = (where, msg) => fails.push(`${where}: ${msg}`), ok = (c, where, msg) => { count++; if (!c) fail(where, msg); };
 const anyLine = (l) => (/Maximum call stack/.test(l.s) ? { ...l, line: 0 } : l); // the stack can overflow on any line
@@ -54,7 +55,7 @@ const srv = await serve(0, slow), chromes = await Promise.all([launchChrome(), l
 try {
   await Promise.all(harnesses.map((h) => h.until('window.ready'))); let turn = 0; const harness = { eval: (x) => harnesses[turn++ % harnesses.length].eval(x) };
   const js = (code, o = {}) => harness.eval(`js(${J(code)},${J(o)})`), page = (o) => harness.eval(`page(${J(o)})`), jq = async (lib) => (lib ? readFile(new URL(`../vendor/jquery/${lib === 'jquery3' ? 'jquery-3.8.0' : 'jquery-4.1.0'}.min.js`, import.meta.url), 'utf8') : '');
-  const todo = modules.filter((m) => m.ready && (!only.length || only.includes(m.id)));
+  const todo = modules.filter((m) => (only.length ? only.includes(m.id) && (m.ready || draft) : m.ready)).filter((m, i) => i % shard[1] === shard[0] - 1);
   const jobs = [], pages = [], again = [], saves = []; // again: timing cases that a busy machine disturbed get one more run, alone
   for (const { id } of todo) {
     const src = await readFile(new URL(id + '.md', C), 'utf8'), m = parseModule(src), defs = await import(new URL(id + '.viz.js', C)).then((x) => x.default, () => ({}));
@@ -78,6 +79,10 @@ try {
       if (k === 'solution') ok(t?.length && t.every((x) => x.pass), w, 'fails: ' + J(t?.filter((x) => !x.pass) ?? lines(r.ev))); else ok(!t || t.some((x) => !x.pass), w, 'the unfinished starter passes every test');
     });
     for (const [v, d] of Object.entries(defs)) {
+      if (!['stepper', 'memory', 'expression', 'text', 'arraylab', 'float', 'scriptload'].includes(d.type)) { // tools/viz-checks/TYPE.mjs compares the view with real execution
+        const own = await import(`./viz-checks/${d.type}.mjs`).catch((e) => ({ error: e })); if (own.error) { fail(`${id} visualiser ${v}`, `no check for type ${d.type}: ${own.error.message}`); continue; }
+        jobs.push(() => own.default({ id, name: v, def: d, js, page, harness, lines, J, ok: (c, msg) => ok(c, `${id} visualiser ${v}`, msg) })); continue;
+      }
       if (['stepper', 'memory'].includes(d.type)) jobs.push(async () => {
         const w = `${id} visualiser ${v}`, tr = await js(d.code, { traced: d.type === 'memory' ? 'mem' : true }), real = await js(d.code), got = tr.ev.find((e) => e.k === 'trace').data.map((s) => s.line);
         ok(J(lines(tr.ev)) === J(lines(real.ev)), w, 'traced output differs from the real output'); ok(J([...got, null]) === J(d.steps.map((s) => s[0])), w, `lines differ\n    real:    ${J([...got, null])}\n    written: ${J(d.steps.map((s) => s[0]))}`);
@@ -106,7 +111,7 @@ try {
   await Promise.all([took(`${jobs.length} code jobs`, pool(jobs, 12, run)), took(`${pages.length} page loads`, pool(pages, 8, run))]);
   if (again.length) console.log(`${again.length} timing case(s) run once more, alone`); for (const j of again) await run(j);
   if (record && !fails.length) for (const s of saves) await s();
-  const b = await build(); if (record) for (const [f, s] of Object.entries(b)) await writeFile(new URL(f, C), s); else for (const [f, s] of Object.entries(b)) ok((await readFile(new URL(f, C), 'utf8').catch(() => '')) === s, f, 'is out of date. Run: npm run record');
+  const b = draft ? {} : await build(); if (record) for (const [f, s] of Object.entries(b)) await writeFile(new URL(f, C), s); else for (const [f, s] of Object.entries(b)) ok((await readFile(new URL(f, C), 'utf8').catch(() => '')) === s, f, 'is out of date. Run: npm run record');
   const errs = harnesses.flatMap((h) => h.errors).filter((e) => !/favicon/.test(e)); ok(!errs.length, 'harness page', errs.join('\n'));
 } finally { await Promise.all(chromes.map((c) => c.close())); srv.close(); }
 console.log(`${count} checks in ${((Date.now() - t0) / 1000).toFixed(1)} s with ${chrome.version} and Node ${process.versions.node}`);

@@ -22,7 +22,7 @@ try {
   const ev = async (x) => { const r = await send('script.evaluate', { expression: `(async()=>JSON.stringify(await (${x})))()`, target: { context: ctx }, awaitPromise: true }); if (r.type === 'exception') throw new Error(r.exceptionDetails.text); return JSON.parse(r.result.value); };
   for (let i = 0; i < 50 && !(await ev('window.ready===true')); i++) await new Promise((r) => setTimeout(r, 100));
   console.log('Firefox', s.capabilities.browserVersion);
-  for (const { id: mod } of modules.filter((m) => m.ready && (process.argv.length < 3 || process.argv.includes(m.id)))) {
+  for (const { id: mod } of modules.filter((m) => (process.argv.length < 3 ? m.ready : process.argv.includes(m.id) && (m.ready || process.env.DRAFT)))) {
     const C = new URL('../content/', import.meta.url), m = parseModule(await readFile(new URL(mod + '.md', C), 'utf8')), rec = JSON.parse(await readFile(new URL(`outputs/${mod}.json`, C), 'utf8')), list = runnables(m).filter((r) => r.fence.flags[0] !== 'node'); let same = 0;
     await Promise.all(list.map(async ({ id: ex, fence: f }) => {
       const o = JSON.stringify(f.flags[0] === 'play' ? { ...splitPage(f.text), wait: +f.wait || 0 } : { mode: f.mode || 'script', wait: +f.wait || 0 });

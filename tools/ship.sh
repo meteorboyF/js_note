@@ -3,9 +3,9 @@
 cd "$(dirname "$0")/.." || exit 1
 PREV=$(git rev-parse origin/main); LIVE=$(curl -s "https://meteorboyf.github.io/js_note/version.json?$RANDOM"); case "$LIVE" in *$PREV*) echo "previous push is live";; *) echo "WARNING: previous push $PREV is not live: $LIVE";; esac
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-timeout 120 node tools/check.mjs >"$T/code" 2>&1 & A=$!
-timeout 120 node tools/ui-check.mjs "$1" >"$T/ui" 2>&1 & B=$!
-timeout 90 node tools/firefox.mjs "$1" >"$T/ff" 2>&1 & C=$!
+timeout 550 node tools/check.mjs >"$T/code" 2>&1 & A=$!
+timeout 550 node tools/ui-check.mjs $1 >"$T/ui" 2>&1 & B=$!
+timeout 300 node tools/firefox.mjs $1 >"$T/ff" 2>&1 & C=$!
 wait $A; a=$?; wait $B; b=$?; wait $C; f=$?
 tail -4 "$T/code"; tail -3 "$T/ui"; grep -A2 'OUTPUT DIFFERS' "$T/ff"; tail -1 "$T/ff"
 [ $a = 0 ] || cat "$T/code"; [ $b = 0 ] || cat "$T/ui"

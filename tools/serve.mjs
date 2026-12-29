@@ -14,7 +14,7 @@ export function serve(port = 0, extra = null) {
     let p = normalize(decodeURIComponent(u.pathname));
     if (!p.startsWith('/js_note/') || p.includes('..') || p.includes('/.')) { res.writeHead(404); return res.end('Not found'); }
     p = join(ROOT, p.slice('/js_note/'.length)); if (p.endsWith('/')) p += 'index.html';
-    try { if (!(await stat(p)).isFile()) throw 0; const b = await readFile(p); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(b); }
+    try { if (!(await stat(p)).isFile()) throw 0; let b = await readFile(p); if (process.env.DRAFT && p.endsWith('content/index.js')) b = process.env.DRAFT.split(' ').reduce((t, id) => t.replace(new RegExp(`(\\['${id}', '[^']+')\\]`), '$1, 1]'), String(b)); /* draft modules open too */ res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(b); }
     catch { res.writeHead(404); res.end('Not found'); }
   });
   return new Promise((r) => srv.listen(port, '127.0.0.1', () => r({ srv, port: srv.address().port, base: `http://127.0.0.1:${srv.address().port}/js_note/`, close: () => { srv.closeAllConnections(); srv.close(); } })));

@@ -10,12 +10,13 @@ const arg = process.argv.find((a) => a.startsWith('--base=')), srv = arg ? null 
 const fails = []; let count = 0; const t0 = Date.now(), J = JSON.stringify, C = new URL('../content/', import.meta.url);
 const HELP = `window.$$=(s,r=document)=>[...r.querySelectorAll(s)];window.sleep=(n)=>new Promise(r=>setTimeout(r,n));window.when=async(f,ms=12000)=>{const t=Date.now();while(!f()){if(Date.now()-t>ms)throw new Error('waited too long for '+f);await sleep(25)}return true};window.b=(t,r=document)=>$$('button',r).find(x=>!x.hidden&&x.textContent.trim().startsWith(t));
 window.lines=(o)=>$$('.ln pre',o).map(x=>x.textContent);window.wide=()=>document.documentElement.scrollWidth-document.documentElement.clientWidth;`;
+const shard = /--shard=(\d+)\/(\d+)/.exec(process.argv.join(' '))?.slice(1).map(Number) ?? [1, 1];
 async function session(name, view, part) {
   const c = await launchChrome(), p = await c.page('about:blank', view), ok = (v, m) => { count++; if (!v) fails.push(`${name}: ${m}`); }, step = async (m, f) => { try { await f(); } catch (e) { count++; fails.push(`${name}: ${m}: ${e.message.split('\n')[0]}`); } };
   const open = async (h) => { await p.goto('about:blank'); await p.goto(base + h); await p.until(`document.querySelector('main h1')&&!document.querySelector('main').hasAttribute('aria-busy')`); await p.eval(HELP + '0'); };
   const layout = async (m) => { await p.eval(`(async()=>{for(let y=0;y<document.body.scrollHeight;y+=1200){scrollTo(0,y);await sleep(40)}for(let i=0;i<5;i++)for(const x of $$('.ed-static').filter(x=>x.checkVisibility())){x.scrollIntoView();await sleep(60)}await when(()=>!$$('.ed-static').some(x=>x.checkVisibility())&&!$$('.viz.loading').length&&!/Loading visualiser/.test(document.body.textContent))})()`); const stray = await p.eval(`(()=>{const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT),o=[];while(w.nextNode()){const n=w.currentNode;if(/^(false|undefined|null|NaN|\\[object .*)$/.test(n.data.trim())&&!n.parentElement.closest('pre,code,dl,option,strong,em,td,.cm-editor,.opts'))o.push(n.parentElement.className+': '+n.data)}return o})()`); ok(!stray.length, `${m} shows stray text: ${stray}`); ok((await p.eval('wide()')) <= 0, `${m} scrolls sideways by ${await p.eval('wide()')}px`); };
   try {
-    for (const { id } of modules.filter((m) => m.ready && (!only.length || only.includes(m.id)))) {
+    for (const { id } of modules.filter((m) => (only.length ? only.includes(m.id) && (m.ready || process.env.DRAFT) : m.ready)).filter((m, i) => i % shard[1] === shard[0] - 1)) {
       const m = parseModule(await readFile(new URL(id + '.md', C), 'utf8')), rec = JSON.parse(await readFile(new URL(`outputs/${id}.json`, C), 'utf8'));
       if (part === 'learn') await step(id + ' learn', async () => {
         await open(`#/m/${id}/learn`); await p.eval(`$$('main details').forEach(d=>{d.open=true})`); await layout(id + ' learn');
@@ -85,7 +86,7 @@ async function session(name, view, part) {
   console.log(`${name}: done at ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 }
 const D = { width: 1280, height: 900 }, M = { width: 375, height: 812, mobile: true, dark: true, reduced: true };
-const jobs = ['practice', 'learn', 'site'].flatMap((x) => [() => session('desktop ' + x, D, x), () => session('phone ' + x, M, x)]);
+const jobs = ['practice', 'learn', ...(process.env.DRAFT || shard[0] !== 1 ? [] : ['site'])].flatMap((x) => [() => session('desktop ' + x, D, x), () => session('phone ' + x, M, x)]);
 await Promise.all(Array.from({ length: cpus().length >= 8 ? 6 : 4 }, async () => { while (jobs.length) await jobs.shift()(); })); // fewer browsers at once on small machines
  srv?.close();
 console.log(`${count} interface checks in ${((Date.now() - t0) / 1000).toFixed(1)} s on ${base}`);

@@ -4,7 +4,7 @@
   const sb = __sb, up = window.parent, post = (m) => up.postMessage({ sb: 1, m }, '*');
   let base = 0, htmlAt = 0;
   const self0 = location.href;
-  sb.init({ send: post, urls: [self0] });
+  sb.init({ send: post, urls: [self0], hideUrl: 'sb-boot' });
   const htmlLine = (e, own) => (own && htmlAt && (!base || e.lineno <= base) && e.lineno >= htmlAt ? e.lineno - htmlAt + 1 : null);
   addEventListener('error', (e) => {
     if (!(e instanceof ErrorEvent)) return; e.preventDefault();
@@ -18,7 +18,7 @@
   post({ k: 'start' });
   Object.defineProperty(window, '__sbf', { value: {
     html(n) { htmlAt = n; },
-    base(n) { base = n; sb.init({ send: post, urls: [self0], lineBase: n }); },
+    base(n) { base = n; sb.init({ send: post, urls: [self0], hideUrl: 'sb-boot', lineBase: n }); },
     end(tests, source) {
       const go = async () => {
         await new Promise((r) => setTimeout(r, 30));

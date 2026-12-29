@@ -17,7 +17,7 @@ export async function launchChrome() {
   return {
     version,
     async page(url, { width = 1280, height = 900, mobile = false, dark = false, reduced = false } = {}) {
-      const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+      const { targetId } = await send('Target.createTarget', { newWindow: true, url: 'about:blank' });
       const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
       const s = (m, a) => send(m, a, sessionId), errors = []; subs.set(sessionId, [(m) => {
         if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);

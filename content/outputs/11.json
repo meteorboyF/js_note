@@ -1,0 +1,413 @@
+{
+ "nodes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 1"
+   },
+   {
+    "l": "log",
+    "s": "3 #text \"Buy \""
+   },
+   {
+    "l": "log",
+    "s": "1 B \"milk\""
+   },
+   {
+    "l": "log",
+    "s": "3 #text \" today\""
+   }
+  ]
+ },
+ "whitespace": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "#text LI"
+   },
+   {
+    "l": "log",
+    "s": "3 1"
+   }
+  ]
+ },
+ "select": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Home"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "Blog"
+   },
+   {
+    "l": "log",
+    "s": "null"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "null-element": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot set properties of null (setting 'textContent')",
+    "line": 2
+   }
+  ]
+ },
+ "nodelist": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false undefined"
+   },
+   {
+    "l": "log",
+    "s": "[ 'A', 'B' ]"
+   }
+  ]
+ },
+ "traverse": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Bag"
+   },
+   {
+    "l": "log",
+    "s": "Pen"
+   },
+   {
+    "l": "log",
+    "s": "cart null"
+   },
+   {
+    "l": "log",
+    "s": "true null"
+   }
+  ]
+ },
+ "content": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Hello Ada (secret)"
+   },
+   {
+    "l": "log",
+    "s": "Hello Ada"
+   },
+   {
+    "l": "log",
+    "s": "Hello <b>Ada</b><span hidden=\"\"> (secret)</span>"
+   },
+   {
+    "l": "log",
+    "s": "&lt;i&gt;new&lt;/i&gt;"
+   }
+  ]
+ },
+ "xss": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "attack!"
+   }
+  ]
+ },
+ "innerhtml-plus": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "insert": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "<p>start</p><i>before</i><p>middle</p>plain text<p>end</p>"
+   },
+   {
+    "l": "log",
+    "s": "<b>only me</b>"
+   }
+  ]
+ },
+ "render-list": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "<li class=\"admin\">Ada</li><li>Linus</li>"
+   }
+  ]
+ },
+ "template": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "Pen"
+   }
+  ]
+ },
+ "classes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "box error true"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "box error"
+   }
+  ]
+ },
+ "styles": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "\"\""
+   },
+   {
+    "l": "log",
+    "s": "rgb(0, 0, 255)"
+   },
+   {
+    "l": "log",
+    "s": "background-color: yellow; --size: 20px;"
+   }
+  ]
+ },
+ "attr-prop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Grace Ada"
+   },
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "boolean-attr": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false <button id=\"b\">Go</button>"
+   }
+  ]
+ },
+ "dataset": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "42 string"
+   },
+   {
+    "l": "log",
+    "s": "<li id=\"item\" data-user-id=\"42\" data-role=\"admin\" data-last-seen=\"today\">Ada</li>"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "live-loop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "24"
+   }
+  ]
+ },
+ "children-count": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 1"
+   }
+  ]
+ },
+ "first-or-all": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a"
+   },
+   {
+    "l": "log",
+    "s": "2 null"
+   }
+  ]
+ },
+ "text-html": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "toggle-result": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true 1"
+   }
+  ]
+ },
+ "move-node": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 1"
+   }
+  ]
+ },
+ "value-attr": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "b"
+   },
+   {
+    "l": "log",
+    "s": "c d"
+   }
+  ]
+ },
+ "live-length": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "closest-self": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "inner"
+   },
+   {
+    "l": "log",
+    "s": "outer"
+   },
+   {
+    "l": "log",
+    "s": "null"
+   }
+  ]
+ },
+ "data-type": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "51"
+   },
+   {
+    "l": "log",
+    "s": "6 string"
+   }
+  ]
+ },
+ "fragment-empty": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 0"
+   }
+  ]
+ },
+ "selector-scope": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "clone-check": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true undefined c"
+   }
+  ]
+ }
+}

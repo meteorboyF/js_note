@@ -4,7 +4,7 @@ import { guardLoops, syntaxCheck } from './instrument.js';
 
 const here = new URL('.', import.meta.url);
 let parts;
-const load = () => (parts ??= Promise.all(['sandbox/common.js', 'sandbox/worker.js', 'sandbox/frame.js'].map(async (p) => {
+const load = () => (parts ??= Promise.all(['sandbox/common.js', 'sandbox/worker.js', 'sandbox/frame.js', 'sandbox/boot.js'].map(async (p) => {
   const r = await fetch(new URL(p, here)); if (!r.ok) throw new Error('Could not load ' + p); return r.text();
 })).catch((e) => { parts = null; throw e; }));
 
@@ -70,17 +70,22 @@ export function runHTML(holder, { html = '', css = '', js = '', files = {}, test
     on(d); if (d.k === 'tests' || d.k === 'idle') resolveDone(d.k);
   };
   (async () => {
-    const [common, , frame] = await load(); if (over) return;
+    const [common, , frame, boot] = await load(); if (over) return;
     const bad = syntaxCheck(js, 'script');
     const guarded = guardLoops(js);
     let body = html.replace(/(<script\b[^>]*?\ssrc=)(["'])([^"']+)\2/gi, (m, a, q, name) => (name in files ? `${a}${q}data:text/javascript;charset=utf-8,${encodeURIComponent(guardLoops(files[name]))}${q}` : m));
-    body = body.replace(/(<script\b(?![^>]*\ssrc=)[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, c, z) => a + guardLoops(c) + z);
+    // Chrome counts lines from the start of each script in a page made with document.write. `padded` moves each script down to its true line.
+    const nl = (t) => t.split('\n').length - 1, SRC = '\n//# sourceURL=about:srcdoc';
     const head = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="${CSP}">`
       + `<script>${(common + '\n' + frame).replace(/<\/script/gi, '<\\/script')}<\/script><style>body{font:16px/1.5 system-ui,sans-serif;margin:12px;color:#1c1b18;background:#fff}${css.replace(/<\/style/gi, '')}</style>${lib ? `<script>${lib}<\/script>` : ''}<script>__sbf.html(HTML_AT)<\/script></head><body>\n`;
-    const pre = head.replace('HTML_AT', head.split('\n').length) + body + '\n<script>';
-    const base = pre.split('\n').length; // JS starts on the line after this one
+    const headLines = nl(head);
+    const build = (pad) => {
+      const down = (n, code) => (pad ? '\n'.repeat(n) + code + SRC : code);
+      const inner = body.replace(/(<script\b(?![^>]*\ssrc=)([^>]*)>)([\s\S]*?)(<\/script>)/gi, (m, a, at, c, z, i) => (/\stype=(["']?)(?!module\b|text\/javascript\b)[^\s>]/i.test(at) ? m : a + down(headLines + nl(body.slice(0, i) + a), guardLoops(c)) + z));
+      const top = headLines + nl(body) + 2; // JS starts on the line after this one
+      return head.replace('HTML_AT', headLines + 1) + inner + `\n<script>__sbf.base(${top},${js ? 1 : 0})<\/script><script>${down(top - 1, '\n' + guarded.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'))}\n<\/script><script>__sbf.end(${tests ? esc(tests) : 'null'},${esc(js)})<\/script></body></html>`;
+    };
     f = document.createElement('iframe'); f.setAttribute('sandbox', 'allow-scripts allow-forms'); f.title = title;
-    f.srcdoc = `${pre}__sbf.base(${base},${js ? 1 : 0})<\/script><script>\n${''}${guarded.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--')}\n<\/script><script>__sbf.end(${tests ? esc(tests) : 'null'},${esc(js)})<\/script></body></html>`;
     addEventListener('message', (onMsg)); 
     beat = setInterval(() => {
       if (started && performance.now() - last > 4000) { on({ k: 'log', level: 'note', timeout: true, text: 'Stopped: the page stopped responding.' }); f.remove(); return end('blocked'); }
@@ -88,6 +93,11 @@ export function runHTML(holder, { html = '', css = '', js = '', files = {}, test
       f.contentWindow?.postMessage('sb-ping', '*');
     }, 500);
     const wrap = on; on = (d) => { if (d.k === 'uncaught' && bad && /SyntaxError/.test(d.text)) d.line = bad.line; wrap(d); };
+    // Chrome can run a new page's scripts before the page has a size: offsetHeight is 0 and innerText shows hidden text.
+    // So an empty frame loads first (sandbox/boot.js), reports when it has a size, and then writes the page into itself.
+    const sized = (e) => { if (e.source !== f.contentWindow || e.data !== 'sb-sized') return; removeEventListener('message', sized); if (!over) f.contentWindow.postMessage({ plain: build(false), padded: build(true) }, '*'); };
+    addEventListener('message', sized); done.then(() => removeEventListener('message', sized));
+    f.srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${CSP}"><script>${boot.replace(/<\/script/gi, '<\\/script')}<\/script>`;
     holder.replaceChildren(f);
   })();
   return { done, stop: () => { f?.remove(); end('stopped'); } };

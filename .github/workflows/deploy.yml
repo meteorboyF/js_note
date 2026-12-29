@@ -15,12 +15,13 @@ jobs:
     strategy:
       matrix:
         script: [check, 'check:ui']
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: npm run ${{ matrix.script }}
+      - run: npm run ${{ matrix.script }} -- --shard=${{ matrix.shard }}/4
   deploy:
     needs: check
     runs-on: ubuntu-latest
