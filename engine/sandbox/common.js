@@ -9,6 +9,32 @@
   const { keys, getOwnPropertyDescriptor: gopd, getPrototypeOf, getOwnPropertySymbols } = Object;
   const toStr = Object.prototype.toString;
 
+  /* ---------- proxies ----------
+     Printing must never run the learner's traps. The page cannot ask "is this a proxy?", so every proxy is
+     registered when it is created. Proxy itself is wrapped in a native proxy, so it behaves as before:
+     same name, length, errors, and no `prototype`. (Only String(Proxy) differs a little.) */
+  const NProxy = root.Proxy, NReflect = { apply: Reflect.apply, construct: Reflect.construct }, targets = new WeakMap();
+  const targetOf = WeakMap.prototype.get.bind(targets), isProxy = WeakMap.prototype.has.bind(targets), remember = WeakMap.prototype.set.bind(targets), isArray = Array.isArray;
+  const REVOKED = Object.freeze(Object.create(null));
+  const SafeProxy = new NProxy(NProxy, { construct(t, a, nt) { const p = NReflect.construct(t, a, nt); remember(p, a[0]); return p; } });
+  Object.defineProperty(NProxy, 'revocable', { writable: true, enumerable: false, configurable: true, value: new NProxy(NProxy.revocable, { apply(t, self, a) { const r = NReflect.apply(t, NProxy, a); remember(r.proxy, a[0]); return r; } }) });
+  remember(SafeProxy, NProxy); remember(NProxy.revocable, function revocable() {});
+  Object.defineProperty(root, 'Proxy', { value: SafeProxy, writable: true, enumerable: false, configurable: true });
+  /** The object behind a proxy (also behind several), without running a trap. Array.isArray throws for a revoked proxy and calls no trap. */
+  const peel = (v) => {
+    if (v === null || (typeof v !== 'object' && typeof v !== 'function') || !isProxy(v)) return v;
+    try { isArray(v); } catch { return REVOKED; }
+    while (isProxy(v)) v = targetOf(v);
+    return v;
+  };
+  const protoOf = (o) => peel(getPrototypeOf(o));
+  const inst = (v, C) => { // instanceof for values that are already peeled; a proxy in the prototype chain stays silent too
+    if (v === null || (typeof v !== 'object' && typeof v !== 'function')) return false;
+    for (let p = protoOf(v); p !== null; p = protoOf(p)) if (p === C.prototype) return true;
+    return false;
+  };
+  const viaProxy = (o) => { for (let p = o; p !== null; p = getPrototypeOf(p)) if (isProxy(p)) return true; return false; }; // is there a proxy in the chain of o?
+
   /* ---------- value formatting (follows Node's console style) ---------- */
   const quote = (s) => {
     const q = !s.includes("'") ? "'" : !s.includes('"') ? '"' : !s.includes('`') ? '`' : "'";
@@ -31,11 +57,11 @@
     while (p) {
       const d = gopd(p, 'constructor');
       if (d && typeof d.value === 'function' && d.value.name) return d.value.name;
-      p = getPrototypeOf(p);
+      p = protoOf(p);
     }
     return null;
   };
-  const is = (v, name) => typeof root[name] === 'function' && v instanceof root[name];
+  const is = (v, name) => typeof root[name] === 'function' && inst(v, root[name]);
   const at = (l, u) => { const i = l.indexOf(u + ':'); const m = i < 0 ? null : /^\d+/.exec(l.slice(i + u.length + 1)); return m ? +m[0] : 0; };
   const errText = (e) => {
     const head = (e.name || 'Error') + (e.message ? ': ' + e.message : '');
@@ -47,15 +73,16 @@
     const maxDepth = opts && opts.depth !== undefined ? (opts.depth === null ? Infinity : opts.depth) : 2;
     const path = [], circ = new Map();
     const show = (val, depth, ind) => {
+      val = peel(val); if (val === REVOKED) return '<Revoked Proxy>';
       if (val === null || (typeof val !== 'object' && typeof val !== 'function')) return prim(val, false);
       if (path.includes(val)) { if (!circ.has(val)) circ.set(val, circ.size + 1); return '[Circular *' + circ.get(val) + ']'; }
       path.push(val);
       let s;
-      try { s = body(val, depth, ind); } finally { path.pop(); }
+      try { s = body(val, depth, ind); } catch (e) { if (e instanceof RangeError) throw e; s = (ctorName(val) || 'Object') + ' {}'; /* for example Object.create(Map.prototype), which is not a real Map */ } finally { path.pop(); }
       return circ.has(val) ? '<ref *' + circ.get(val) + '> ' + s : s;
     };
     const body = (o, depth, ind) => {
-      const tag = toStr.call(o).slice(8, -1), name = ctorName(o);
+      const quiet = viaProxy(o), tag = quiet ? (typeof o === 'function' ? 'Function' : 'Object') : toStr.call(o).slice(8, -1), name = ctorName(o);
       if (o === root) return '[' + (tag || 'global') + ']';
       if (is(o, 'Document')) return '[Document]';
       if (is(o, 'Element')) { const h = o.outerHTML; return h.length > 90 ? o.cloneNode(false).outerHTML.replace(/<\/[^>]+>$/, '…$&') : h; }
@@ -64,12 +91,12 @@
       const next = (x) => show(x, depth + 1, ind + 2);
       if (typeof o === 'function') {
         const src = Function.prototype.toString.call(o);
-        if (/^class\b/.test(src)) { const ex = getPrototypeOf(o); prefix = '[class ' + (o.name || '(anonymous)') + (ex && ex !== Function.prototype && ex.name ? ' extends ' + ex.name : '') + ']'; }
+        if (/^class\b/.test(src)) { const ex = protoOf(o); prefix = '[class ' + (o.name || '(anonymous)') + (ex && ex !== Function.prototype && ex.name ? ' extends ' + ex.name : '') + ']'; }
         else { const kind = tag === 'Function' ? 'Function' : tag; prefix = '[' + kind + (o.name ? ': ' + o.name : ' (anonymous)') + ']'; }
         if (!keys(o).length) return prefix;
       } else if (Array.isArray(o)) {
         open = '['; close = ']'; if (name !== 'Array') prefix = (name || '[Array: null prototype]') + '(' + o.length + ')';
-      } else if (o instanceof Error || tag === 'Error') {
+      } else if (inst(o, Error) || tag === 'Error') {
         prefix = errText(o); const extra = keys(o); const hasCause = gopd(o, 'cause');
         if (is(o, 'AggregateError')) parts.push('[errors]: ' + next(o.errors));
         if (hasCause) parts.push('[cause]: ' + next(o.cause));
@@ -87,7 +114,7 @@
       else if (tag === 'Arguments') { prefix = '[Arguments]'; open = '['; close = ']'; }
       else if (name === null) prefix = '[Object: null prototype]';
       else if (name !== 'Object') prefix = name;
-      if (getPrototypeOf(o) !== null && typeof o === 'object' && !(o instanceof Error)) {
+      if (!quiet && getPrototypeOf(o) !== null && typeof o === 'object' && !inst(o, Error)) {
         let tg; try { tg = o[Symbol.toStringTag]; } catch { /* getter threw */ }
         if (typeof tg === 'string' && tg && tg !== name) prefix = (name || 'Object') + ' [' + tg + ']';
       }
@@ -130,7 +157,7 @@
       out = a.shift().replace(/%([sdifoOc%])/g, (m, c) => {
         if (c === '%') return '%';
         if (!a.length) return m;
-        const v = a.shift();
+        const v = peel(a.shift());
         if (c === 's') return typeof v === 'object' && v !== null ? inspect(v, { depth: 0 }) : prim(v, true);
         if (c === 'd') return typeof v === 'object' ? 'NaN' : prim(typeof v === 'bigint' ? v : Number(v), true);
         if (c === 'i') return typeof v === 'object' ? 'NaN' : String(parseInt(v, 10));
@@ -161,8 +188,9 @@
   };
   const timers = new Map(), counts = new Map();
   const table = (data, cols) => {
-    if (data === null || typeof data !== 'object') return emit('log', fmtOne(data));
+    data = peel(data); if (data === null || typeof data !== 'object') return emit('log', fmtOne(data));
     const rows = is(data, 'Map') ? [...data].map(([k, v], i) => [String(i), { Key: k, Values: v }]) : is(data, 'Set') ? [...data].map((v, i) => [String(i), v]) : keys(data).map((k) => [k, data[k]]);
+    for (const r of rows) r[1] = peel(r[1]);
     const head = ['(index)']; let hasVal = false;
     for (const [, r] of rows) { if (r !== null && typeof r === 'object') { for (const k of keys(r)) if (!head.includes(k)) head.push(k); } else hasVal = true; }
     let use = head; if (cols) use = ['(index)', ...cols];
@@ -193,14 +221,15 @@
 
   /* ---------- uncaught errors ---------- */
   const lineOf = (e) => {
+    e = peel(e);
     for (const l of String((e && e.stack) || '').split('\n')) for (const u of urls) {
       const n = at(l, u); if (n > lineBase) return n - lineBase;
     }
     return null;
   };
   const uncaught = (e, inPromise, line, html) => {
-    let text;
-    if (e instanceof Error) text = clean((e.name || 'Error') + (e.message ? ': ' + e.message : ''));
+    let text; e = peel(e);
+    if (inst(e, Error)) text = clean((e.name || 'Error') + (e.message ? ': ' + e.message : ''));
     else text = fmtOne(e);
     const ln = html ? null : lineOf(e) || line || null;
     captured.push('Uncaught ' + text);
@@ -254,7 +283,8 @@
   const heapOf = () => { // every object reachable from the visible variables, one card each
     const out = {}, todo = frames.flatMap((f) => Object.values(f.raw || {})).filter(isObj);
     while (todo.length && Object.keys(out).length < 14) {
-      const o = todo.shift(), id = cell(o).ref; if (out[id]) continue;
+      const raw = todo.shift(), id = cell(raw).ref; if (out[id]) continue;
+      if (isProxy(raw)) { const t = targetOf(raw); out[id] = { kind: 'Proxy', rows: [['target', cell(t)]] }; todo.push(t); continue; } const o = raw;
       const fn = typeof o === 'function', rows = is(o, 'Map') ? [...o].map(([k, v]) => [inspect(k, { depth: 0 }), v]) : is(o, 'Set') ? [...o].map((v) => ['', v]) : keys(o).slice(0, 10).map((k) => [k, gopd(o, k)?.value]);
       out[id] = { kind: fn ? 'function ' + (o.name || '') : ctorName(o) || 'null prototype', rows: rows.map(([k, v]) => [k, cell(v)]) };
       rows.forEach(([, v]) => isObj(v) && todo.push(v));

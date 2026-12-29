@@ -1,0 +1,646 @@
+{
+ "first-descriptor": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ value: 'Ada', writable: true, enumerable: true, configurable: true }"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "length-descriptor": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ value: 2, writable: true, enumerable: false, configurable: false }"
+   },
+   {
+    "l": "log",
+    "s": "[ '0', '1' ]"
+   }
+  ]
+ },
+ "define-basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3.14"
+   },
+   {
+    "l": "log",
+    "s": "{ value: 3.14, writable: false, enumerable: false, configurable: false }"
+   }
+  ]
+ },
+ "define-defaults": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ name: 'Ada' } 7"
+   },
+   {
+    "l": "log",
+    "s": "[ 'name' ] {\"name\":\"Ada\"}"
+   },
+   {
+    "l": "log",
+    "s": "false 7"
+   }
+  ]
+ },
+ "strict-write": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "dark"
+   }
+  ]
+ },
+ "reflect-define": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "configurable": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "new value: true"
+   },
+   {
+    "l": "log",
+    "s": "make it hidden: false"
+   },
+   {
+    "l": "log",
+    "s": "make it configurable: false"
+   },
+   {
+    "l": "log",
+    "s": "make it read-only: true"
+   },
+   {
+    "l": "log",
+    "s": "make it writable again: false"
+   },
+   {
+    "l": "log",
+    "s": "the same value: true"
+   },
+   {
+    "l": "log",
+    "s": "another value: false"
+   }
+  ]
+ },
+ "define-many": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ owner: 'Ada', balance: 150 } s3"
+   },
+   {
+    "l": "log",
+    "s": "{ owner: 'Ada' }"
+   }
+  ]
+ },
+ "accessor": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "12"
+   },
+   {
+    "l": "log",
+    "s": "20 undefined"
+   },
+   {
+    "l": "log",
+    "s": "{ width: 10, height: 2, area: [Getter], size: [Setter] }"
+   }
+  ]
+ },
+ "accessor-descriptor": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'get', 'set', 'enumerable', 'configurable' ]"
+   },
+   {
+    "l": "log",
+    "s": "function undefined true"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "setter-check": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "100 is not between 5 and 30"
+   },
+   {
+    "l": "log",
+    "s": "22"
+   }
+  ]
+ },
+ "getter-loop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true the stack is full"
+   }
+  ]
+ },
+ "getter-only": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "15"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "lazy-getter": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "calculating..."
+   },
+   {
+    "l": "log",
+    "s": "[ 1, 4, 9 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 1, 4, 9 ]"
+   }
+  ]
+ },
+ "key-table": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "┌───────────────────────┬────────┬────────┬─────────────┬───────────────────┬───────────┐\n│ (index)               │ normal │ hidden │ Symbol(sym) │ Symbol(hiddenSym) │ inherited │\n├───────────────────────┼────────┼────────┼─────────────┼───────────────────┼───────────┤\n│ for...in              │ 'yes'  │ '-'    │ '-'         │ '-'               │ 'yes'     │\n│ Object.keys           │ 'yes'  │ '-'    │ '-'         │ '-'               │ '-'       │\n│ getOwnPropertyNames   │ 'yes'  │ 'yes'  │ '-'         │ '-'               │ '-'       │\n│ getOwnPropertySymbols │ '-'    │ '-'    │ 'yes'       │ 'yes'             │ '-'       │\n│ Reflect.ownKeys       │ 'yes'  │ 'yes'  │ 'yes'       │ 'yes'             │ '-'       │\n│ spread, assign        │ 'yes'  │ '-'    │ 'yes'       │ '-'               │ '-'       │\n│ JSON.stringify        │ 'yes'  │ '-'    │ '-'         │ '-'               │ '-'       │\n└───────────────────────┴────────┴────────┴─────────────┴───────────────────┴───────────┘"
+   }
+  ]
+ },
+ "one-key": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "normal | true true true"
+   },
+   {
+    "l": "log",
+    "s": "hidden | true true false"
+   },
+   {
+    "l": "log",
+    "s": "inherited | true false false"
+   },
+   {
+    "l": "log",
+    "s": "missing | false false false"
+   }
+  ]
+ },
+ "key-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ '1', '2', 'b', 'a', '-1', '01', Symbol(s) ]"
+   }
+  ]
+ },
+ "shadow-hidden": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "size"
+   },
+   {
+    "l": "log",
+    "s": "blue"
+   }
+  ]
+ },
+ "lock-levels": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "preventExtensions | add: false | change: true | delete: true"
+   },
+   {
+    "l": "log",
+    "s": "{ a: 2 }"
+   },
+   {
+    "l": "log",
+    "s": "seal | add: false | change: true | delete: false"
+   },
+   {
+    "l": "log",
+    "s": "{ a: 2, b: 1 }"
+   },
+   {
+    "l": "log",
+    "s": "freeze | add: false | change: false | delete: false"
+   },
+   {
+    "l": "log",
+    "s": "{ a: 1, b: 1 }"
+   }
+  ]
+ },
+ "freeze-inside": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ value: 1, writable: false, enumerable: true, configurable: false }"
+   },
+   {
+    "l": "log",
+    "s": "false true true"
+   }
+  ]
+ },
+ "freeze-shallow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ port: 80, db: { host: 'evil.example' } }"
+   }
+  ]
+ },
+ "const-freeze": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 3"
+   }
+  ]
+ },
+ "freeze-map": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   }
+  ]
+ },
+ "shallow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ name: 'Ada', tags: [ 'js', 'css' ] }"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "spread-loses": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ x: 4, live: 4 }"
+   },
+   {
+    "l": "log",
+    "s": "5 4 undefined undefined"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "copy-descriptors": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Eva Lovelace | Ada Lovelace"
+   }
+  ]
+ },
+ "assign-setter": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "setter got admin"
+   },
+   {
+    "l": "log",
+    "s": "{ role: 'admin' }"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "json-copy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{\n  date: '1970-01-01T00:00:00.000Z',\n  big: null,\n  map: {},\n  list: [ 1, null ]\n}"
+   }
+  ]
+ },
+ "structured": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "true true"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "true /a+/gi"
+   }
+  ]
+ },
+ "structured-shared": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "structured-throws": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a function | DataCloneError"
+   },
+   {
+    "l": "log",
+    "s": "a method in an object | DataCloneError"
+   },
+   {
+    "l": "log",
+    "s": "a symbol | DataCloneError"
+   },
+   {
+    "l": "log",
+    "s": "a WeakMap | DataCloneError"
+   },
+   {
+    "l": "log",
+    "s": "a promise | DataCloneError"
+   }
+  ]
+ },
+ "structured-silent": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ name: 'Ada' } false undefined"
+   },
+   {
+    "l": "log",
+    "s": "{ value: 42, writable: true, enumerable: true, configurable: true }"
+   },
+   {
+    "l": "log",
+    "s": "0 false"
+   }
+  ]
+ },
+ "copy-table": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ ...o } {\n  'inner is new': false,\n  'date is a Date': true,\n  'keeps undefined': true,\n  'keeps symbol key': true,\n  'keeps getter': false\n}"
+   },
+   {
+    "l": "log",
+    "s": "by descriptors {\n  'inner is new': false,\n  'date is a Date': true,\n  'keeps undefined': true,\n  'keeps symbol key': true,\n  'keeps getter': true\n}"
+   },
+   {
+    "l": "log",
+    "s": "JSON {\n  'inner is new': true,\n  'date is a Date': false,\n  'keeps undefined': false,\n  'keeps symbol key': false,\n  'keeps getter': false\n}"
+   },
+   {
+    "l": "log",
+    "s": "structuredClone {\n  'inner is new': true,\n  'date is a Date': true,\n  'keeps undefined': true,\n  'keeps symbol key': false,\n  'keeps getter': false\n}"
+   }
+  ]
+ },
+ "clone-method": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "path-copy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Rome Oslo"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "default-flags": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "read-only-write": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 5"
+   }
+  ]
+ },
+ "getter-live": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4 9"
+   }
+  ]
+ },
+ "freeze-inner": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "shallow-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "sealed": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false 2 undefined"
+   }
+  ]
+ },
+ "keep-settings": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 1"
+   }
+  ]
+ },
+ "for-in-count": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 1 2"
+   }
+  ]
+ },
+ "order-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "9 10 z a"
+   }
+  ]
+ },
+ "getter-copy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 1 2"
+   }
+  ]
+ },
+ "clone-class": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false 1 true"
+   }
+  ]
+ },
+ "frozen-setter": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "9 true"
+   }
+  ]
+ },
+ "empty-frozen": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ }
+}

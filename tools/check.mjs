@@ -3,6 +3,7 @@
 //   node tools/check.mjs --record   run everything and save the real output to content/outputs/
 import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { AsyncLocalStorage } from 'node:async_hooks';
@@ -80,6 +81,8 @@ try {
       const w = `${id} challenge ${c.id} ${k}`, r = c.lang === 'html' ? await page({ ...splitPage(c[k]), tests: c.tests }) : await js(c[k], { tests: c.tests }), t = r.ev.find((e) => e.k === 'tests')?.results;
       if (k === 'solution') ok(t?.length && t.every((x) => x.pass), w, 'fails: ' + J(t?.filter((x) => !x.pass) ?? lines(r.ev))); else ok(!t || t.some((x) => !x.pass), w, 'the unfinished starter passes every test');
     });
+    const extra = new URL(`./module-checks/${id}.mjs`, import.meta.url); // optional: checks that only this module needs
+    if (existsSync(extra)) { const own = (await import(extra)).default; jobs.push(...own({ id, js, page, lines, runNode, J, ok: (c, name, msg) => ok(c, `${id} extra check "${name}"`, msg) })); }
     for (const [v, d] of Object.entries(defs)) {
       if (!['stepper', 'memory', 'expression', 'text', 'arraylab', 'float', 'scriptload'].includes(d.type)) { // tools/viz-checks/TYPE.mjs compares the view with real execution
         const own = await import(`./viz-checks/${d.type}.mjs`).catch((e) => ({ error: e })); if (own.error) { fail(`${id} visualiser ${v}`, `no check for type ${d.type}: ${own.error.message}`); continue; }
