@@ -39,7 +39,7 @@ Useful while working: `node tools/check.mjs 02` and `node tools/ui-check.mjs 02`
 - SharedArrayBuffer (module 33a): a service worker limited to one demo folder adds the COOP and COEP headers.
 
 ## Not built yet
-- Visualiser views built so far: `stepper` (call stack and variables), `memory` (names, objects, reachability), `scriptload`, `expression` (coercion steps), `text` (graphemes, code points, units, bytes), `float` (64 bits of a number). The others are built with the first module that needs them.
+- Visualiser views built so far: `stepper` (call stack and variables), `memory` (names, objects, reachability), `scriptload`, `expression` (coercion steps), `text` (graphemes, code points, units, bytes), `float` (64 bits of a number), `arraylab` (what a method returns and whether it changes the array). The others are built with the first module that needs them.
 - The "write it from memory" timer (module 52).
 - Proxy objects in the console: printing one currently triggers its traps. Fix before module 28.
 

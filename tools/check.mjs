@@ -9,6 +9,7 @@ import { modules } from '../content/index.js';
 import { parseModule, runnables, splitPage } from '../engine/md.js';
 import { KINDS, simulate } from '../engine/viz/scriptmodel.js';
 import { bitsOf, exact } from '../engine/viz/floatmodel.js';
+import { runCase } from '../engine/viz/arraymodel.js';
 import { dissect } from '../engine/viz/textmodel.js';
 import { reduce } from '../engine/viz/exprmodel.js';
 import { build } from './build.mjs';
@@ -87,6 +88,10 @@ try {
         ok(m2.error?.startsWith('SyntaxError') ? /SyntaxError/.test(real) : real === mine, `${id} visualiser ${v} "${x}"`, `browser ${real} but model ${mine}`);
       });
       if (d.type === 'text') for (const x of d.presets) jobs.push(async () => { const r = lines((await js(`const s = ${J(x)}; console.log([...new Intl.Segmenter('en').segment(s)].length, [...s].length, s.length, new TextEncoder().encode(s).length)`)).ev)[0].s, c = dissect(x).counts; ok(r === Object.values(c).join(' '), `${id} visualiser ${v} "${x}"`, `browser ${r} but model ${Object.values(c)}`); });
+      if (d.type === 'arraylab') for (const c of d.cases) jobs.push(async () => {
+        const m = runCase(d, c), start = J(c.start ?? d.start), r = lines((await js(`const a = ${start}; const r = ${c.call}; console.log(JSON.stringify([r, a, JSON.stringify(a) !== ${J(start)}]))`)).ev)[0].s;
+        ok(r === J([m.result, m.after, c.mutates]) && m.changed === c.mutates, `${id} visualiser ${v} ${c.call}`, `browser ${r} but view ${J([m.result, m.after, m.changed])}`);
+      });
       if (d.type === 'float') for (const x of d.presets) jobs.push(async () => {
         const n = Number(x), b = bitsOf(n), e = exact(n), hidden = b.kind === 'normal' ? 1 : 0;
         const r = lines((await js(`const n = Number(${J(x)}); const f = ${hidden} + parseInt("${b.fraction}", 2) / 2 ** 52; const back = ${b.kind === 'nan' ? 'NaN' : b.kind === 'infinity' ? 'Infinity' : `f * 2 ** ${b.power}`} * ${b.sign === '1' ? -1 : 1}; const t = Number.isFinite(n) && Math.abs(n) < 1e21 ? n.toFixed(100).replace(/\\.?0+$/, "") : String(n); console.log(Object.is(back, n), (Object.is(n, -0) ? "-" : "") + t)`)).ev)[0].s;
