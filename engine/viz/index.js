@@ -1,6 +1,6 @@
 // Loads a visualiser definition from content/NN.viz.js and mounts it when it scrolls near.
 import { h } from '../ui.js';
-const TYPES = { memory: () => import('./stepper.js').then((m) => m.stepper), stepper: () => import('./stepper.js').then((m) => m.stepper), scriptload: () => import('./scriptload.js').then((m) => m.scriptload) };
+const TYPES = { expression: () => import('./expression.js').then((m) => m.expression), memory: () => import('./stepper.js').then((m) => m.stepper), stepper: () => import('./stepper.js').then((m) => m.stepper), scriptload: () => import('./scriptload.js').then((m) => m.scriptload) };
 export const vizDefs = (mod) => import(`../../content/${mod}.viz.js`).then((m) => m.default);
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target._go(); } }), { rootMargin: '300px' });
 export function mountViz(mod, id) {

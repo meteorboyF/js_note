@@ -1,0 +1,701 @@
+{
+ "arithmetic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "9 5 14"
+   },
+   {
+    "l": "log",
+    "s": "3.5"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "1024"
+   },
+   {
+    "l": "log",
+    "s": "Infinity -Infinity NaN"
+   }
+  ]
+ },
+ "remainder-sign": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "-1"
+   },
+   {
+    "l": "log",
+    "s": "4"
+   }
+  ]
+ },
+ "increment": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5"
+   },
+   {
+    "l": "log",
+    "s": "6"
+   },
+   {
+    "l": "log",
+    "s": "7"
+   }
+  ]
+ },
+ "plus-jobs": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "12"
+   },
+   {
+    "l": "log",
+    "s": "33"
+   },
+   {
+    "l": "log",
+    "s": "123"
+   },
+   {
+    "l": "log",
+    "s": "3 5 12"
+   },
+   {
+    "l": "log",
+    "s": "43"
+   }
+  ]
+ },
+ "equality": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "true true true false"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "less-than": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "false true"
+   },
+   {
+    "l": "log",
+    "s": "false false"
+   }
+  ]
+ },
+ "chain-compare": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "falsy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false false"
+   },
+   {
+    "l": "log",
+    "s": "0 false"
+   },
+   {
+    "l": "log",
+    "s": "-0 false"
+   },
+   {
+    "l": "log",
+    "s": "0n false"
+   },
+   {
+    "l": "log",
+    "s": " false"
+   },
+   {
+    "l": "log",
+    "s": "null false"
+   },
+   {
+    "l": "log",
+    "s": "undefined false"
+   },
+   {
+    "l": "log",
+    "s": "NaN false"
+   }
+  ]
+ },
+ "truthy-surprises": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true true"
+   }
+  ]
+ },
+ "if-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "price: 20"
+   },
+   {
+    "l": "log",
+    "s": "price is missing"
+   }
+  ]
+ },
+ "logical-values": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "42"
+   },
+   {
+    "l": "log",
+    "s": ""
+   },
+   {
+    "l": "log",
+    "s": "Ada"
+   },
+   {
+    "l": "log",
+    "s": "Guest"
+   },
+   {
+    "l": "log",
+    "s": "last"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "short-circuit": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "checking A"
+   },
+   {
+    "l": "log",
+    "s": "checking C"
+   },
+   {
+    "l": "log",
+    "s": "at least one"
+   }
+  ]
+ },
+ "jsx-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "nullish": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "50 0"
+   },
+   {
+    "l": "log",
+    "s": "Untitled "
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "1 1"
+   }
+  ]
+ },
+ "mix-nullish": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: Unexpected token '??'",
+    "line": 1
+   }
+  ]
+ },
+ "optional": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "hi"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "no city"
+   }
+  ]
+ },
+ "chain-stops": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "optional-undeclared": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: account is not defined",
+    "line": 2
+   }
+  ]
+ },
+ "logical-assign": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ retries: 0, name: 'job', token: 'hidden', timeout: 1000 }"
+   }
+  ]
+ },
+ "cache-assign": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "loading home"
+   },
+   {
+    "l": "log",
+    "s": "{ home: 4 }"
+   }
+  ]
+ },
+ "precedence-traps": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "512"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   }
+  ]
+ },
+ "minus-power": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: Unary operator used immediately before exponentiation expression. Parenthesis must be used to disambiguate operator precedence",
+    "line": 1
+   }
+  ]
+ },
+ "order-of-running": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "run a"
+   },
+   {
+    "l": "log",
+    "s": "run b"
+   },
+   {
+    "l": "log",
+    "s": "run c"
+   },
+   {
+    "l": "log",
+    "s": "7"
+   }
+  ]
+ },
+ "bitwise": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "7"
+   },
+   {
+    "l": "log",
+    "s": "6"
+   },
+   {
+    "l": "log",
+    "s": "-6"
+   },
+   {
+    "l": "log",
+    "s": "16"
+   },
+   {
+    "l": "log",
+    "s": "101 11"
+   }
+  ]
+ },
+ "flags": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "or-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "-1294967296"
+   },
+   {
+    "l": "log",
+    "s": "3000000000"
+   }
+  ]
+ },
+ "small-ops": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "or-chain": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hello"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "plus-mix": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "123"
+   },
+   {
+    "l": "log",
+    "s": "33"
+   },
+   {
+    "l": "log",
+    "s": "12"
+   }
+  ]
+ },
+ "nullish-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "postfix": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 5 5"
+   }
+  ]
+ },
+ "compare-chain": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "skipped-side": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "string-compare": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "not-precedence": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "chain-crash": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of undefined (reading 'size')",
+    "line": 4
+   }
+  ]
+ },
+ "assign-logic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ a: 5, b: 9, c: 7 }"
+   }
+  ]
+ },
+ "and-or-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "x"
+   }
+  ]
+ },
+ "typeof-math": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number1"
+   },
+   {
+    "l": "log",
+    "s": "number"
+   },
+   {
+    "l": "log",
+    "s": "NaN"
+   }
+  ]
+ }
+}

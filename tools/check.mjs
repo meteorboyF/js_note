@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { modules } from '../content/index.js';
 import { parseModule, runnables, splitPage } from '../engine/md.js';
 import { KINDS, simulate } from '../engine/viz/scriptmodel.js';
+import { reduce } from '../engine/viz/exprmodel.js';
 import { build } from './build.mjs';
 import { serve } from './serve.mjs';
 import { launchChrome } from './cdp.mjs';
@@ -62,7 +63,7 @@ try {
       else { const r = kind === 'play' ? await page({ ...splitPage(f.text), lib: await jq(f.lib), wait: +f.wait || 0 }) : await js(f.text, { mode: f.mode || 'script', wait: +f.wait || 0 }); L = lines(r.ev); end = r.end; }
       const crashed = L.some((l) => l.l === 'uncaught'); ok(crashed === crash, w, crashed ? `crashed but is not marked as a crash: ${L.find((l) => l.l === 'uncaught').s}` : 'is marked as a crash but did not crash');
       if (!f.flags.includes('stops')) ok(['done', 'idle', 'tests'].includes(end), w, `did not finish (${end})`);
-      if (!crash && f.flags[0] !== 'node' && !f.flags.includes('traced-off') && kind === 'run' && f.mode !== 'module') { const t = await js(f.text, { traced: true }); if (!vary) ok(J(lines(t.ev).map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))) === J(L.map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))), w, 'the Step button changes the output: ' + J(lines(t.ev).map((x) => x.s)).slice(0, 300)); }
+      if (!crash && !f.flags.includes('stops') && f.flags[0] !== 'node' && !f.flags.includes('traced-off') && kind === 'run' && f.mode !== 'module') { const t = await js(f.text, { traced: true }); if (!vary) ok(J(lines(t.ev).map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))) === J(L.map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))), w, 'the Step button changes the output: ' + J(lines(t.ev).map((x) => x.s)).slice(0, 300)); }
       fresh[ex] = { env: kind === 'node' ? 'Node ' + process.versions.node : chrome.version.replace(/^Headless/, '').replace('/', ' '), ...(vary ? { vary: true } : {}), lines: L };
       if (record) return; const was = old[ex]; if (!was) return fail(w, 'has no recorded output. Run: npm run record');
       ok(vary ? was.lines.length === L.length : J(was.lines) === J(L), w, `output changed\n    saved: ${J(was.lines)}\n    now:   ${J(L)}`);
@@ -76,6 +77,11 @@ try {
       if (['stepper', 'memory'].includes(d.type)) jobs.push(async () => {
         const w = `${id} visualiser ${v}`, tr = await js(d.code, { traced: d.type === 'memory' ? 'mem' : true }), real = await js(d.code), got = tr.ev.find((e) => e.k === 'trace').data.map((s) => s.line);
         ok(J(lines(tr.ev)) === J(lines(real.ev)), w, 'traced output differs from the real output'); ok(J([...got, null]) === J(d.steps.map((s) => s[0])), w, `lines differ\n    real:    ${J([...got, null])}\n    written: ${J(d.steps.map((s) => s[0]))}`);
+      });
+      if (d.type === 'expression') for (const x of d.presets) jobs.push(async () => {
+        const decl = Object.entries(d.vars || {}).map(([k, v]) => `const ${k} = ${J(v) ?? 'undefined'};`).join(''), r = await js(`${decl}\nconst r = (${x}\n); console.log(typeof r, typeof r === 'object' ? JSON.stringify(r) : String(r), Object.is(r, -0));`), m2 = reduce(x, d.vars), real = lines(r.ev).map((l) => l.s).join(' ');
+        const mine = m2.crash || m2.error ? 'Uncaught ' + (m2.crash || m2.error) : `${typeof m2.value} ${typeof m2.value === 'object' ? JSON.stringify(m2.value) : String(m2.value)} ${Object.is(m2.value, -0)}`;
+        ok(m2.error?.startsWith('SyntaxError') ? /SyntaxError/.test(real) : real === mine, `${id} visualiser ${v} "${x}"`, `browser ${real} but model ${mine}`);
       });
       if (d.type === 'scriptload') for (const a of KINDS) for (const b of KINDS) for (const ms of [250, 650]) pages.push(async () => {
         const p = await chrome.page('about:blank'); /* own hostname: Chrome allows only 6 connections per host */ try { await p.s('Page.navigate', { url: `http://${a}-${b}-${ms}.localhost:${srv.port}/__slow/page?a=${a}&b=${b}&ms=${ms}` }); await p.until('window.finished===1'); const real = await p.eval('order'), model = simulate(a, b, ms).order; ok(J(real) === J(model), `${id} visualiser ${v} (${a}, ${b}, ${ms})`, `browser ${real} but model ${model}`); } finally { await p.close(); }
