@@ -1,0 +1,527 @@
+{
+ "turn-on": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   }
+  ]
+ },
+ "one-function": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false [ true, true, false ]"
+   }
+  ]
+ },
+ "class-strict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "module-strict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "not-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "no error, total is 5"
+   }
+  ]
+ },
+ "spelling": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true false false false"
+   }
+  ]
+ },
+ "globals-both": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number 1"
+   },
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   }
+  ]
+ },
+ "chain": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined number"
+   }
+  ]
+ },
+ "writes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "sloppy: ignored, ignored, ignored, ignored, ignored"
+   },
+   {
+    "l": "log",
+    "s": "strict: TypeError, TypeError, TypeError, TypeError, TypeError"
+   },
+   {
+    "l": "log",
+    "s": "1 undefined"
+   }
+  ]
+ },
+ "delete": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false en"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "this-both": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "plain call: [ true, 'object' ] [ false, 'undefined' ]"
+   },
+   {
+    "l": "log",
+    "s": "call(5):    [ false, 'object' ] [ false, 'number' ]"
+   },
+   {
+    "l": "log",
+    "s": "call(null): true false"
+   }
+  ]
+ },
+ "arguments-link": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "changed original"
+   }
+  ]
+ },
+ "callee": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "function"
+   },
+   {
+    "l": "log",
+    "s": "callee: TypeError"
+   },
+   {
+    "l": "log",
+    "s": "caller: TypeError"
+   },
+   {
+    "l": "log",
+    "s": "arguments: TypeError"
+   }
+  ]
+ },
+ "named-expression": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 6, 120 ]"
+   }
+  ]
+ },
+ "non-simple": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok"
+   },
+   {
+    "l": "log",
+    "s": "SyntaxError"
+   },
+   {
+    "l": "log",
+    "s": "ok"
+   }
+  ]
+ },
+ "syntax-crash": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: Octal literals are not allowed in strict mode.",
+    "line": 3
+   }
+  ]
+ },
+ "syntax-table": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "octal number          ok   SyntaxError"
+   },
+   {
+    "l": "log",
+    "s": "octal in a string     ok   SyntaxError"
+   },
+   {
+    "l": "log",
+    "s": "same parameter twice  ok   SyntaxError"
+   },
+   {
+    "l": "log",
+    "s": "delete a variable     ok   SyntaxError"
+   },
+   {
+    "l": "log",
+    "s": "with                  ok   SyntaxError"
+   },
+   {
+    "l": "log",
+    "s": "reserved name         ok   SyntaxError"
+   },
+   {
+    "l": "log",
+    "s": "assign to eval        ok   SyntaxError"
+   },
+   {
+    "l": "log",
+    "s": "assign to arguments   ok   SyntaxError"
+   },
+   {
+    "l": "log",
+    "s": "function after if     ok   SyntaxError"
+   }
+  ]
+ },
+ "octal": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "8 8 8"
+   },
+   {
+    "l": "log",
+    "s": "10 10"
+   }
+  ]
+ },
+ "duplicate": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "6"
+   }
+  ]
+ },
+ "delete-name": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false 5"
+   }
+  ]
+ },
+ "with": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "6"
+   },
+   {
+    "l": "log",
+    "s": "30"
+   }
+  ]
+ },
+ "reserved": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true eth0"
+   }
+  ]
+ },
+ "eval": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number undefined"
+   }
+  ]
+ },
+ "block-function": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "function undefined"
+   }
+  ]
+ },
+ "block-function-before": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'undefined', 'function' ]"
+   }
+  ]
+ },
+ "not-changed": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true 1"
+   },
+   {
+    "l": "log",
+    "s": "undefined false"
+   },
+   {
+    "l": "log",
+    "s": "2 undefined"
+   }
+  ]
+ },
+ "migration": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "started, ready is false"
+   },
+   {
+    "l": "log",
+    "s": "strict: TypeError"
+   }
+  ]
+ },
+ "new-function": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "node-cjs": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "project-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "FAIL  once: runs one time: expected 1 but got 2"
+   },
+   {
+    "l": "log",
+    "s": "ok    once: passes on this"
+   }
+  ]
+ },
+ "project-mutants": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok    correct: passes"
+   },
+   {
+    "l": "log",
+    "s": "todo  no flag: passes"
+   },
+   {
+    "l": "log",
+    "s": "todo  loses this: passes"
+   },
+   {
+    "l": "log",
+    "s": "todo  loses arguments: passes"
+   },
+   {
+    "l": "log",
+    "s": "todo  never retries: passes"
+   }
+  ]
+ },
+ "project-solution": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "13 passed, 0 failed"
+   }
+  ]
+ },
+ "typo-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   }
+  ]
+ },
+ "leak-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number 3"
+   }
+  ]
+ },
+ "freeze-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ x: 1 }"
+   }
+  ]
+ },
+ "freeze-strict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError 1"
+   }
+  ]
+ },
+ "late-directive": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "this-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "object undefined"
+   },
+   {
+    "l": "log",
+    "s": "object string"
+   }
+  ]
+ },
+ "octal-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "9 18 9"
+   }
+  ]
+ },
+ "arguments-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "9 1 1"
+   }
+  ]
+ },
+ "caller-mode": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "class-mode": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined object"
+   }
+  ]
+ },
+ "block-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hi"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "chain-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError undefined"
+   }
+  ]
+ }
+}
