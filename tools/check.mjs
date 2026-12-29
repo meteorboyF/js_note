@@ -75,13 +75,13 @@ try {
     });
     if (!record) ok(Object.keys(old).length === runnables(m).length, id, 'the output file has extra or missing entries');
     for (const c of m.challenges) for (const k of ['solution', 'starter']) jobs.push(async () => {
-      const w = `${id} challenge ${c.id} ${k}`, r = c.lang === 'html' ? await page({ ...splitPage(c[k]), tests: c.tests }) : await js(c[k], { tests: c.tests }), t = r.ev.find((e) => e.k === 'tests')?.results;
+      const w = `${id} challenge ${c.id} ${k}`, r = c.lang === 'html' ? await page({ ...splitPage(c[k]), lib: await jq(c.lib), tests: c.tests }) : await js(c[k], { tests: c.tests }), t = r.ev.find((e) => e.k === 'tests')?.results;
       if (k === 'solution') ok(t?.length && t.every((x) => x.pass), w, 'fails: ' + J(t?.filter((x) => !x.pass) ?? lines(r.ev))); else ok(!t || t.some((x) => !x.pass), w, 'the unfinished starter passes every test');
     });
     for (const [v, d] of Object.entries(defs)) {
       if (!['stepper', 'memory', 'expression', 'text', 'arraylab', 'float', 'scriptload'].includes(d.type)) { // tools/viz-checks/TYPE.mjs compares the view with real execution
         const own = await import(`./viz-checks/${d.type}.mjs`).catch((e) => ({ error: e })); if (own.error) { fail(`${id} visualiser ${v}`, `no check for type ${d.type}: ${own.error.message}`); continue; }
-        jobs.push(() => own.default({ id, name: v, def: d, js, page, harness, lines, J, ok: (c, msg) => ok(c, `${id} visualiser ${v}`, msg) })); continue;
+        jobs.push(() => own.default({ id, name: v, def: d, js, page, jq, harness, lines, J, ok: (c, msg) => ok(c, `${id} visualiser ${v}`, msg) })); continue;
       }
       if (['stepper', 'memory'].includes(d.type)) jobs.push(async () => {
         const w = `${id} visualiser ${v}`, tr = await js(d.code, { traced: d.type === 'memory' ? 'mem' : true }), real = await js(d.code), got = tr.ev.find((e) => e.k === 'trace').data.map((s) => s.line);
