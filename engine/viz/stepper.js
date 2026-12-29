@@ -5,10 +5,10 @@ import { runJS } from '../runner.js';
 import { traceLines } from '../instrument.js';
 import { player } from './player.js';
 
-export async function record(code, mem = false) {
+export async function record(code, mem = false, wait = 0) {
   let trace = [], cut = false; const logs = []; let crash = null;
   let inst; try { inst = traceLines(code); } catch (e) { throw new Error(`Syntax error on line ${e.loc?.line ?? '?'}: ${e.message.replace(/ \(\d+:\d+\)$/, '')}`); }
-  await runJS(inst, { traced: mem ? 'mem' : true, total: 3000, on: (d) => { if (d.k === 'trace') { trace = d.data; cut = !!d.cut; } else if (d.k === 'log' && d.level !== 'note') logs.push(d.text); else if (d.k === 'log') crash = d.text; else if (d.k === 'uncaught') { logs.push(d.text); crash = d.text; } } }).promise;
+  await runJS(inst, { traced: mem ? 'mem' : true, total: 3000, wait, on: (d) => { if (d.k === 'trace') { trace = d.data; cut = !!d.cut; } else if (d.k === 'log' && d.level !== 'note') logs.push(d.text); else if (d.k === 'log') crash = d.text; else if (d.k === 'uncaught') { logs.push(d.text); crash = d.text; } } }).promise;
   if (!trace.length) throw new Error(crash || 'There is nothing to step through. Add at least one statement.');
   const steps = trace.map((s) => ({ ...s, out: logs.slice(0, s.logs) }));
   const last = steps[steps.length - 1]; steps.push({ line: null, heap: last.heap, stack: [last.stack[0]], out: logs, end: true, crash, cut });
@@ -53,8 +53,8 @@ export function stepperView(code) {
       out.textContent = s.out.join('\n') || ' ';
     } };
 }
-export async function liveStepper(code) {
-  try { const steps = await record(code); steps.forEach((s, i) => { s.say = autoSay(s, steps[i - 1]); });
+export async function liveStepper(code, wait = 0) {
+  try { const steps = await record(code, false, wait); steps.forEach((s, i) => { s.say = autoSay(s, steps[i - 1]); });
     return player({ title: 'Step through your code', steps, view: stepperView(code), note: /\b(async|await|setTimeout|then)\b/.test(code) ? 'This shows lines in the order they ran. Waiting time and queues are not drawn here.' : null }).el; }
   catch (e) { return h('p', { class: 'verdict bad', role: 'alert' }, 'Cannot step through this code. ' + e.message); }
 }

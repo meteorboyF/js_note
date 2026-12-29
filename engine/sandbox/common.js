@@ -282,3 +282,27 @@
   Object.defineProperty(root, '__sb', { value: { inspect, format, uncaught, T, trace: tr, traceData: trace, guard, captured,
     init(o) { send = o.send; urls = o.urls || []; hideUrl = o.hideUrl || null; lineBase = o.lineBase || 0; } } });
 })(typeof self !== 'undefined' ? self : globalThis);
+/* A mock of fetch for the lessons (module 41 shows exactly this code; tools/demo-checks/41.mjs compares them). It never uses the network. */
+(function (root) {
+//<mock>
+function mockFetch(routes, { delay = 5 } = {}) {
+  return async function fetch(input, init) {
+    const request = new Request(input, init);
+    const { signal } = request;
+    signal.throwIfAborted();
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(resolve, delay);
+      signal.addEventListener("abort", () => {
+        clearTimeout(timer);
+        reject(signal.reason);
+      });
+    });
+    const url = new URL(request.url);
+    const handler = routes[request.method + " " + url.pathname];
+    if (!handler) return new Response("Not found", { status: 404 });
+    return handler(request, url);
+  };
+}
+//</mock>
+Object.defineProperty(root, 'mockFetch', { value: mockFetch, writable: true, configurable: true });
+})(typeof self !== 'undefined' ? self : globalThis);

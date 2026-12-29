@@ -4,7 +4,7 @@ export function inline(s) {
   const codes = [];
   s = s.replace(/(`+)(.+?)\1/g, (m, t, c) => { codes.push(`<code>${escH(t.length > 1 ? c.trim() : c)}</code>`); return `\u0001${codes.length - 1}\u0001`; });
   s = escH(s)
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u}"${/^(https?:|content\/demos\/)/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=$|[\s.,;:!?)])/g, '$1<em>$2</em>');
   return s.replace(/\u0001(\d+)\u0001/g, (m, i) => codes[i]);
 }

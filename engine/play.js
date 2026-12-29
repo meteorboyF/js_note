@@ -45,7 +45,7 @@ export function jsPlay({ code, title, mode = 'script', wait = 0, rec, node = fal
   const runB = btn('Run', 'play', run, 'go'), stopB = btn('Stop', 'stop', () => job?.stop(), 'go', { hidden: true });
   const stepB = step && !node && mode !== 'module' && btn('Step', 'step', async () => {
     if (live.childElementCount) { live.replaceChildren(); return; }
-    const { liveStepper } = await import('./viz/stepper.js'); live.replaceChildren(await liveStepper(ed.value));
+    const { liveStepper } = await import('./viz/stepper.js'); live.replaceChildren(await liveStepper(ed.value, +wait));
   }, '', { title: 'Step through this code line by line' });
   const copyB = btn('Copy', 'copy', () => copy(ed.value, copyB));
   const el = h('div', { class: 'play' }, h('div', { class: 'bar' }, h('span', { class: 'play-t' }, title || (node ? 'Node' : 'JavaScript')),

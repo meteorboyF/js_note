@@ -1,0 +1,457 @@
+{
+ "headers-class": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "application/json true"
+   },
+   {
+    "l": "log",
+    "s": "text/html, application/json"
+   },
+   {
+    "l": "log",
+    "s": "text/plain null"
+   },
+   {
+    "l": "log",
+    "s": "[ 'accept', 'content-type' ]"
+   }
+  ]
+ },
+ "forbidden-headers": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ [ 'x-trace', '7' ] ]"
+   }
+  ]
+ },
+ "mock-code": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada"
+   }
+  ]
+ },
+ "fetch-get": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true 200 \"v1\""
+   },
+   {
+    "l": "log",
+    "s": "Pen"
+   }
+  ]
+ },
+ "fetch-post": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "server got application/json"
+   },
+   {
+    "l": "log",
+    "s": "201 { id: 17, name: 'Bag' }"
+   }
+  ]
+ },
+ "body-trap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "text/plain;charset=UTF-8 | [object Object]"
+   },
+   {
+    "l": "log",
+    "s": "text/plain;charset=UTF-8 | {\"name\":\"Bag\"}"
+   },
+   {
+    "l": "log",
+    "s": "application/x-www-form-urlencoded;charset=UTF-8 | name=Bag"
+   }
+  ]
+ },
+ "formdata-type": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "multipart/form-data; boundary"
+   }
+  ]
+ },
+ "no-reject": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "/nothing fulfilled 404 false"
+   },
+   {
+    "l": "log",
+    "s": "/broken fulfilled 500 false"
+   },
+   {
+    "l": "log",
+    "s": "/offline rejected TypeError"
+   }
+  ]
+ },
+ "html-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "SyntaxError"
+   }
+  ]
+ },
+ "wrapper": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'Pen' ]"
+   },
+   {
+    "l": "log",
+    "s": "HttpError 404 No item 9"
+   }
+  ]
+ },
+ "body-once": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "{ a: 1 } true"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "clone": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hello hello"
+   },
+   {
+    "l": "log",
+    "s": "too late: TypeError"
+   }
+  ]
+ },
+ "progress": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "40%"
+   },
+   {
+    "l": "log",
+    "s": "80%"
+   },
+   {
+    "l": "log",
+    "s": "100%"
+   }
+  ]
+ },
+ "split-char": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "caf�� | café"
+   }
+  ]
+ },
+ "etag": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "200 9"
+   },
+   {
+    "l": "log",
+    "s": "304 0"
+   }
+  ]
+ },
+ "cache-option": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "no-store default"
+   }
+  ]
+ },
+ "credentials-default": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "same-origin"
+   },
+   {
+    "l": "log",
+    "s": "include"
+   }
+  ]
+ },
+ "origins": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true https://app.example/other/page"
+   },
+   {
+    "l": "log",
+    "s": "true https://app.example:443/x"
+   },
+   {
+    "l": "log",
+    "s": "false http://app.example/"
+   },
+   {
+    "l": "log",
+    "s": "false https://api.app.example/"
+   },
+   {
+    "l": "log",
+    "s": "false https://app.example:8443/"
+   }
+  ]
+ },
+ "abort": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "user: AbortError"
+   },
+   {
+    "l": "log",
+    "s": "time: TimeoutError"
+   }
+  ]
+ },
+ "any-signal": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "AbortError true"
+   }
+  ]
+ },
+ "search-race": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "wrong shows: results for a"
+   },
+   {
+    "l": "log",
+    "s": "right shows: results for ab"
+   }
+  ]
+ },
+ "retry": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "try 1 gave 503"
+   },
+   {
+    "l": "log",
+    "s": "try 2 gave 503"
+   },
+   {
+    "l": "log",
+    "s": "in the end 200"
+   }
+  ]
+ },
+ "keepalive": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true POST"
+   }
+  ]
+ },
+ "d-status": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "then false"
+   }
+  ]
+ },
+ "d-twice": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "42"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "d-headers": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a, b"
+   },
+   {
+    "l": "log",
+    "s": "1 c"
+   }
+  ]
+ },
+ "d-post-type": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "text/plain"
+   }
+  ]
+ },
+ "d-object-body": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[object Object]"
+   }
+  ]
+ },
+ "d-get-body": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "d-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "status 200"
+   },
+   {
+    "l": "log",
+    "s": "body sent"
+   },
+   {
+    "l": "log",
+    "s": "hi"
+   }
+  ]
+ },
+ "d-abort-name": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "RangeError"
+   }
+  ]
+ },
+ "d-origin": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "d-preflight": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "d-204": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "SyntaxError"
+   }
+  ]
+ },
+ "d-clone-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "abc"
+   }
+  ]
+ }
+}
