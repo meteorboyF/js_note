@@ -73,8 +73,8 @@ try {
       if (k === 'solution') ok(t?.length && t.every((x) => x.pass), w, 'fails: ' + J(t?.filter((x) => !x.pass) ?? lines(r.ev))); else ok(!t || t.some((x) => !x.pass), w, 'the unfinished starter passes every test');
     });
     for (const [v, d] of Object.entries(defs)) {
-      if (d.type === 'stepper') jobs.push(async () => {
-        const w = `${id} visualiser ${v}`, tr = await js(d.code, { traced: true }), real = await js(d.code), got = tr.ev.find((e) => e.k === 'trace').data.map((s) => s.line);
+      if (['stepper', 'memory'].includes(d.type)) jobs.push(async () => {
+        const w = `${id} visualiser ${v}`, tr = await js(d.code, { traced: d.type === 'memory' ? 'mem' : true }), real = await js(d.code), got = tr.ev.find((e) => e.k === 'trace').data.map((s) => s.line);
         ok(J(lines(tr.ev)) === J(lines(real.ev)), w, 'traced output differs from the real output'); ok(J([...got, null]) === J(d.steps.map((s) => s[0])), w, `lines differ\n    real:    ${J([...got, null])}\n    written: ${J(d.steps.map((s) => s[0]))}`);
       });
       if (d.type === 'scriptload') for (const a of KINDS) for (const b of KINDS) for (const ms of [250, 650]) pages.push(async () => {

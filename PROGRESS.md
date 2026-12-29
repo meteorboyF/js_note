@@ -3,9 +3,9 @@
 For whoever continues this project, including a new chat. Read this first, then `README.md`.
 
 ## Where things stand
-- **Done:** shared engine; module 01 (sample).
-- **Now:** waiting for the owner to try module 01 and approve it.
-- **Next:** module 02, then the rest in order, one by one, without waiting. Commit and push each module when all checks pass.
+- **Approved:** the owner approved the engine and module 01. Build the rest in order, one by one, without waiting.
+- **Done:** see `ready` in `content/index.js`. The next module is the first one without it.
+- **Ship a module:** `tools/ship.sh NN "Add module NN: Title"` runs all checks, pushes only if they pass, and confirms the live version.
 
 ## How to add a module
 1. Write `content/NN.md`. Copy the shape of `content/01.md`; `engine/md.js` defines the format.
@@ -39,7 +39,7 @@ Useful while working: `node tools/check.mjs 02` and `node tools/ui-check.mjs 02`
 - SharedArrayBuffer (module 33a): a service worker limited to one demo folder adds the COOP and COEP headers.
 
 ## Not built yet
-- Visualiser views other than the line stepper and script loading. Each is built with the first module that needs it.
+- Visualiser views built so far: `stepper` (call stack and variables), `memory` (names, objects, reachability), `scriptload`. The others are built with the first module that needs them.
 - The "write it from memory" timer (module 52).
 - Proxy objects in the console: printing one currently triggers its traps. Fix before module 28.
 

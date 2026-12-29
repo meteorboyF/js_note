@@ -29,7 +29,7 @@
     extraWait = wait || 0;
     const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
     sb.init({ send: post, urls: [url], hideUrl: W.location.href });
-    sb.T.source = code;
+    sb.T.source = code; sb.trace.mem = traced === 'mem';
     post({ k: 'start' });
     let failed = false;
     try { if (mode === 'module') await import(url); else W.importScripts(url); } catch (e) { failed = true; sb.uncaught(e, false); }

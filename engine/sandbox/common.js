@@ -247,14 +247,27 @@
   };
   /* line tracer used by the visualiser and the check script */
   const trace = []; let depthNow = 0; const frames = [];
+  const ids = new WeakMap(); let nextId = 1;
+  const isObj = (v) => v !== null && (typeof v === 'object' || typeof v === 'function');
+  const cell = (v) => { if (!isObj(v)) return { v: prim(v, false) }; if (!ids.has(v)) ids.set(v, nextId++); return { ref: ids.get(v) }; };
+  const heapOf = () => { // every object reachable from the visible variables, one card each
+    const out = {}, todo = frames.flatMap((f) => Object.values(f.raw || {})).filter(isObj);
+    while (todo.length && Object.keys(out).length < 14) {
+      const o = todo.shift(), id = cell(o).ref; if (out[id]) continue;
+      const fn = typeof o === 'function', rows = is(o, 'Map') ? [...o].map(([k, v]) => [inspect(k, { depth: 0 }), v]) : is(o, 'Set') ? [...o].map((v) => ['', v]) : keys(o).slice(0, 10).map((k) => [k, gopd(o, k)?.value]);
+      out[id] = { kind: fn ? 'function ' + (o.name || '') : ctorName(o) || 'null prototype', rows: rows.map(([k, v]) => [k, cell(v)]) };
+      rows.forEach(([, v]) => isObj(v) && todo.push(v));
+    } return out;
+  };
   const tr = {
+    mem: false,
     L(line, get) {
       if (trace.length >= 2000) throw new RangeError('Trace limit reached (2000 steps)');
-      let vars = {};
-      if (get) for (const [k, f] of Object.entries(get)) { try { vars[k] = inspect(f(), { depth: 1 }); } catch (e) { vars[k] = e instanceof ReferenceError ? '<not initialised yet>' : '<error>'; } }
+      let vars = {}; const raw = {}, cells = {};
+      if (get) for (const [k, f] of Object.entries(get)) { try { const v = f(); vars[k] = inspect(v, { depth: 1 }); if (tr.mem) { raw[k] = v; cells[k] = cell(v); } } catch (e) { vars[k] = e instanceof ReferenceError ? '<not initialised yet>' : '<error>'; } }
       if (!frames.length) frames.push({ name: 'global', vars: {} });
-      frames[frames.length - 1].vars = vars;
-      trace.push({ line, logs: captured.length, stack: frames.map((f) => ({ name: f.name, vars: f.vars })) });
+      Object.assign(frames[frames.length - 1], { vars, raw, cells });
+      trace.push({ line, logs: captured.length, stack: frames.map((f) => ({ name: f.name, vars: f.vars, ...(tr.mem ? { cells: f.cells } : {}) })), ...(tr.mem ? { heap: heapOf() } : {}) });
     },
     in(name) { depthNow++; if (!frames.length) frames.push({ name: 'global', vars: {} }); frames.push({ name, vars: {} }); },
     out() { depthNow--; frames.pop(); },

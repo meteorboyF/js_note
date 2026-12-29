@@ -1,0 +1,675 @@
+{
+ "let-const": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "15"
+   },
+   {
+    "l": "log",
+    "s": "100"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "block-scope": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "var"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: inside is not defined",
+    "line": 6
+   }
+  ]
+ },
+ "const-assign": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "started"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Assignment to constant variable.",
+    "line": 3
+   }
+  ]
+ },
+ "const-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 2, 3 ]"
+   },
+   {
+    "l": "log",
+    "s": "{ name: 'Grace' }"
+   }
+  ]
+ },
+ "tdz": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: Cannot access 'city' before initialization",
+    "line": 1
+   }
+  ]
+ },
+ "var-early": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "Sylhet"
+   }
+  ]
+ },
+ "implicit-global": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "50"
+   }
+  ]
+ },
+ "implicit-global-strict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: totla is not defined",
+    "line": 3
+   }
+  ]
+ },
+ "shadow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "blue"
+   },
+   {
+    "l": "log",
+    "s": "red"
+   }
+  ]
+ },
+ "eight-types": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "42 3.14"
+   },
+   {
+    "l": "log",
+    "s": "text"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "null"
+   },
+   {
+    "l": "log",
+    "s": "9007199254740993n"
+   },
+   {
+    "l": "log",
+    "s": "Symbol(id)"
+   },
+   {
+    "l": "log",
+    "s": "{ a: 1 } [ 1, 2 ]"
+   }
+  ]
+ },
+ "division": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2.5"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "a string"
+   }
+  ]
+ },
+ "bigint-mix": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "18446744073709551616n"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot mix BigInt and other types, use explicit conversions",
+    "line": 2
+   }
+  ]
+ },
+ "symbol-unique": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "id"
+   }
+  ]
+ },
+ "typeof-all": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number"
+   },
+   {
+    "l": "log",
+    "s": "string"
+   },
+   {
+    "l": "log",
+    "s": "boolean"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "bigint"
+   },
+   {
+    "l": "log",
+    "s": "symbol"
+   },
+   {
+    "l": "log",
+    "s": "object"
+   },
+   {
+    "l": "log",
+    "s": "--- the oddities ---"
+   },
+   {
+    "l": "log",
+    "s": "object"
+   },
+   {
+    "l": "log",
+    "s": "object"
+   },
+   {
+    "l": "log",
+    "s": "number"
+   },
+   {
+    "l": "log",
+    "s": "function"
+   },
+   {
+    "l": "log",
+    "s": "function"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "typeof-tdz": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: Cannot access 'ready' before initialization",
+    "line": 2
+   }
+  ]
+ },
+ "typeof-string": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "string"
+   }
+  ]
+ },
+ "check-types": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "false true false"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "undefined-sources": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "argument: undefined"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "late-crash": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of undefined (reading 'name')",
+    "line": 4
+   }
+  ]
+ },
+ "json-undefined": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{\"a\":null}"
+   }
+  ]
+ },
+ "dynamic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number"
+   },
+   {
+    "l": "log",
+    "s": "string"
+   },
+   {
+    "l": "log",
+    "s": "object"
+   }
+  ]
+ },
+ "silent-coercion": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "105"
+   },
+   {
+    "l": "log",
+    "s": "1005"
+   },
+   {
+    "l": "log",
+    "s": "NaN"
+   }
+  ]
+ },
+ "convert-early": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "105"
+   },
+   {
+    "l": "log",
+    "s": "NaN"
+   }
+  ]
+ },
+ "no-overload": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "rectangle NaN"
+   }
+  ]
+ },
+ "shared-array": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'tea', 'cake' ]"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "equal-objects": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "pass-sharing": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "37"
+   },
+   {
+    "l": "log",
+    "s": "Ada"
+   }
+  ]
+ },
+ "shallow-copy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ name: 'Ada', tags: [ 'math', 'navy' ] }"
+   },
+   {
+    "l": "log",
+    "s": "{ name: 'Grace', tags: [ 'math', 'navy' ] }"
+   }
+  ]
+ },
+ "deep-copy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'math' ] [ 'math', 'navy' ]"
+   }
+  ]
+ },
+ "immutable": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hello"
+   },
+   {
+    "l": "log",
+    "s": "HELLO"
+   },
+   {
+    "l": "log",
+    "s": "cat"
+   }
+  ]
+ },
+ "wrapper": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "3 3.14"
+   }
+  ]
+ },
+ "new-boolean": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "this runs!"
+   },
+   {
+    "l": "log",
+    "s": "object object"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "string boolean"
+   }
+  ]
+ },
+ "typeof-null": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "object"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "object"
+   }
+  ]
+ },
+ "const-push": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "copy-number": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "shared-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 2 3"
+   }
+  ]
+ },
+ "reassign-param": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1 ]"
+   }
+  ]
+ },
+ "var-block": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 1"
+   }
+  ]
+ },
+ "const-crash": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Assignment to constant variable.",
+    "line": 3
+   }
+  ]
+ },
+ "nan-self": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "NaN"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "number"
+   }
+  ]
+ },
+ "tdz-shadow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: Cannot access 'v' before initialization",
+    "line": 3
+   }
+  ]
+ },
+ "wrapper-objects": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "missing-prop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of undefined (reading 'r')",
+    "line": 4
+   }
+  ]
+ }
+}

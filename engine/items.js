@@ -24,7 +24,7 @@ export function drill(d, ctx, { onDone } = {}) {
   const finish = (ok, msg) => {
     if (!graded) { graded = true; store.record(key, ok, d.title); onDone?.(ok); }
     const out = outputPane(); showRecorded(out, rec);
-    reveal.replaceChildren(verdict(ok, msg), !d.opts.length && h('div', {}, out.el), h('div', { class: 'why' }, h('p', { class: 'why-t' }, 'Why'), renderBlocks(d.explain, ctx)),
+    reveal.replaceChildren(verdict(ok, msg), h('div', { hidden: !rec?.lines.length && d.opts.length > 0 }, out.el), h('div', { class: 'why' }, h('p', { class: 'why-t' }, 'Why'), renderBlocks(d.explain, ctx)),
       details('Change the code and run it again', page ? htmlPlay({ text: f.text, title: d.title, lib: f.lib }).el : jsPlay({ code: f.text, title: d.title, mode: f.mode, wait: f.wait, node: f.flags[0] === 'node' }).el));
   };
   let ask;
