@@ -1,0 +1,372 @@
+{
+ "copy-value": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   },
+   {
+    "l": "log",
+    "s": "2 true"
+   }
+  ]
+ },
+ "swap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ id: 1 } { id: 2 }"
+   }
+  ]
+ },
+ "shared-fill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ [ 'x' ], [ 'x' ], [ 'x' ] ]"
+   },
+   {
+    "l": "log",
+    "s": "[ [ 'x' ], [], [] ]"
+   }
+  ]
+ },
+ "captured": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "delete-prop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{} 1000"
+   }
+  ]
+ },
+ "real-gc": {
+  "env": "Node 22.22.1",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "one reference left: { name: 'Ada' }"
+   },
+   {
+    "l": "log",
+    "s": "no reference left: undefined"
+   }
+  ]
+ },
+ "heap-size": {
+  "env": "Node 22.22.1",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "start: 3 MB"
+   },
+   {
+    "l": "log",
+    "s": "one million objects: 1000000 -> 42 MB"
+   },
+   {
+    "l": "log",
+    "s": "after a collection: 4 MB"
+   }
+  ]
+ },
+ "leak-global": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "50 requests are still in memory"
+   }
+  ]
+ },
+ "limited-cache": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 undefined D"
+   }
+  ]
+ },
+ "accidental-global": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "leak-timer": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ticks were counted: true"
+   }
+  ]
+ },
+ "leak-listener": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10 handlers ran for one event"
+   }
+  ]
+ },
+ "abort-listeners": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 handlers ran"
+   }
+  ]
+ },
+ "detached": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "in the page: false"
+   },
+   {
+    "l": "log",
+    "s": "still in memory: true"
+   },
+   {
+    "l": "log",
+    "s": "its other cell: second"
+   }
+  ]
+ },
+ "closure-fix": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "50000 50000"
+   }
+  ]
+ },
+ "shared-scope": {
+  "env": "Node 22.22.1",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "another closure used big: still alive"
+   },
+   {
+    "l": "log",
+    "s": "no closure used big: collected"
+   },
+   {
+    "l": "log",
+    "s": "I do not use big / I do not use big"
+   }
+  ]
+ },
+ "weakmap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 1"
+   },
+   {
+    "l": "log",
+    "s": "[ 'tag' ] true"
+   }
+  ]
+ },
+ "weakmap-limits": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined undefined undefined"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "weak-symbol": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Symbol(own) accepted"
+   },
+   {
+    "l": "log",
+    "s": "Symbol(shared) TypeError"
+   }
+  ]
+ },
+ "weakset": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "weakref": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true Ada"
+   },
+   {
+    "l": "log",
+    "s": "user is still needed: Ada"
+   }
+  ]
+ },
+ "registry": {
+  "env": "Node 22.22.1",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "gc() has returned"
+   },
+   {
+    "l": "log",
+    "s": "collected: file 7"
+   }
+  ]
+ },
+ "two-names": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 false"
+   }
+  ]
+ },
+ "param-assign": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[]"
+   }
+  ]
+ },
+ "fill-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true"
+   }
+  ]
+ },
+ "const-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Linus"
+   }
+  ]
+ },
+ "delete-ref": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined Ada"
+   }
+  ]
+ },
+ "circle": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 true"
+   }
+  ]
+ },
+ "weakmap-size": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined x undefined"
+   }
+  ]
+ },
+ "weakset-primitive": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "closure-value": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "100 3"
+   }
+  ]
+ },
+ "deref-optional": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true"
+   }
+  ]
+ },
+ "map-keeps": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 b"
+   }
+  ]
+ },
+ "listener-count": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ }
+}
