@@ -1,0 +1,365 @@
+{
+ "types": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ReferenceError"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "RangeError"
+   },
+   {
+    "l": "log",
+    "s": "SyntaxError"
+   }
+  ]
+ },
+ "try": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "RangeError - b must not be 0"
+   },
+   {
+    "l": "log",
+    "s": "the program goes on"
+   }
+  ]
+ },
+ "throw-string": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined string"
+   }
+  ]
+ },
+ "swallow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "light"
+   }
+  ]
+ },
+ "finally-return": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "fine"
+   }
+  ]
+ },
+ "rethrow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{}"
+   },
+   {
+    "l": "log",
+    "s": "{ a: 1 }"
+   }
+  ]
+ },
+ "custom": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true"
+   },
+   {
+    "l": "log",
+    "s": "ValidationError: Age must be a whole number | field: age"
+   }
+  ]
+ },
+ "cause": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Could not load the user"
+   },
+   {
+    "l": "log",
+    "s": "SyntaxError true"
+   }
+  ]
+ },
+ "is-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true"
+   },
+   {
+    "l": "log",
+    "s": "true false false"
+   }
+  ]
+ },
+ "async-throw": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "try has finished"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught Error: too late",
+    "line": 3
+   }
+  ]
+ },
+ "async-await": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "caught: from a promise"
+   }
+  ]
+ },
+ "console": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ user: { name: 'Ada', age: 36 } }"
+   },
+   {
+    "l": "log",
+    "s": "age is 36 number"
+   },
+   {
+    "l": "error",
+    "s": "Assertion failed: expected a child"
+   },
+   {
+    "l": "log",
+    "s": "a: 1"
+   },
+   {
+    "l": "log",
+    "s": "b: 1"
+   },
+   {
+    "l": "log",
+    "s": "a: 2"
+   },
+   {
+    "l": "warn",
+    "s": "this looks strange"
+   }
+  ]
+ },
+ "project-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "todo  toCents reads 12.5"
+   },
+   {
+    "l": "log",
+    "s": "todo  the first id is 1"
+   },
+   {
+    "l": "log",
+    "s": "todo  total adds up"
+   }
+  ]
+ },
+ "project-solution": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Skipped (date): Write the date like 2025-03-09"
+   },
+   {
+    "l": "log",
+    "s": "Skipped (amount): \"a lot\" is not an amount"
+   },
+   {
+    "l": "log",
+    "s": "travel      80.00\nfood        19.75\ntotal       99.75"
+   },
+   {
+    "l": "log",
+    "s": "Without the trip: 19.75 | before: 99.75"
+   },
+   {
+    "l": "log",
+    "s": "3 expenses after saving and loading"
+   },
+   {
+    "l": "log",
+    "s": "The saved expenses cannot be read / SyntaxError"
+   }
+  ]
+ },
+ "order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a"
+   },
+   {
+    "l": "log",
+    "s": "c"
+   },
+   {
+    "l": "log",
+    "s": "d"
+   },
+   {
+    "l": "log",
+    "s": "e"
+   }
+  ]
+ },
+ "no-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "finally"
+   },
+   {
+    "l": "log",
+    "s": "try"
+   }
+  ]
+ },
+ "names": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError ReferenceError ok"
+   }
+  ]
+ },
+ "throw-text": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "oops undefined false"
+   }
+  ]
+ },
+ "finally-wins": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "finally-value": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "nested": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "two one"
+   }
+  ]
+ },
+ "custom-name": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Error true HttpError"
+   },
+   {
+    "l": "log",
+    "s": "Error: 404"
+   }
+  ]
+ },
+ "later": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'sync', 'promise p' ]"
+   }
+  ]
+ },
+ "partial": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'pen' ]"
+   }
+  ]
+ },
+ "error-json": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{} 0"
+   },
+   {
+    "l": "log",
+    "s": "{\"code\":42}"
+   }
+  ]
+ },
+ "finally-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "f1"
+   },
+   {
+    "l": "log",
+    "s": "f2"
+   },
+   {
+    "l": "log",
+    "s": "r2"
+   }
+  ]
+ }
+}
