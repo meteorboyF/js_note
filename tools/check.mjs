@@ -1,14 +1,14 @@
 // Reruns every example, drill, challenge and visualiser, and compares them with what the site shows.
 //   node tools/check.mjs            check everything     node tools/check.mjs 01 02   only these modules
 //   node tools/check.mjs --record   run everything and save the real output to content/outputs/
-import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { modules } from '../content/index.js';
-import { parseModule, runnables, splitPage } from '../engine/md.js';
+import { parseModule, runnables, splitFiles, splitPage } from '../engine/md.js';
 import { libCode } from '../engine/libs.js';
 import { KINDS, simulate } from '../engine/viz/scriptmodel.js';
 import { bitsOf, exact } from '../engine/viz/floatmodel.js';
@@ -41,8 +41,10 @@ function structure(id, m, src, defs) {
   for (const [, u] of src.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '').matchAll(/\]\(([^)\s]+)\)/g)) ok(/^(https:\/\/|#\/|content\/demos\/)/.test(u), w, `bad link ${u}`);
 }
 const lines = (ev) => ev.filter((e) => e.k === 'log' || e.k === 'uncaught').map((e) => (e.k === 'uncaught' ? { l: 'uncaught', s: e.text, ...(e.line ? { line: e.line } : {}), ...(e.html ? { html: e.html } : {}) } : { l: e.level, s: e.text }));
-async function runNode(code, mode) {
-  const d = await mkdtemp(join(tmpdir(), 'jsnote-node-')), f = join(d, mode === 'module' ? 'example.mjs' : 'example.cjs'); await writeFile(f, code);
+async function runNode(text, mode) {
+  const { code, files } = splitFiles(text), many = Object.keys(files).length > 0;
+  const d = await mkdtemp(join(tmpdir(), 'jsnote-node-')), f = join(d, (many ? 'main' : 'example') + (mode === 'module' ? '.mjs' : '.cjs')); await writeFile(f, code);
+  for (const [n, c] of Object.entries(files)) { await mkdir(dirname(join(d, n)), { recursive: true }); await writeFile(join(d, n), c + '\n'); }
   try { return await new Promise((res) => execFile(process.execPath, [f], { cwd: d, timeout: 10000, env: { ...process.env, NO_COLOR: '1' } }, (e, out, err) => {
     const L = out.split('\n').slice(0, -1).map((s) => ({ l: 'log', s })); const m = e && /^(?:Uncaught )?(\w*Error.*)$/m.exec(err); if (e) L.push({ l: 'uncaught', s: 'Uncaught ' + (m ? m[1] : e.message) }); res(L); })); } finally { await rm(d, { recursive: true, force: true }); }
 }

@@ -33,7 +33,7 @@ A computer science student who knows Java and basic OOP and wants to go from zer
 
 ## Format
 See `engine/md.js` for the parser. `# Learn`, `# Drills`, `# Quiz`, `# Challenges`, `# Interview`, `# Project`, `# Summary`, `# Checklist`, `# Glossary`.
-- ```` ```js run id=x title="..." ```` runs in a Web Worker (no `document`). ```` ```js node id=x ```` was run in Node 22 and shows its output. ```` ```html play id=x title="..." ```` is a real page, with `=== css`, `=== js` and `=== file a.js` parts and `lib=jquery3` or `lib=jquery4`. ```` ```text ```` is static. Other languages without a flag (`ts`, `json`, `bash`, `html`, `css`) are static too.
+- ```` ```js run id=x title="..." ```` runs in a Web Worker (no `document`). ```` ```js node id=x ```` was run in Node 22 and shows its output. It can have `=== file NAME` parts; the first part is then `main.cjs`, or `main.mjs` with `mode=module`. ```` ```html play id=x title="..." ```` is a real page, with `=== css`, `=== js` and `=== file a.js` parts and `lib=jquery3` or `lib=jquery4`. ```` ```text ```` is static. Other languages without a flag (`ts`, `json`, `bash`, `html`, `css`) are static too.
 - Flags: `crash` (it must end with an uncaught error), `vary` (output can differ), `stops` (killed as an endless loop), `mode=module`, `wait=ms` (keep listening that long after the end).
 - Example ids are unique in the whole module, also drills and project code. Do not write "wrong/right" outputs in code comments.
 - Callouts: `::: trap|tip|java|note|spec|model|use|details Title` ... `:::`. They can be nested, and can contain tables and code. `::: viz id` is one line without a close.

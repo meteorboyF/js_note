@@ -1,0 +1,611 @@
+{
+ "hex-basics": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "255 ff 11111111"
+   },
+   {
+    "l": "log",
+    "s": "0a"
+   },
+   {
+    "l": "log",
+    "s": "44"
+   }
+  ]
+ },
+ "buffer": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4 undefined"
+   },
+   {
+    "l": "log",
+    "s": "Uint8Array(4) [ 7, 0, 0, 255 ]"
+   },
+   {
+    "l": "log",
+    "s": "255 true"
+   }
+  ]
+ },
+ "create": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Uint8Array(3) [ 0, 0, 0 ]"
+   },
+   {
+    "l": "log",
+    "s": "Uint8Array(3) [ 1, 2, 3 ]"
+   },
+   {
+    "l": "log",
+    "s": "Uint8Array(1) [ 3 ] Uint8Array(3) [ 1, 2, 3 ]"
+   },
+   {
+    "l": "log",
+    "s": "Uint8Array(8) [ 0, 0, 0, 0, 0, 0, 9, 0 ]"
+   },
+   {
+    "l": "log",
+    "s": "Uint16Array(2) [ 1, 2 ] 4"
+   }
+  ]
+ },
+ "not-array": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false undefined"
+   },
+   {
+    "l": "log",
+    "s": "3 undefined"
+   },
+   {
+    "l": "log",
+    "s": "[ 1, 10, 9 ] Uint8Array(3) [ 1, 9, 10 ]"
+   },
+   {
+    "l": "log",
+    "s": "Uint8Array(3) [ 100, 132, 232 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 100, 900, 1000 ]"
+   }
+  ]
+ },
+ "wrap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Uint8Array(6) [ 0, 1, 255, 3, 0, 7 ]"
+   },
+   {
+    "l": "log",
+    "s": "Int8Array(3) [ 127, -128, -56 ]"
+   },
+   {
+    "l": "log",
+    "s": "Uint8ClampedArray(4) [ 255, 0, 4, 2 ]"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "subarray": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Uint8Array(2) [ 99, 3 ] Uint8Array(2) [ 2, 3 ]"
+   },
+   {
+    "l": "log",
+    "s": "1 2 true"
+   }
+  ]
+ },
+ "offset-bug": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 258"
+   }
+  ]
+ },
+ "align": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "RangeError"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "endian": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "258 513"
+   },
+   {
+    "l": "log",
+    "s": "513"
+   }
+  ]
+ },
+ "png": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "PNG IHDR"
+   },
+   {
+    "l": "log",
+    "s": "640 400"
+   }
+  ]
+ },
+ "transfer": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 0"
+   },
+   {
+    "l": "log",
+    "s": "Uint8Array(3) [ 1, 2, 3 ]"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "resizable": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 true"
+   },
+   {
+    "l": "log",
+    "s": "6"
+   }
+  ]
+ },
+ "encode": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Uint8Array(5) [ 195, 169, 226, 130, 172 ] 2"
+   },
+   {
+    "l": "log",
+    "s": "é€"
+   },
+   {
+    "l": "log",
+    "s": "H�i"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "decode-stream": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5 ���"
+   },
+   {
+    "l": "log",
+    "s": "5 €"
+   }
+  ]
+ },
+ "blob": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 Hi!"
+   },
+   {
+    "l": "log",
+    "s": "Uint8Array(3) [ 72, 105, 33 ]"
+   },
+   {
+    "l": "log",
+    "s": "Hi"
+   }
+  ]
+ },
+ "node-buffer": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true 4869 SGk="
+   },
+   {
+    "l": "log",
+    "s": "Ji"
+   }
+  ]
+ },
+ "native-base64": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4869fffe SGn//g=="
+   },
+   {
+    "l": "log",
+    "s": "SGn__g"
+   },
+   {
+    "l": "log",
+    "s": "Uint8Array(2) [ 72, 105 ] Uint8Array(2) [ 72, 105 ]"
+   },
+   {
+    "l": "log",
+    "s": "SyntaxError"
+   }
+  ]
+ },
+ "fallback": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5a6fc3ab Wm/Dqw=="
+   },
+   {
+    "l": "log",
+    "s": "Zoë"
+   }
+  ]
+ },
+ "btoa-trap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "InvalidCharacterError"
+   },
+   {
+    "l": "log",
+    "s": "é 6Q=="
+   }
+  ]
+ },
+ "float16": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0.10000000149011612 false"
+   },
+   {
+    "l": "log",
+    "s": "Float16Array(4) [ 0.0999755859375, 2048, 65504, Infinity ]"
+   },
+   {
+    "l": "log",
+    "s": "true 2"
+   }
+  ]
+ },
+ "sum-precise": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0.6000000000000001 0"
+   },
+   {
+    "l": "log",
+    "s": "0.6 0.1"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "tag-basics": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'Hi ', ', you are ', '!' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'Ada', 37 ]"
+   },
+   {
+    "l": "log",
+    "s": "returned 2"
+   }
+  ]
+ },
+ "weave": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Tea costs 2.50 and cake costs 3.00."
+   }
+  ]
+ },
+ "raw": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 3, 4 ]"
+   },
+   {
+    "l": "log",
+    "s": "C:\\new\\table"
+   },
+   {
+    "l": "log",
+    "s": "\\d+ items: 2"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "bad-escape": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ undefined, '\\\\unicode' ]"
+   }
+  ]
+ },
+ "cache": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true true"
+   }
+  ]
+ },
+ "weakmap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "<li>|</li> <- 1"
+   },
+   {
+    "l": "log",
+    "s": "<li>|</li> <- 2"
+   },
+   {
+    "l": "log",
+    "s": "<li>|</li> <- 3 parsed: 1"
+   }
+  ]
+ },
+ "safe-html": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "images: 1 0"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "Foreign code is running"
+   }
+  ]
+ },
+ "sql": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "SELECT * FROM users WHERE name = $1 AND age > $2"
+   },
+   {
+    "l": "log",
+    "s": "[ \"x'; DROP TABLE users; --\", 18 ]"
+   }
+  ]
+ },
+ "asi": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: \"Ada\" is not a function",
+    "line": 2
+   }
+  ]
+ },
+ "two-views": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5 false"
+   }
+  ]
+ },
+ "wrap-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "255"
+   }
+  ]
+ },
+ "out-of-range": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 undefined false"
+   }
+  ]
+ },
+ "count-strings": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 3, 2 ] [ 1, 0 ]"
+   }
+  ]
+ },
+ "view-size": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 12 4"
+   }
+  ]
+ },
+ "sort-typed": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "100,20,3 3,20,100"
+   }
+  ]
+ },
+ "map-typed": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 0, 1 ] [ 0.5, 1 ]"
+   }
+  ]
+ },
+ "sub-or-slice": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0,0 2,3"
+   }
+  ]
+ },
+ "endian-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 1 256"
+   }
+  ]
+ },
+ "utf8-length": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 2 3 1"
+   }
+  ]
+ },
+ "raw-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4 3"
+   },
+   {
+    "l": "log",
+    "s": "1\\n2"
+   }
+  ]
+ },
+ "same-site": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "detached": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 3 undefined"
+   }
+  ]
+ },
+ "from-typed": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1,0 | 257"
+   }
+  ]
+ }
+}

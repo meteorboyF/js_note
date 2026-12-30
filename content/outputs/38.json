@@ -1,0 +1,579 @@
+{
+ "first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5 3.14"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "module-script": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "classic: true false"
+   },
+   {
+    "l": "log",
+    "s": "module: undefined true"
+   },
+   {
+    "l": "log",
+    "s": "undefined number"
+   }
+  ]
+ },
+ "forms": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "12.57"
+   },
+   {
+    "l": "log",
+    "s": "[ 'default', 'round' ]"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "Module"
+   }
+  ]
+ },
+ "import-map": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Hello Ada"
+   }
+  ]
+ },
+ "bare": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Failed to resolve module specifier \"greet\". Relative references must start with either \"/\", \"./\", or \"../\"."
+   }
+  ]
+ },
+ "live": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "shared-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "dark"
+   }
+  ]
+ },
+ "default-snapshot": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 1"
+   }
+  ]
+ },
+ "hoisted": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "setup runs"
+   },
+   {
+    "l": "log",
+    "s": "main starts"
+   }
+  ]
+ },
+ "missing-export": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: The requested module './numbers.js' does not provide an export named 'sum'"
+   }
+  ]
+ },
+ "once": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "store runs"
+   },
+   {
+    "l": "log",
+    "s": "store runs"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "circle-ok": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "circle-crash": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: Cannot access 'title' before initialization"
+   }
+  ]
+ },
+ "dynamic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "page is ready"
+   },
+   {
+    "l": "log",
+    "s": "chart.js runs"
+   },
+   {
+    "l": "log",
+    "s": "drawing 3 bars"
+   },
+   {
+    "l": "log",
+    "s": "chart module"
+   },
+   {
+    "l": "log",
+    "s": "drawing 3 bars"
+   },
+   {
+    "l": "log",
+    "s": "chart module"
+   }
+  ]
+ },
+ "dynamic-error": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ERR_MODULE_NOT_FOUND"
+   },
+   {
+    "l": "log",
+    "s": "simple plugin"
+   }
+  ]
+ },
+ "tla": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "user: loading"
+   },
+   {
+    "l": "log",
+    "s": "clock runs"
+   },
+   {
+    "l": "log",
+    "s": "user: finished"
+   },
+   {
+    "l": "log",
+    "s": "main: Ada"
+   }
+  ]
+ },
+ "json": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "8080 false"
+   },
+   {
+    "l": "log",
+    "s": "ERR_IMPORT_ATTRIBUTE_MISSING"
+   }
+  ]
+ },
+ "meta": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true"
+   },
+   {
+    "l": "log",
+    "s": "Hello from a file"
+   },
+   {
+    "l": "log",
+    "s": "string undefined"
+   }
+  ]
+ },
+ "cjs-basic": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5 math a.txt"
+   }
+  ]
+ },
+ "cjs-wrapper": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5"
+   },
+   {
+    "l": "log",
+    "s": "true true true"
+   },
+   {
+    "l": "log",
+    "s": "true true"
+   }
+  ]
+ },
+ "exports-trap": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{}"
+   },
+   {
+    "l": "log",
+    "s": "{ value: 1 }"
+   }
+  ]
+ },
+ "cjs-copy": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "property: 1 | own variable: 0"
+   },
+   {
+    "l": "log",
+    "s": "getter: 1"
+   },
+   {
+    "l": "log",
+    "s": "another file sees: 50"
+   }
+  ]
+ },
+ "cjs-cache": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "once.cjs runs"
+   },
+   {
+    "l": "log",
+    "s": "true 2"
+   },
+   {
+    "l": "log",
+    "s": "once.cjs runs"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "cjs-circle": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "b sees: undefined"
+   },
+   {
+    "l": "log",
+    "s": "a: a"
+   },
+   {
+    "l": "log",
+    "s": "main: a b"
+   }
+  ]
+ },
+ "import-cjs": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true 3"
+   },
+   {
+    "l": "log",
+    "s": "false ONE"
+   }
+  ]
+ },
+ "require-esm": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 from the default export"
+   },
+   {
+    "l": "log",
+    "s": "ERR_REQUIRE_ASYNC_MODULE"
+   },
+   {
+    "l": "log",
+    "s": "ready"
+   }
+  ]
+ },
+ "pkg-exports": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "loaded with import | loaded with require"
+   },
+   {
+    "l": "log",
+    "s": "ERR_PACKAGE_PATH_NOT_EXPORTED"
+   }
+  ]
+ },
+ "project-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "todo  the path is found"
+   },
+   {
+    "l": "log",
+    "s": "todo  the time is a number"
+   },
+   {
+    "l": "log",
+    "s": "todo  a broken line gives null"
+   },
+   {
+    "l": "log",
+    "s": "todo  lines over two chunks"
+   }
+  ]
+ },
+ "project-solution": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Tests passed: 11 of 11"
+   },
+   {
+    "l": "log",
+    "s": "396 requests, 4 broken lines\n9 Mar 2025, 00:30 to 04:54 (America/New_York)\n\npath        requests  errors  average  slowest\n/login            88   13.6%   128 ms   218 ms\n/search           68   10.3%   476 ms   897 ms\n/cart             85    5.9%   117 ms   218 ms\n/                 87    3.4%   120 ms   219 ms\n/api/items        68    2.9%   129 ms   218 ms\n\nhour        requests  errors  average  slowest\n00:00             59    5.1%   159 ms   841 ms\n01:00            122      9%   187 ms   843 ms\n03:00            117    4.3%   177 ms   897 ms\n04:00             98   10.2%   203 ms   882 ms"
+   }
+  ]
+ },
+ "order-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a"
+   },
+   {
+    "l": "log",
+    "s": "b"
+   },
+   {
+    "l": "log",
+    "s": "main"
+   }
+  ]
+ },
+ "once-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "shared"
+   },
+   {
+    "l": "log",
+    "s": "a"
+   },
+   {
+    "l": "log",
+    "s": "b"
+   }
+  ]
+ },
+ "live-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 10"
+   }
+  ]
+ },
+ "exports-drill": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "function undefined"
+   }
+  ]
+ },
+ "bottom-import": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "loaded"
+   },
+   {
+    "l": "log",
+    "s": "one"
+   },
+   {
+    "l": "log",
+    "s": "two"
+   }
+  ]
+ },
+ "default-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "cjs-destructure": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2 2"
+   }
+  ]
+ },
+ "circle-drill": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "dynamic-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "run"
+   },
+   {
+    "l": "log",
+    "s": "true 7"
+   }
+  ]
+ },
+ "tla-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "slow 1"
+   },
+   {
+    "l": "log",
+    "s": "fast"
+   },
+   {
+    "l": "log",
+    "s": "slow 2"
+   },
+   {
+    "l": "log",
+    "s": "main"
+   }
+  ]
+ },
+ "tdz-circle": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hello ReferenceError"
+   }
+  ]
+ },
+ "ns-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a,b,default true"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ }
+}

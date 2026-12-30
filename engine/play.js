@@ -2,7 +2,7 @@
 import { h, btn, icon, copy } from './ui.js';
 import { editor } from './editor.js';
 import { runJS, runHTML } from './runner.js';
-import { splitPage } from './md.js';
+import { splitFiles, splitPage } from './md.js';
 import { libCode } from './libs.js';
 
 export function outputPane() {
@@ -33,7 +33,8 @@ export function showRecorded(out, rec) {
 }
 
 export function jsPlay({ code, title, mode = 'script', wait = 0, rec, node = false, step = true, onCode, saved }) {
-  const out = outputPane(); let job = null;
+  const out = outputPane(); let job = null; const all = code, parts = node ? splitFiles(code) : { code, files: {} }, more = Object.entries(parts.files); code = parts.code;
+  const fig = (n, el) => h('figure', { class: 'codefig' }, h('figcaption', {}, n), el);
   const ed = editor({ code: saved ?? code, label: title || 'Code editor', onRun: () => run(), onChange: (v) => onCode?.(v), readOnly: node }); out.onLine = (n) => ed.goto(n);
   const live = h('div', { class: 'live' });
   const run = async () => {
@@ -48,9 +49,9 @@ export function jsPlay({ code, title, mode = 'script', wait = 0, rec, node = fal
     if (live.childElementCount) { live.replaceChildren(); return; }
     const { liveStepper } = await import('./viz/stepper.js'); live.replaceChildren(await liveStepper(ed.value, +wait));
   }, '', { title: 'Step through this code line by line' });
-  const copyB = btn('Copy', 'copy', () => copy(ed.value, copyB));
+  const copyB = btn('Copy', 'copy', () => copy(more.length ? all.replace(/^=== file (.*)$/gm, '// $1') : ed.value, copyB));
   const el = h('div', { class: 'play' }, h('div', { class: 'bar' }, h('span', { class: 'play-t' }, title || (node ? 'Node' : 'JavaScript')),
-    node ? h('span', { class: 'tag' }, 'Run this in Node') : [runB, stopB, stepB], !node && btn('Reset', 'reset', () => { job?.stop(); ed.value = code; onCode?.(null); live.replaceChildren(); out.clear(); rec ? showRecorded(out, rec) : (out.el.hidden = true); }), copyB), ed.el, out.el, live);
+    node ? h('span', { class: 'tag' }, 'Run this in Node') : [runB, stopB, stepB], !node && btn('Reset', 'reset', () => { job?.stop(); ed.value = code; onCode?.(null); live.replaceChildren(); out.clear(); rec ? showRecorded(out, rec) : (out.el.hidden = true); }), copyB), more.length ? [fig(mode === 'module' ? 'main.mjs' : 'main.cjs', ed.el), more.map(([n, c]) => fig(n, editor({ code: c, label: n + ', read only', readOnly: true }).el))] : ed.el, out.el, live);
   if (rec) showRecorded(out, rec);
   return { el, ed, out, run };
 }

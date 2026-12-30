@@ -23,6 +23,8 @@ export function splitPage(text) {
   for (const l of text.split('\n')) { const m = /^=== (css|js|html|file \S+)$/.exec(l); if (m) { flush(); cur = m[1]; } else buf.push(l); }
   flush(); return out;
 }
+/** A Node example can have files too: the main code, then "=== file a.cjs" parts. */
+export function splitFiles(text) { if (!/^=== file \S+$/m.test(text)) return { code: text, files: {} }; const p = splitPage(text); return { code: p.html, files: p.files }; }
 export function blocks(text) {
   const L = text.split('\n'), out = []; let i = 0;
   const isStart = (l) => /^(```|:::|#{3,4} |[-*] |\d+\. |\||---$)/.test(l);

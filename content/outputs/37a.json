@@ -1,0 +1,791 @@
+{
+ "what-is": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1970-01-01T00:00:00.000Z"
+   },
+   {
+    "l": "log",
+    "s": "1970-01-02T00:00:00.000Z"
+   },
+   {
+    "l": "log",
+    "s": "86400000 number"
+   }
+  ]
+ },
+ "month-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-02-15T00:00:00.000Z"
+   },
+   {
+    "l": "log",
+    "s": "1 15 6"
+   }
+  ]
+ },
+ "rollover": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-03-02"
+   },
+   {
+    "l": "log",
+    "s": "2026-01-01"
+   },
+   {
+    "l": "log",
+    "s": "2025-02-28"
+   },
+   {
+    "l": "log",
+    "s": "1999-01-01"
+   }
+  ]
+ },
+ "parse-local": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-03-04T00:00:00.000Z"
+   },
+   {
+    "l": "log",
+    "s": "2025-03-04T05:00:00.000Z"
+   },
+   {
+    "l": "log",
+    "s": "Day of the month: 3 4"
+   }
+  ]
+ },
+ "parse-formats": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-3-4     2025-03-04"
+   },
+   {
+    "l": "log",
+    "s": "03/04/2025   2025-03-04"
+   },
+   {
+    "l": "log",
+    "s": "04.03.2025   2025-04-03"
+   },
+   {
+    "l": "log",
+    "s": "2025-02-30   2025-03-02"
+   },
+   {
+    "l": "log",
+    "s": "2025-13-01   Invalid Date"
+   },
+   {
+    "l": "log",
+    "s": "tomorrow     Invalid Date"
+   }
+  ]
+ },
+ "invalid": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true NaN"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "{\"due\":null}"
+   },
+   {
+    "l": "log",
+    "s": "RangeError"
+   }
+  ]
+ },
+ "strict-parse": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2024-02-29T00:00:00.000Z"
+   },
+   {
+    "l": "log",
+    "s": "null"
+   },
+   {
+    "l": "log",
+    "s": "null"
+   }
+  ]
+ },
+ "copy-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-04-02T00:00:00.000Z"
+   },
+   {
+    "l": "log",
+    "s": "2025-03-30T00:00:00.000Z"
+   }
+  ]
+ },
+ "freeze": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1999-01-01T00:00:00.000Z"
+   }
+  ]
+ },
+ "add-month": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-03-03"
+   }
+  ]
+ },
+ "compare": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true true"
+   },
+   {
+    "l": "log",
+    "s": "[ '2025-01', '2025-03' ]"
+   }
+  ]
+ },
+ "zones-format": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "America/New_York  15 Jan 2025, 10:30"
+   },
+   {
+    "l": "log",
+    "s": "UTC               15 Jan 2025, 15:30"
+   },
+   {
+    "l": "log",
+    "s": "Asia/Tokyo        16 Jan 2025, 00:30"
+   }
+  ]
+ },
+ "my-zone": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "America/New_York"
+   },
+   {
+    "l": "log",
+    "s": "300"
+   },
+   {
+    "l": "log",
+    "s": "240"
+   }
+  ]
+ },
+ "dst-days": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "9 March: 23"
+   },
+   {
+    "l": "log",
+    "s": "2 November: 25"
+   },
+   {
+    "l": "log",
+    "s": "plus 24 hours: 13"
+   },
+   {
+    "l": "log",
+    "s": "plus one day:  12"
+   }
+  ]
+ },
+ "dst-gap": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "02:30 became 3:30"
+   },
+   {
+    "l": "log",
+    "s": "1 30 | 1 30"
+   }
+  ]
+ },
+ "count-days": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "measure": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true 499500"
+   }
+  ]
+ },
+ "temporal-missing": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "Use Date or a polyfill"
+   }
+  ]
+ },
+ "plain-date": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-01-31 2025-02-28"
+   },
+   {
+    "l": "log",
+    "s": "2 28 false 5"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "2025-01-01"
+   }
+  ]
+ },
+ "temporal-strict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "RangeError"
+   },
+   {
+    "l": "log",
+    "s": "2025-02-28"
+   },
+   {
+    "l": "log",
+    "s": "RangeError"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "-1 2025-01-01 2025-06-01"
+   }
+  ]
+ },
+ "temporal-duration": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "P29D P1M1D"
+   },
+   {
+    "l": "log",
+    "s": "PT135M PT2H15M 2.25"
+   }
+  ]
+ },
+ "temporal-zoned": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "12:00:00"
+   },
+   {
+    "l": "log",
+    "s": "13:00:00"
+   },
+   {
+    "l": "log",
+    "s": "23"
+   },
+   {
+    "l": "log",
+    "s": "2025-03-09T02:00:00+09:00[Asia/Tokyo]"
+   }
+  ]
+ },
+ "temporal-gap": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "-04:00"
+   },
+   {
+    "l": "log",
+    "s": "-05:00"
+   },
+   {
+    "l": "log",
+    "s": "03:30:00"
+   },
+   {
+    "l": "log",
+    "s": "RangeError"
+   }
+  ]
+ },
+ "temporal-convert": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-01-15T17:30:00+05:30[Asia/Kolkata]"
+   },
+   {
+    "l": "log",
+    "s": "2025-01-15T12:00:00.000Z"
+   }
+  ]
+ },
+ "locales": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "en-US 3/4/2025"
+   },
+   {
+    "l": "log",
+    "s": "en-GB 04/03/2025"
+   },
+   {
+    "l": "log",
+    "s": "de-DE 4.3.2025"
+   },
+   {
+    "l": "log",
+    "s": "ja-JP 2025/3/4"
+   },
+   {
+    "l": "log",
+    "s": "bn-BD ৪/৩/২০২৫"
+   }
+  ]
+ },
+ "dtf": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Tuesday, 4 March 2025"
+   },
+   {
+    "l": "log",
+    "s": "04/03/2025, 15:30"
+   },
+   {
+    "l": "log",
+    "s": "March 2025"
+   },
+   {
+    "l": "log",
+    "s": "Tue 15:30"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "to-parts": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-03-04"
+   },
+   {
+    "l": "log",
+    "s": "4.–9. März"
+   }
+  ]
+ },
+ "numbers": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "€1,234.50"
+   },
+   {
+    "l": "log",
+    "s": "1.234,50 €"
+   },
+   {
+    "l": "log",
+    "s": "￥1,235"
+   },
+   {
+    "l": "log",
+    "s": "1,23,45,678"
+   },
+   {
+    "l": "log",
+    "s": "12.3%"
+   },
+   {
+    "l": "log",
+    "s": "1.3M"
+   },
+   {
+    "l": "log",
+    "s": "90 km/h"
+   },
+   {
+    "l": "log",
+    "s": "+5"
+   }
+  ]
+ },
+ "relative": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "yesterday | in 3 hours | this year"
+   },
+   {
+    "l": "log",
+    "s": "1 day ago"
+   },
+   {
+    "l": "log",
+    "s": "pasado mañana"
+   }
+  ]
+ },
+ "lists": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ana, Ben, and Cem"
+   },
+   {
+    "l": "log",
+    "s": "Ana, Ben and Cem"
+   },
+   {
+    "l": "log",
+    "s": "Ana, Ben, or Cem"
+   },
+   {
+    "l": "log",
+    "s": "Ana und Ben"
+   }
+  ]
+ },
+ "plurals": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'other', 'one', 'other', 'other' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'one', 'few', 'many', 'few' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ '1st', '2nd', '3rd', '4th', '11th', '21st', '112th' ]"
+   }
+  ]
+ },
+ "collator": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'Zoo', 'apple', 'zebra', 'Äpfel', 'école' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'Äpfel', 'apple', 'école', 'zebra', 'Zoo' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'file1', 'file9', 'file10' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'ä', 'z' ] [ 'z', 'ä' ]"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "segmenter": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "6 2"
+   },
+   {
+    "l": "log",
+    "s": "[ \"Don't\", 'panic', \"it's\", '3.5', 'km' ]"
+   }
+  ]
+ },
+ "names": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Japan"
+   },
+   {
+    "l": "log",
+    "s": "Französisch"
+   },
+   {
+    "l": "log",
+    "s": "1 hour, 30 minutes"
+   }
+  ]
+ },
+ "negotiate": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "de-CH"
+   },
+   {
+    "l": "log",
+    "s": "[ 'de' ]"
+   },
+   {
+    "l": "log",
+    "s": "RangeError"
+   }
+  ]
+ },
+ "inject-now": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "month-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-06-01"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   }
+  ]
+ },
+ "day-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "29 28 30"
+   }
+  ]
+ },
+ "equal-dates": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true 0"
+   }
+  ]
+ },
+ "seconds": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1970-01-01"
+   },
+   {
+    "l": "log",
+    "s": "1970-01-02"
+   }
+  ]
+ },
+ "shared-date": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-05-01"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "set-returns": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number true"
+   }
+  ]
+ },
+ "month-overflow": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2025-10-01"
+   }
+  ]
+ },
+ "json-date": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "object string"
+   },
+   {
+    "l": "log",
+    "s": "2025-01-01T00:00:00.000Z"
+   }
+  ]
+ },
+ "add-one": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "string true"
+   }
+  ]
+ },
+ "which-day": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "30 1"
+   }
+  ]
+ },
+ "plural-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "one other two few"
+   },
+   {
+    "l": "log",
+    "s": "other"
+   }
+  ]
+ },
+ "collator-numeric": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "V2 v1 v10"
+   },
+   {
+    "l": "log",
+    "s": "v1 V2 v10"
+   }
+  ]
+ },
+ "range-dst": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "01:30"
+   },
+   {
+    "l": "log",
+    "s": "03:30"
+   }
+  ]
+ }
+}
