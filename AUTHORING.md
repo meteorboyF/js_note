@@ -57,3 +57,18 @@ For a new type NAME, create `engine/viz/NAME.js` with `export function NAME(def)
 3. `node tools/look.mjs NN visualise 3` and other tabs, then open the PNGs in `.shots/` and look at them, at both widths.
 4. `tools/author.sh NN full` must end with `code:0 page:0 firefox:0`. If only Firefox differs for a real reason, explain the difference in the lesson and mention it in your report.
 5. Do not edit `content/index.js`, `content/search.json`, `content/glossary.json`, `PROGRESS.md`, or another module. Keep changes to shared engine files small and additive.
+
+## The "write it from memory" mode (modules 52 to 57)
+Every challenge of these modules needs one more fence, next to `js starter`, `js solution` and `js tests`. It holds the code that the reader sees when the attempt starts: only names and signatures, no logic and no helpful comments.
+
+````
+```js memory
+function myBind(fn, thisArg, ...bound) {
+}
+```
+````
+
+- For a page challenge, write `html memory` with the same `=== css` and `=== js` parts as the starter.
+- This fence turns the mode on. The page then shows a button "Write it from memory". The reader picks 10, 20, 30 or 45 minutes, or no limit. The prompt stays visible. The hints, the solution and the reader's normal code are hidden, and the same tests run. Attempts, passes and the best time are saved in the progress store (`memory` in `engine/store.js`).
+- So the prompt must say everything that the tests need. Do not put requirements only in the starter or in a hint.
+- The memory code must be valid and must fail the tests. `tools/check.mjs` checks this, and also that no challenge in modules 52 to 57 is without the fence. `tools/ui-check.mjs` plays one full attempt per module.

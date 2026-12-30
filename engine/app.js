@@ -2,7 +2,7 @@
 import { h, btn, iconBtn, icon, plural, details, shuffle } from './ui.js';
 import { parseModule, inline } from './md.js';
 import { renderBlocks } from './render.js';
-import { drill, quiz, challenge, interviewQ } from './items.js';
+import { drill, quiz, challenge, interviewQ, memoryText } from './items.js';
 import { store, BOXES } from './store.js';
 import { parts, modules } from '../content/index.js';
 import { vizDefs } from './viz/index.js';
@@ -101,6 +101,7 @@ function progressPage() {
     h('h2', {}, 'Weak topics'), weak.length ? h('ul', {}, weak.map((x) => h('li', {}, h('a', { href: `#/m/${x.m.id}/learn` }, x.m.title), `: ${Math.round(x.s.rate * 100)}% of attempts wrong`))) : h('p', { class: 'dim' }, 'A module appears here after 3 attempts, if 30% or more were wrong.'),
     h('h2', {}, 'Mistakes list'), mist.length ? h('ul', { class: 'mist' }, mist.map(([k, m]) => h('li', {}, h('span', { html: inline(m.title) }), h('span', { class: 'dim small' }, ` module ${k.split('/')[0]}, ${k.split('/')[1]}, ${m.due <= Date.now() ? 'due now' : 'due ' + new Date(m.due).toLocaleDateString()}`)))) : h('p', { class: 'dim' }, 'No mistakes waiting.'),
     h('h2', {}, 'Timed interviews'), d.interviews.length ? h('ul', {}, d.interviews.slice(-10).reverse().map((x) => h('li', {}, `${new Date(x.at).toLocaleDateString()}: ${x.good} of ${x.n}`))) : h('p', { class: 'dim' }, 'You have not finished one yet.'),
+    h('h2', {}, 'Written from memory'), Object.values(d.memory).some((m) => m.n) ? h('ul', {}, Object.entries(d.memory).filter(([, m]) => m.n).map(([k, m]) => h('li', {}, h('a', { href: `#/m/${k.split('/')[0]}/challenges` }, m.title), ': ' + memoryText(m)))) : h('p', { class: 'dim' }, 'The challenges of modules 52 to 57 have a timed mode without hints. Your attempts and best times appear here.'),
     h('h2', {}, 'Back up or move your progress'), h('p', {}, 'Progress is stored only in this browser. Export a file to keep it safe or to use another device.'),
     h('div', { class: 'row' }, btn('Export progress', 'copy', () => { const u = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' })), a = h('a', { href: u, download: 'js_note-progress.json' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); msg.textContent = 'Progress file created.'; }), file, h('label', { class: 'btn', htmlFor: 'imp' }, 'Import progress'), btn('Erase progress', 'cross', () => { if (confirm('Erase all progress in this browser? This cannot be undone.')) { store.reset(); route(); } })), msg);
 }
