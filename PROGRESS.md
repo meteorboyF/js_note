@@ -5,6 +5,7 @@ For whoever continues this project, including a new chat. Read this first, then 
 ## Where things stand
 - **Approved:** the owner approved the engine and module 01. Build the rest without waiting. On 30 December 2026 the owner asked for agents to write modules in parallel.
 - **Done:** see `ready` in `content/index.js`. The next module is the first one without it.
+- **Paused on 30 December 2026 at the owner's request.** Modules 1 to 46 are live. No agent is running. See "Drafts" below to continue.
 - **Ship a module:** `tools/ship.sh NN "Add module NN: Title"` runs all checks, pushes only if they pass, and confirms the live version.
 
 ## How to add a module
@@ -61,3 +62,17 @@ Modules 12 to 58b are written by agents, each in a git worktree `.worktrees/W` o
 | 3 | J1: 47, 48, 49. J2: 50a, 50b, 51. K1: "write it from memory" mode, 52, 53. K2: 54a, 54b. K3: 55a, 55b, 56. K4: 57a, 57b. K5: 58a, 58b |
 
 `git log main..part-W` shows what a branch has ready. New view types load by themselves from `engine/viz/NAME.js`, with a check in `tools/viz-checks/NAME.mjs`.
+
+## Drafts (paused)
+These branches exist only on the owner's computer and are not pushed. Their work is not reviewed. The newest commit on most of them was saved in the middle of work and may fail its checks. Before continuing, merge `main` into the branch, then run `tools/author.sh NN full`.
+| Branch | State |
+|---|---|
+| J1 | 47 and 48 drafted. 49 written, checks not finished. It adds the TypeScript compiler in `vendor/typescript/` (9 MB) and changes shared engine files |
+| J2 | 50a written. Known flaws: a select is too wide on phones, "no" labels are struck through. 50b in progress, 51 not started |
+| K1 | 52 drafted. 53 in progress, its visualiser check has a known mistake (a variable `r` hides another one) |
+| K2 | 54a drafted. 54b in progress |
+| K3 | 55a and 55b in progress. 56 not started |
+| K4 | 57a in progress. 57b not started |
+| K5 | 58a drafted. 58b not started (its mock interview mode is begun in `engine/mock.js`) |
+
+After the last module: a full check of the finished site, including links between modules and the demos on the live site.
