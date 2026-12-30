@@ -16,9 +16,10 @@ export async function launchChrome() {
   const LIMIT = 90000, dead = new Set();
   const send = (method, params = {}, sessionId) => new Promise((a, b) => {
     if (dead.has(sessionId)) return b(new Error('Chrome stopped answering on this page'));
-    const n = ++id, t = setTimeout(() => { wait.delete(n); if (sessionId) dead.add(sessionId); b(new Error(`Chrome did not answer ${method} in ${LIMIT / 1000} s`)); }, LIMIT);
-    wait.set(n, [(v) => { clearTimeout(t); a(v); }, (e) => { clearTimeout(t); b(e); }]); ws.send(JSON.stringify({ id: n, method, params, sessionId }));
+    const n = ++id, t = setTimeout(() => { wait.delete(n); if (sessionId) dead.add(sessionId); b(new Error(`Chrome did not answer ${method} in ${LIMIT / 1000} s: ${String(params.expression ?? '').slice(0, 160)}`)); }, LIMIT);
+    wait.set(n, [(v) => { clearTimeout(t); a(v); }, (e) => { clearTimeout(t); b(e); }, sessionId]); ws.send(JSON.stringify({ id: n, method, params, sessionId }));
   });
+  const lost = (sessionId, why) => { dead.add(sessionId); for (const [n, [, no, s]] of wait) if (s === sessionId) { wait.delete(n); no(new Error(why)); } };
   ws.onclose = () => { for (const [, no] of wait.values()) no(new Error('Chrome closed the connection')); wait.clear(); };
   const version = (await send('Browser.getVersion')).product;
   return {
@@ -27,11 +28,13 @@ export async function launchChrome() {
       const { targetId } = await send('Target.createTarget', { newWindow: true, url: 'about:blank' });
       const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
       const s = (m, a) => send(m, a, sessionId), errors = []; subs.set(sessionId, [(m) => {
+        if (m.method === 'Inspector.targetCrashed') lost(sessionId, 'the tab crashed');
+        if (m.method === 'Page.javascriptDialogOpening') { errors.push(`a ${m.params.type} dialog opened: ${m.params.message}`); s('Page.handleJavaScriptDialog', { accept: true }).catch(() => {}); } // an open dialog blocks every other command
         if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
         if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push('console.error: ' + m.params.args.map((a) => a.value ?? a.description).join(' '));
         if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') errors.push(m.params.entry.text + ' ' + (m.params.entry.url || ''));
       }]);
-      await Promise.all([s('Runtime.enable'), s('Page.enable'), s('Log.enable')]);
+      await Promise.all([s('Runtime.enable'), s('Page.enable'), s('Log.enable'), s('Inspector.enable')]);
       await s('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
       if (mobile) await s('Emulation.setTouchEmulationEnabled', { enabled: true });
       await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }, { name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] });
