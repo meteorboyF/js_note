@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies from JavaScript: real storage demos</title>
+<link rel="icon" href="../../../icon.svg">
+<link rel="stylesheet" href="../kit/demo.css">
+</head>
+<body>
+<nav aria-label="Demos">
+<a href="../../../index.html#/m/42a/learn">Back to module 42a</a>
+<a href="index.html">Web Storage</a>
+<a href="cookies.html" aria-current=page>Cookies</a>
+<a href="indexeddb.html">IndexedDB</a>
+<a href="cache.html">Cache API and quota</a>
+</nav>
+<main>
+<h1>Cookies from JavaScript</h1>
+<p>A real site sets its important cookies on the server, with <code>HttpOnly</code>. This page can only show the part that JavaScript can do. The cookies here are limited to this folder with <code>Path</code>.</p>
+<script type="text/x-demo" data-title="Write, read, delete" data-about="document.cookie is a strange property: writing adds one cookie, reading gives all of them.">
+const path = new URL(".", location.href).pathname;
+const mine = () => document.cookie.split("; ").filter((c) => c.startsWith("jsnote_demo_"));
+document.cookie = `jsnote_demo_a=1; Path=${path}; Max-Age=60; SameSite=Lax`;
+document.cookie = `jsnote_demo_b=${encodeURIComponent("x; y")}; Path=${path}; Max-Age=60; SameSite=Lax`;
+log(mine());
+log(decodeURIComponent(mine()[1].split("=")[1]));
+document.cookie = `jsnote_demo_a=; Path=${path}; Max-Age=0`;
+log(mine());
+document.cookie = `jsnote_demo_b=; Path=${path}; Max-Age=0`;
+log(mine().length);
+</script>
+<script type="text/x-expect">
+["jsnote_demo_a=1","jsnote_demo_b=x%3B%20y"]
+x; y
+["jsnote_demo_b=x%3B%20y"]
+0
+</script>
+<script type="text/x-demo" data-title="What the browser refuses" data-about="No error, no warning in your code. The cookie is just not there.">
+const has = (name) => document.cookie.includes(name + "=");
+document.cookie = "jsnote_demo_h=1; HttpOnly; Max-Age=60";
+document.cookie = "jsnote_demo_d=1; Domain=other.example; Max-Age=60";
+log("HttpOnly from JavaScript:", has("jsnote_demo_h"));
+log("another domain:", has("jsnote_demo_d"));
+</script>
+<script type="text/x-expect">
+HttpOnly from JavaScript: false
+another domain: false
+</script>
+<script type="text/x-demo" data-title="A wrong path deletes nothing" data-about="Name, domain and path together are the identity of a cookie.">
+const path = new URL(".", location.href).pathname;
+document.cookie = `jsnote_demo_p=1; Path=${path}; Max-Age=60`;
+document.cookie = "jsnote_demo_p=; Path=/; Max-Age=0";
+log(document.cookie.includes("jsnote_demo_p=1"));
+document.cookie = `jsnote_demo_p=; Path=${path}; Max-Age=0`;
+log(document.cookie.includes("jsnote_demo_p=1"));
+</script>
+<script type="text/x-expect">
+true
+false
+</script>
+<script type="text/x-demo" data-title="The Cookie Store API" data-about="The newer way, with promises. The code tests first if it exists.">
+if (!("cookieStore" in window)) {
+  log("not supported here");
+} else {
+  const path = new URL(".", location.href).pathname;
+  await cookieStore.set({ name: "jsnote_demo_c", value: "new", path, expires: Date.now() + 60_000 });
+  const cookie = await cookieStore.get("jsnote_demo_c");
+  log(cookie.name, cookie.value);
+  await cookieStore.delete({ name: "jsnote_demo_c", path });
+  log(await cookieStore.get("jsnote_demo_c"));
+}
+</script>
+<script type="text/x-expect">
+jsnote_demo_c new
+null
+</script>
+</main>
+<script type="module">
+import { mount } from "../kit/demo.js";
+mount(() => {
+  const path = new URL(".", location.href).pathname;
+  for (const c of document.cookie.split("; ")) if (c.startsWith("jsnote_demo_")) document.cookie = `${c.split("=")[0]}=; Path=${path}; Max-Age=0`;
+});
+</script>
+</body>
+</html>

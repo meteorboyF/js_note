@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache API and quota: real storage demos</title>
+<link rel="icon" href="../../../icon.svg">
+<link rel="stylesheet" href="../kit/demo.css">
+</head>
+<body>
+<nav aria-label="Demos">
+<a href="../../../index.html#/m/42a/learn">Back to module 42a</a>
+<a href="index.html">Web Storage</a>
+<a href="cookies.html">Cookies</a>
+<a href="indexeddb.html">IndexedDB</a>
+<a href="cache.html" aria-current=page>Cache API and quota</a>
+</nav>
+<main>
+<h1>Cache API and quota</h1>
+<p>The Cache API stores pairs of request and response. This page uses one cache with the name <code>jsnote-demo-42a-v1</code>.</p>
+<script type="text/x-demo" data-title="Put and match" data-about="You decide what goes in and how long it stays. Nothing expires by itself.">
+const cache = await caches.open("jsnote-demo-42a-v1");
+await cache.put("/hello", new Response("Hi from the cache"));
+const hit = await cache.match("/hello");
+log(await hit.text());
+log(await cache.match("/nothing"));
+await cache.delete("/hello");
+log((await cache.keys()).length);
+</script>
+<script type="text/x-expect">
+Hi from the cache
+undefined
+0
+</script>
+<script type="text/x-demo" data-title="Cache a real file" data-about="add loads the file and stores the answer. It rejects if the status is not 2xx.">
+const cache = await caches.open("jsnote-demo-42a-v1");
+await cache.add("../kit/demo.css");
+const saved = await cache.match("../kit/demo.css");
+log(saved.ok, saved.headers.get("content-type").split(";")[0]);
+await cache.add("no-such-file.css").catch((error) => log(error.name));
+await caches.delete("jsnote-demo-42a-v1");
+log(await caches.has("jsnote-demo-42a-v1"));
+</script>
+<script type="text/x-expect">
+true text/css
+TypeError
+false
+</script>
+<script type="text/x-demo" data-title="Cache first, then network" data-about="The usual plan for files that never change.">
+let requests = 0;
+async function cacheFirst(url) {
+  const cache = await caches.open("jsnote-demo-42a-v1");
+  const saved = await cache.match(url);
+  if (saved) return saved;
+  requests++;
+  const response = await fetch(url);
+  if (response.ok) await cache.put(url, response.clone());
+  return response;
+}
+await caches.delete("jsnote-demo-42a-v1");
+await cacheFirst("../kit/demo.css");
+await cacheFirst("../kit/demo.css");
+log("requests:", requests);
+await caches.delete("jsnote-demo-42a-v1");
+</script>
+<script type="text/x-expect">
+requests: 1
+</script>
+<script type="text/x-demo" data-title="How much space is there?" data-about="The numbers are estimates, on purpose." data-vary>
+const { usage, quota } = await navigator.storage.estimate();
+log("used:", Math.round(usage / 1024), "KB");
+log("limit:", Math.round(quota / 1024 ** 3), "GB");
+log("persistent:", await navigator.storage.persisted());
+</script>
+<script type="text/x-expect">
+used: 0 KB
+limit: 100 GB
+persistent: false
+</script>
+</main>
+<script type="module">
+import { mount } from "../kit/demo.js";
+mount(() => caches.delete("jsnote-demo-42a-v1"));
+</script>
+</body>
+</html>

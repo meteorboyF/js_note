@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>localStorage and sessionStorage: real storage demos</title>
+<link rel="icon" href="../../../icon.svg">
+<link rel="stylesheet" href="../kit/demo.css">
+</head>
+<body>
+<nav aria-label="Demos">
+<a href="../../../index.html#/m/42a/learn">Back to module 42a</a>
+<a href="index.html" aria-current=page>Web Storage</a>
+<a href="cookies.html">Cookies</a>
+<a href="indexeddb.html">IndexedDB</a>
+<a href="cache.html">Cache API and quota</a>
+</nav>
+<main>
+<h1>localStorage and sessionStorage</h1>
+<p>These demos use the real storage of your browser. All keys start with <code>jsnote-demo-42a:</code>, so your course progress is not touched.</p>
+<script type="text/x-demo" data-title="Text in, text out" data-about="Everything becomes a string.">
+const key = "jsnote-demo-42a:user";
+localStorage.removeItem(key);
+log(localStorage.getItem(key));
+localStorage.setItem(key, { name: "Ada" });
+log(localStorage.getItem(key));
+localStorage.setItem(key, JSON.stringify({ name: "Ada" }));
+log(JSON.parse(localStorage.getItem(key)).name);
+</script>
+<script type="text/x-expect">
+null
+[object Object]
+Ada
+</script>
+<script type="text/x-demo" data-title="Two storages" data-about="sessionStorage has its own data. It belongs to this tab.">
+const key = "jsnote-demo-42a:where";
+localStorage.setItem(key, "local");
+sessionStorage.setItem(key, "session");
+log(localStorage.getItem(key), sessionStorage.getItem(key));
+sessionStorage.removeItem(key);
+log(localStorage.getItem(key), sessionStorage.getItem(key));
+</script>
+<script type="text/x-expect">
+local session
+local null
+</script>
+<script type="text/x-demo" data-title="The storage event" data-about="It fires in the OTHER pages of the same origin. Here the other page is a small iframe.">
+const key = "jsnote-demo-42a:theme";
+localStorage.setItem(key, "light");
+const frame = document.createElement("iframe");
+frame.hidden = true;
+document.body.append(frame);
+await wait(50);
+const here = () => log("this page heard it");
+window.addEventListener("storage", here);
+frame.contentWindow.addEventListener("storage", (event) => {
+  if (event.key === key) log("the other page:", event.oldValue, "to", event.newValue);
+});
+localStorage.setItem(key, "dark");
+localStorage.setItem(key, "dark");
+await wait(100);
+window.removeEventListener("storage", here);
+frame.remove();
+log("done");
+</script>
+<script type="text/x-expect">
+the other page: light to dark
+done
+</script>
+<script type="text/x-demo" data-title="Fill it up" data-about="A real quota error. The demo removes its data at the end.">
+const key = "jsnote-demo-42a:big";
+try {
+  localStorage.setItem(key, "x".repeat(6 * 1024 * 1024));
+  log("saved");
+} catch (error) {
+  log(error.name);
+} finally {
+  localStorage.removeItem(key);
+}
+log(localStorage.getItem(key));
+</script>
+<script type="text/x-expect">
+QuotaExceededError
+null
+</script>
+</main>
+<script type="module">
+import { mount } from "../kit/demo.js";
+mount(() => {
+  for (const storage of [localStorage, sessionStorage]) {
+    for (const key of Object.keys(storage)) if (key.startsWith("jsnote-demo-42a:")) storage.removeItem(key);
+  }
+});
+</script>
+</body>
+</html>

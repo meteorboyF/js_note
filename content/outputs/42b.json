@@ -1,0 +1,371 @@
+{
+ "polling": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "working"
+   },
+   {
+    "l": "log",
+    "s": "working"
+   },
+   {
+    "l": "log",
+    "s": "done"
+   },
+   {
+    "l": "log",
+    "s": "asked 3 times"
+   }
+  ]
+ },
+ "long-polling": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hello"
+   },
+   {
+    "l": "log",
+    "s": "how are you?"
+   },
+   {
+    "l": "log",
+    "s": "nothing new, ask again"
+   }
+  ]
+ },
+ "sse-read": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ event: 'message', data: 'first line\\nsecond line', id: '7' }"
+   },
+   {
+    "l": "log",
+    "s": "{ event: 'price', data: '{\"pen\": 2}' }"
+   }
+  ]
+ },
+ "mock-socket": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "welcome"
+   },
+   {
+    "l": "log",
+    "s": "echo hi"
+   },
+   {
+    "l": "log",
+    "s": "closed 1000 done true"
+   }
+  ]
+ },
+ "socket-early": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught InvalidStateError: Still connecting"
+   }
+  ]
+ },
+ "reconnect": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "closed with 1006"
+   },
+   {
+    "l": "log",
+    "s": "closed with 1006"
+   },
+   {
+    "l": "log",
+    "s": "stable now"
+   },
+   {
+    "l": "log",
+    "s": "closed with 1000"
+   }
+  ]
+ },
+ "broadcast": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "B got { items: 3 }"
+   }
+  ]
+ },
+ "url-parts": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "https://shop.example:8443 shop.example 8443"
+   },
+   {
+    "l": "log",
+    "s": "/a/b ?q=pen&page=2 #top"
+   },
+   {
+    "l": "log",
+    "s": "https://ada@shop.example:8443/new%20place?q=pen&page=2"
+   }
+  ]
+ },
+ "url-base": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "next is https://shop.example/docs/guide/next"
+   },
+   {
+    "l": "log",
+    "s": "../faq is https://shop.example/docs/faq"
+   },
+   {
+    "l": "log",
+    "s": "/home is https://shop.example/home"
+   },
+   {
+    "l": "log",
+    "s": "?page=2 is https://shop.example/docs/guide/intro?page=2"
+   },
+   {
+    "l": "log",
+    "s": "//cdn.example/x.js is https://cdn.example/x.js"
+   }
+  ]
+ },
+ "params": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "red pen null [ 'new', 'sale' ]"
+   },
+   {
+    "l": "log",
+    "s": "tag=new&tag=sale&page=2&tag=a%26b"
+   },
+   {
+    "l": "log",
+    "s": "true [ 'tag', 'tag', 'page', 'tag' ]"
+   }
+  ]
+ },
+ "encoding": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "\"tea \""
+   },
+   {
+    "l": "log",
+    "s": "?q=tea+%26+milk \"tea & milk\""
+   }
+  ]
+ },
+ "project-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok    other text: conflict"
+   },
+   {
+    "l": "log",
+    "s": "WRONG my own change, the answer was lost: conflict"
+   },
+   {
+    "l": "log",
+    "s": "WRONG both wrote the same: conflict"
+   },
+   {
+    "l": "log",
+    "s": "ok    deleted there, changed here: conflict"
+   }
+  ]
+ },
+ "project-judge": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "conflict"
+   },
+   {
+    "l": "log",
+    "s": "own"
+   },
+   {
+    "l": "log",
+    "s": "same"
+   },
+   {
+    "l": "log",
+    "s": "conflict"
+   },
+   {
+    "l": "log",
+    "s": "theirs"
+   }
+  ]
+ },
+ "d-params": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   },
+   {
+    "l": "log",
+    "s": "a=9&b=2"
+   }
+  ]
+ },
+ "d-type": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "21"
+   }
+  ]
+ },
+ "d-base": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "/docs/b"
+   },
+   {
+    "l": "log",
+    "s": "/docs/a/b"
+   }
+  ]
+ },
+ "d-plus": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "\"c  \""
+   },
+   {
+    "l": "log",
+    "s": "q=c%2B%2B"
+   }
+  ]
+ },
+ "d-invalid": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "shop.example"
+   }
+  ]
+ },
+ "d-socket-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "created 0"
+   },
+   {
+    "l": "log",
+    "s": "open 1"
+   },
+   {
+    "l": "log",
+    "s": "message"
+   }
+  ]
+ },
+ "d-socket-closed": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "no error 2"
+   },
+   {
+    "l": "log",
+    "s": "server got one"
+   }
+  ]
+ },
+ "d-poll-pile": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "at the same time: 3"
+   }
+  ]
+ },
+ "d-history-model": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "/list /c 1"
+   }
+  ]
+ },
+ "d-sse": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "d-broadcast": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "d-encode": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "/files/a/b&c"
+   },
+   {
+    "l": "log",
+    "s": "/files/a%2Fb%26c"
+   },
+   {
+    "l": "log",
+    "s": "/files/..%2Fx"
+   }
+  ]
+ }
+}
