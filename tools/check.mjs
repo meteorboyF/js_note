@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { modules } from '../content/index.js';
 import { parseModule, runnables, splitPage } from '../engine/md.js';
+import { libCode } from '../engine/libs.js';
 import { KINDS, simulate } from '../engine/viz/scriptmodel.js';
 import { bitsOf, exact } from '../engine/viz/floatmodel.js';
 import { runCase } from '../engine/viz/arraymodel.js';
@@ -54,7 +55,7 @@ const slow = async (u, req, res) => {
 const srv = await serve(0, slow), chromes = await Promise.all([launchChrome(), launchChrome()]), chrome = chromes[0], harnesses = await Promise.all(['a', 'b', 'c', 'd'].map((n, i) => chromes[i % 2].page(srv.base.replace('127.0.0.1', n + '.localhost') + 'tools/harness.html'))); // own hostname each, so each gets its own process; two browsers, because one browser's main process is the limit
 try {
   await Promise.all(harnesses.map((h) => h.until('window.ready'))); let turn = 0; const harness = { eval: (x) => harnesses[turn++ % harnesses.length].eval(x) };
-  const js = (code, o = {}) => harness.eval(`js(${J(code)},${J(o)})`), page = (o) => harness.eval(`page(${J(o)})`), jq = async (lib) => (lib ? readFile(new URL(`../vendor/jquery/${lib === 'jquery3' ? 'jquery-3.8.0' : 'jquery-4.1.0'}.min.js`, import.meta.url), 'utf8') : '');
+  const js = (code, o = {}) => harness.eval(`js(${J(code)},${J(o)})`), page = (o) => harness.eval(`page(${J(o)})`), jq = (lib) => libCode(lib, (f) => readFile(new URL('../vendor/jquery/' + f, import.meta.url), 'utf8'));
   const todo = modules.filter((m) => (only.length ? only.includes(m.id) && (m.ready || draft) : m.ready)).filter((m, i) => i % shard[1] === shard[0] - 1);
   const jobs = [], pages = [], again = [], saves = []; // again: timing cases that a busy machine disturbed get one more run, alone
   for (const { id } of todo) {
