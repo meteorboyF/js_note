@@ -34,7 +34,7 @@ function structure(id, m, src, defs) {
   for (const q of [...m.quiz, ...m.drills.filter((d) => d.opts.length)]) ok(q.opts.filter((o) => o.ok).length === 1 && q.opts.length >= 3 && q.opts.every((o) => o.why), w, `bad options in "${q.q || q.id}"`);
   for (const l of ['junior', 'mid', 'senior']) ok(m.interview.some((q) => q.level === l), w, `no ${l} question`);
   for (const q of m.interview) { ok(['junior', 'mid', 'senior'].includes(q.level), w, `unknown level in "${q.q}"`); ok(q.answer.length && q.follow.length, w, `"${q.q}" needs an answer and a follow-up`); }
-  for (const c of m.challenges) { ok(c.hints.length >= 1 && c.explain.length, w, `${c.id} needs hints and an explanation`); ok(/\bhidden\(/.test(c.tests), w, `${c.id} has no hidden edge case`); }
+  for (const c of m.challenges) { ok(c.hints.length >= 1 && c.explain.length, w, `${c.id} needs hints and an explanation`); ok(/\bhidden\(/.test(c.tests), w, `${c.id} has no hidden edge case`); if (/^5[2-7]/.test(id)) ok(c.memory !== undefined, w, `${c.id} has no "js memory" fence (see the end of AUTHORING.md)`); }
   const r = runnables(m); ok(r.every((x) => x.id), w, 'a runnable example has no id'); uniq(r.map((x) => x.id), 'example'); uniq(m.challenges.map((c) => c.id), 'challenge'); uniq(m.learn.map((s) => s.id), 'section');
   const used = [...src.matchAll(/^::: viz (\S+)/gm)].map((x) => x[1]); for (const v of used) ok(defs[v], w, `unknown visualiser ${v}`);
   for (const [, u] of src.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '').matchAll(/\]\(([^)\s]+)\)/g)) ok(/^(https:\/\/|#\/)/.test(u), w, `bad link ${u}`);
@@ -77,9 +77,9 @@ try {
       ok(vary ? was.lines.length === L.length : J(was.lines) === J(L) || J(was.lines.map(anyLine)) === J(L.map(anyLine)), w, `output changed\n    saved: ${J(was.lines)}\n    now:   ${J(L)}`);
     });
     if (!record) ok(Object.keys(old).length === runnables(m).length, id, 'the output file has extra or missing entries');
-    for (const c of m.challenges) for (const k of ['solution', 'starter']) jobs.push(async () => {
+    for (const c of m.challenges) for (const k of ['solution', 'starter', ...(c.memory === undefined ? [] : ['memory'])]) jobs.push(async () => {
       const w = `${id} challenge ${c.id} ${k}`, r = c.lang === 'html' ? await page({ ...splitPage(c[k]), tests: c.tests }) : await js(c[k], { tests: c.tests }), t = r.ev.find((e) => e.k === 'tests')?.results;
-      if (k === 'solution') ok(t?.length && t.every((x) => x.pass), w, 'fails: ' + J(t?.filter((x) => !x.pass) ?? lines(r.ev))); else ok(!t || t.some((x) => !x.pass), w, 'the unfinished starter passes every test');
+      if (k === 'solution') ok(t?.length && t.every((x) => x.pass), w, 'fails: ' + J(t?.filter((x) => !x.pass) ?? lines(r.ev))); else ok(!t || t.some((x) => !x.pass), w, `the unfinished ${k} code passes every test`);
     });
     const extra = new URL(`./module-checks/${id}.mjs`, import.meta.url); // optional: checks that only this module needs
     if (existsSync(extra)) { const own = (await import(extra)).default; jobs.push(...own({ id, js, page, lines, runNode, J, ok: (c, name, msg) => ok(c, `${id} extra check "${name}"`, msg) })); }
