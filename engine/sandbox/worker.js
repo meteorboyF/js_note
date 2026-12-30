@@ -12,6 +12,12 @@
   W.setInterval = function setInterval(fn, ms, ...a) { const id = nSetInterval(() => fn.apply(W, a), ms); pending.add(id); return id; };
   W.clearTimeout = function clearTimeout(id) { pending.delete(id); nClear(id); settle(); };
   W.clearInterval = function clearInterval(id) { pending.delete(id); nClearI(id); settle(); };
+  // A worker that the example starts counts as "still running" until it is terminated or has been silent for 1.5 s.
+  if (W.Worker) { const Native = W.Worker; W.Worker = class Worker extends Native {
+    #quiet; #live = () => { nClear(this.#quiet); pending.add(this); this.#quiet = nSetTimeout(() => this.#end(), 1500); }; #end() { nClear(this.#quiet); pending.delete(this); settle(); }
+    constructor(...a) { super(...a); this.#live(); super.addEventListener('message', this.#live); super.addEventListener('error', this.#live); }
+    terminate() { super.terminate(); this.#end(); }
+  }; }
   let ready = false, checking = false;
   const settle = () => { // finished once no timer is pending for a few turns
     if (!ready || checking || done) return; checking = true;

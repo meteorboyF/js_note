@@ -1,0 +1,370 @@
+{
+ "scope": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "https://example.com/shop/"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "install": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "v1 installed with 2 files"
+   },
+   {
+    "l": "log",
+    "s": "v2 is thrown away: logo.png gave 404"
+   }
+  ]
+ },
+ "restart": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "variable: 1, stored: 1"
+   },
+   {
+    "l": "log",
+    "s": "variable: 2, stored: 2"
+   },
+   {
+    "l": "log",
+    "s": "variable: 1, stored: 3"
+   }
+  ]
+ },
+ "clone": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError true"
+   },
+   {
+    "l": "log",
+    "s": "hello hello"
+   }
+  ]
+ },
+ "not-ok": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "200 store it"
+   },
+   {
+    "l": "log",
+    "s": "404 do not store it"
+   }
+  ]
+ },
+ "cache-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "network: /logo.a1b2.svg"
+   },
+   {
+    "l": "log",
+    "s": "content of /logo.a1b2.svg"
+   },
+   {
+    "l": "log",
+    "s": "content of /logo.a1b2.svg"
+   }
+  ]
+ },
+ "network-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "news from yesterday (too slow)"
+   },
+   {
+    "l": "log",
+    "s": "news from today"
+   }
+  ]
+ },
+ "swr": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "version 1"
+   },
+   {
+    "l": "log",
+    "s": "version 1"
+   },
+   {
+    "l": "log",
+    "s": "version 2"
+   }
+  ]
+ },
+ "outbox": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "waiting: 2"
+   },
+   {
+    "l": "log",
+    "s": "all sent, the server has 2"
+   }
+  ]
+ },
+ "headers": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "200 same-origin"
+   },
+   {
+    "l": "log",
+    "s": "text/html"
+   }
+  ]
+ },
+ "project-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10 of 25"
+   },
+   {
+    "l": "log",
+    "s": "20 of 25"
+   },
+   {
+    "l": "log",
+    "s": "25 of 25"
+   },
+   {
+    "l": "log",
+    "s": "Now write DownloadQueue: undefined"
+   }
+  ]
+ },
+ "project-solution": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok    loads a file and reports the progress"
+   },
+   {
+    "l": "log",
+    "s": "ok    never more than the limit"
+   },
+   {
+    "l": "log",
+    "s": "ok    pause and resume continue at the same byte"
+   },
+   {
+    "l": "log",
+    "s": "ok    resume directly after pause"
+   },
+   {
+    "l": "log",
+    "s": "ok    a paused download gives its place away"
+   },
+   {
+    "l": "log",
+    "s": "ok    cancel stops loading, and the next one starts"
+   },
+   {
+    "l": "log",
+    "s": "ok    cancel at the very last chunk"
+   },
+   {
+    "l": "log",
+    "s": "ok    a broken connection continues where it stopped"
+   },
+   {
+    "l": "log",
+    "s": "ok    gives up after the last retry"
+   },
+   {
+    "l": "log",
+    "s": "ok    404 is not repeated"
+   },
+   {
+    "l": "log",
+    "s": "ok    cancel during the waiting time before a retry"
+   }
+  ]
+ },
+ "scope-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "https://a.com/app/js/"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "slash": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "read-twice": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "data"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "clone-late": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "data true"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "status-ok": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "then false"
+   }
+  ]
+ },
+ "prefix": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'shop-v1', 'blog-v1' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'shop-v1' ]"
+   }
+  ]
+ },
+ "swr-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "old"
+   },
+   {
+    "l": "log",
+    "s": "new"
+   }
+  ]
+ },
+ "respond-late": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok"
+   },
+   {
+    "l": "log",
+    "s": "too late"
+   }
+  ]
+ },
+ "fallback": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "offline page"
+   },
+   {
+    "l": "log",
+    "s": "nothing"
+   }
+  ]
+ },
+ "missing-await": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true offline"
+   }
+  ]
+ },
+ "forgotten": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada"
+   },
+   {
+    "l": "log",
+    "s": "null"
+   }
+  ]
+ },
+ "race-limit": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "cache"
+   },
+   {
+    "l": "log",
+    "s": "network"
+   }
+  ]
+ }
+}

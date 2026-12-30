@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Offline demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="./">Start</a> <a href="first.html">Page 1</a> <a href="second.html">Page 2</a> <a href="../../../#/m/33b/learn">Back to module 33b</a></nav>
+<h1>This page works offline</h1>
+<p id="state" role="status">Preparing</p>
+<p id="line"></p>
+<div id="update" hidden><p>A new version is ready.</p><button id="use">Use it now</button></div>
+<h2>Try it</h2>
+<ol>
+<li>Open Page 1, and come back. Do not open Page 2.</li>
+<li>Turn off your connection: use airplane mode, or choose Offline in the Network panel of the developer tools.</li>
+<li>Reload this page. It still opens.</li>
+<li>Open Page 1. It opens, because you have visited it.</li>
+<li>Open Page 2. You get the offline page.</li>
+</ol>
+<h2>What this page installs</h2>
+<p>A service worker (<code>sw.js</code>) that works only in this folder, and two caches with names that start with <code>js_note-33b-</code>.</p>
+<p><button id="check">Look for a new version</button> <button id="remove">Remove everything</button></p>
+<script src="app.js"></script>
+</body>
+</html>

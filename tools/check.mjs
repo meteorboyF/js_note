@@ -2,8 +2,8 @@
 //   node tools/check.mjs            check everything     node tools/check.mjs 01 02   only these modules
 //   node tools/check.mjs --record   run everything and save the real output to content/outputs/
 import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
-import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { execFile } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { AsyncLocalStorage } from 'node:async_hooks';
@@ -37,7 +37,7 @@ function structure(id, m, src, defs) {
   for (const c of m.challenges) { ok(c.hints.length >= 1 && c.explain.length, w, `${c.id} needs hints and an explanation`); ok(/\bhidden\(/.test(c.tests), w, `${c.id} has no hidden edge case`); }
   const r = runnables(m); ok(r.every((x) => x.id), w, 'a runnable example has no id'); uniq(r.map((x) => x.id), 'example'); uniq(m.challenges.map((c) => c.id), 'challenge'); uniq(m.learn.map((s) => s.id), 'section');
   const used = [...src.matchAll(/^::: viz (\S+)/gm)].map((x) => x[1]); for (const v of used) ok(defs[v], w, `unknown visualiser ${v}`);
-  for (const [, u] of src.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '').matchAll(/\]\(([^)\s]+)\)/g)) ok(/^(https:\/\/|#\/)/.test(u), w, `bad link ${u}`);
+  for (const [, u] of src.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '').matchAll(/\]\(([^)\s]+)\)/g)) ok(/^(https:\/\/|#\/|content\/demos\/)/.test(u), w, `bad link ${u}`);
 }
 const lines = (ev) => ev.filter((e) => e.k === 'log' || e.k === 'uncaught').map((e) => (e.k === 'uncaught' ? { l: 'uncaught', s: e.text, ...(e.line ? { line: e.line } : {}), ...(e.html ? { html: e.html } : {}) } : { l: e.level, s: e.text }));
 async function runNode(code, mode) {
@@ -71,7 +71,7 @@ try {
       else { const r = kind === 'play' ? await page({ ...splitPage(f.text), lib: await jq(f.lib), wait: +f.wait || 0 }) : await js(f.text, { mode: f.mode || 'script', wait: +f.wait || 0 }); L = lines(r.ev); end = r.end; }
       const crashed = L.some((l) => l.l === 'uncaught'); ok(crashed === crash, w, crashed ? `crashed but is not marked as a crash: ${L.find((l) => l.l === 'uncaught').s}` : 'is marked as a crash but did not crash');
       if (!f.flags.includes('stops')) ok(['done', 'idle', 'tests'].includes(end), w, `did not finish (${end})`);
-      if (!crash && !f.flags.includes('stops') && f.flags[0] !== 'node' && !f.flags.includes('traced-off') && kind === 'run' && f.mode !== 'module') { const t = await js(f.text, { traced: true }); if (!vary) ok(J(lines(t.ev).map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))) === J(L.map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))), w, 'the Step button changes the output: ' + J(lines(t.ev).map((x) => x.s)).slice(0, 300)); }
+      if (!crash && !f.flags.includes('stops') && f.flags[0] !== 'node' && !f.flags.includes('traced-off') && kind === 'run' && f.mode !== 'module') { const t = await js(f.text, { traced: true, wait: +f.wait || 0 }); if (!vary) ok(J(lines(t.ev).map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))) === J(L.map((x) => x.s.replace(/script\.js:\d+:\d+/g, ''))), w, 'the Step button changes the output: ' + J(lines(t.ev).map((x) => x.s)).slice(0, 300)); }
       fresh[ex] = { env: kind === 'node' ? 'Node ' + process.versions.node : chrome.version.replace(/^Headless/, '').replace('/', ' '), ...(vary ? { vary: true } : {}), lines: L };
       if (record) return; const was = old[ex]; if (!was) return fail(w, 'has no recorded output. Run: npm run record');
       ok(vary ? was.lines.length === L.length : J(was.lines) === J(L) || J(was.lines.map(anyLine)) === J(L.map(anyLine)), w, `output changed\n    saved: ${J(was.lines)}\n    now:   ${J(L)}`);
@@ -83,10 +83,11 @@ try {
     });
     const extra = new URL(`./module-checks/${id}.mjs`, import.meta.url); // optional: checks that only this module needs
     if (existsSync(extra)) { const own = (await import(extra)).default; jobs.push(...own({ id, js, page, lines, runNode, J, ok: (c, name, msg) => ok(c, `${id} extra check "${name}"`, msg) })); }
+    if (existsSync(new URL(`./demo-checks/${id}.mjs`, import.meta.url))) jobs.push(async () => (await import(`./demo-checks/${id}.mjs`)).default({ id, chrome, ok: (c, msg) => ok(c, `${id} demo`, msg) })); // real pages under content/demos/
     for (const [v, d] of Object.entries(defs)) {
       if (!['stepper', 'memory', 'expression', 'text', 'arraylab', 'float', 'scriptload'].includes(d.type)) { // tools/viz-checks/TYPE.mjs compares the view with real execution
         const own = await import(`./viz-checks/${d.type}.mjs`).catch((e) => ({ error: e })); if (own.error) { fail(`${id} visualiser ${v}`, `no check for type ${d.type}: ${own.error.message}`); continue; }
-        jobs.push(() => own.default({ id, name: v, def: d, js, page, harness, lines, J, ok: (c, msg) => ok(c, `${id} visualiser ${v}`, msg) })); continue;
+        jobs.push(() => own.default({ id, name: v, def: d, js, page, harness, chrome, lines, J, ok: (c, msg) => ok(c, `${id} visualiser ${v}`, msg) })); continue;
       }
       if (['stepper', 'memory'].includes(d.type)) jobs.push(async () => {
         const w = `${id} visualiser ${v}`, tr = await js(d.code, { traced: d.type === 'memory' ? 'mem' : true }), real = await js(d.code), got = tr.ev.find((e) => e.k === 'trace').data.map((s) => s.line);

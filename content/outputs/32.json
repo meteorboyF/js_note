@@ -1,0 +1,608 @@
+{
+ "basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "listener: stop!"
+   },
+   {
+    "l": "log",
+    "s": "true AbortError"
+   }
+  ]
+ },
+ "reason": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "event"
+   },
+   {
+    "l": "log",
+    "s": "The user left the page"
+   }
+  ]
+ },
+ "reuse": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "AbortError"
+   },
+   {
+    "l": "log",
+    "s": "page 2 loaded"
+   }
+  ]
+ },
+ "listeners": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "first"
+   },
+   {
+    "l": "log",
+    "s": "second"
+   },
+   {
+    "l": "log",
+    "s": "the second click did nothing"
+   }
+  ]
+ },
+ "sleep": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a normal wait works without a signal"
+   },
+   {
+    "l": "log",
+    "s": "stopped early: AbortError"
+   }
+  ]
+ },
+ "loop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "saved a"
+   },
+   {
+    "l": "log",
+    "s": "saved b"
+   },
+   {
+    "l": "log",
+    "s": "import stopped: AbortError"
+   }
+  ]
+ },
+ "no-listen": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "aborted: true"
+   },
+   {
+    "l": "log",
+    "s": "still working"
+   },
+   {
+    "l": "log",
+    "s": "finished"
+   }
+  ]
+ },
+ "handle": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "cancelled, no message needed"
+   },
+   {
+    "l": "log",
+    "s": "Show this to the user: The server is down"
+   }
+  ]
+ },
+ "timeout": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TimeoutError"
+   }
+  ]
+ },
+ "any": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5000 ms limit: AbortError"
+   },
+   {
+    "l": "log",
+    "s": "50 ms limit: TimeoutError"
+   }
+  ]
+ },
+ "promise-race": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Timeout"
+   },
+   {
+    "l": "log",
+    "s": "the order was sent anyway"
+   }
+  ]
+ },
+ "out-of-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "screen: results for jav"
+   },
+   {
+    "l": "log",
+    "s": "screen: results for ja"
+   }
+  ]
+ },
+ "latest-id": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "screen: results for jav"
+   },
+   {
+    "l": "log",
+    "s": "ignored: results for ja"
+   }
+  ]
+ },
+ "latest-abort": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "cancelled: ja"
+   },
+   {
+    "l": "log",
+    "s": "screen: results for jav"
+   }
+  ]
+ },
+ "check-act": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "took 80 balance 20"
+   },
+   {
+    "l": "log",
+    "s": "took 80 balance -60"
+   }
+  ]
+ },
+ "serial": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "took 80 balance 20"
+   },
+   {
+    "l": "log",
+    "s": "not enough"
+   }
+  ]
+ },
+ "readable": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start"
+   },
+   {
+    "l": "log",
+    "s": "chunk 1"
+   },
+   {
+    "l": "log",
+    "s": "chunk 2"
+   },
+   {
+    "l": "log",
+    "s": "chunk 3"
+   },
+   {
+    "l": "log",
+    "s": "end"
+   }
+  ]
+ },
+ "for-await": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "cancel was called"
+   },
+   {
+    "l": "log",
+    "s": "after the loop"
+   }
+  ]
+ },
+ "detect": {
+  "env": "Chrome 158.0.8127.107",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "for await: true"
+   },
+   {
+    "l": "log",
+    "s": "ReadableStream.from: false"
+   }
+  ]
+ },
+ "locked": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "locked: true"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "locked: false"
+   }
+  ]
+ },
+ "desired": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "free: 3"
+   },
+   {
+    "l": "log",
+    "s": "free: 1"
+   },
+   {
+    "l": "log",
+    "s": "free: -1"
+   }
+  ]
+ },
+ "ignore": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "waiting in memory: 10000"
+   }
+  ]
+ },
+ "writable": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "send a free places: 2"
+   },
+   {
+    "l": "log",
+    "s": "send b free places: 1"
+   },
+   {
+    "l": "log",
+    "s": "written: a"
+   },
+   {
+    "l": "log",
+    "s": "send c free places: 1"
+   },
+   {
+    "l": "log",
+    "s": "written: b"
+   },
+   {
+    "l": "log",
+    "s": "written: c"
+   },
+   {
+    "l": "log",
+    "s": "closed"
+   }
+  ]
+ },
+ "pipe": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "RED"
+   },
+   {
+    "l": "log",
+    "s": "GREEN"
+   },
+   {
+    "l": "log",
+    "s": "BLUE"
+   },
+   {
+    "l": "log",
+    "s": "(end)"
+   },
+   {
+    "l": "log",
+    "s": "done"
+   }
+  ]
+ },
+ "cut-bytes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false 5"
+   },
+   {
+    "l": "log",
+    "s": "true 5 €"
+   }
+  ]
+ },
+ "lines": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "GET /home"
+   },
+   {
+    "l": "log",
+    "s": "GET /about"
+   },
+   {
+    "l": "log",
+    "s": "POST /login"
+   }
+  ]
+ },
+ "pipe-abort": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "sink got 1"
+   },
+   {
+    "l": "log",
+    "s": "sink got 2"
+   },
+   {
+    "l": "log",
+    "s": "sink: delete the half file"
+   },
+   {
+    "l": "log",
+    "s": "source: cancelled"
+   },
+   {
+    "l": "log",
+    "s": "AbortError"
+   }
+  ]
+ },
+ "pipe-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "got 12"
+   },
+   {
+    "l": "log",
+    "s": "pipeTo rejected: Not a number: x"
+   },
+   {
+    "l": "log",
+    "s": "sink: Not a number: x\nsource: Not a number: x"
+   }
+  ]
+ },
+ "gzip": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "plain: 30000 bytes"
+   },
+   {
+    "l": "log",
+    "s": "gzip is less than 1%: true"
+   }
+  ]
+ },
+ "abort-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "log",
+    "s": "B"
+   },
+   {
+    "l": "log",
+    "s": "C"
+   }
+  ]
+ },
+ "late-listener": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "twice": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "first"
+   }
+  ]
+ },
+ "default-name": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "AbortError"
+   }
+  ]
+ },
+ "promise-goes-on": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "race"
+   },
+   {
+    "l": "log",
+    "s": "task"
+   }
+  ]
+ },
+ "order-race": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A"
+   }
+  ]
+ },
+ "stale-check": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A false"
+   },
+   {
+    "l": "log",
+    "s": "B true"
+   }
+  ]
+ },
+ "desired-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "-1"
+   }
+  ]
+ },
+ "how-many-pulls": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "break-cancels": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "data"
+   },
+   {
+    "l": "log",
+    "s": "cancelled"
+   },
+   {
+    "l": "log",
+    "s": "end"
+   }
+  ]
+ },
+ "chunks-not-lines": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4 a|b|c|d"
+   }
+  ]
+ },
+ "reused-signal": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "one"
+   },
+   {
+    "l": "log",
+    "s": "two failed"
+   }
+  ]
+ }
+}

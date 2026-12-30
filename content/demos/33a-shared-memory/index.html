@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Shared memory demo</title>
+<link rel="icon" href="data:,">
+<style>:root{color-scheme:light dark}body{font:1rem/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem 1rem 3rem}button{font:inherit;min-height:44px;padding:.4rem 1rem;margin:.2rem .4rem .2rem 0}code,pre{font-family:ui-monospace,monospace;font-size:.9em}pre{overflow-x:auto}#status{font-weight:600}</style>
+</head>
+<body>
+<p><a href="../../../#/m/33a/learn">Back to module 33a</a></p>
+<h1>Two workers, one number</h1>
+<p>Each of two workers adds 1 to the same number, one million times. The number lives in a <code>SharedArrayBuffer</code>.</p>
+<p id="status" role="status">Preparing. The page reloads once.</p>
+<p>
+  <button id="unsafe" disabled>Run with cells[0]++</button>
+  <button id="safe" disabled>Run with Atomics.add</button>
+</p>
+<ul id="result" aria-live="polite"></ul>
+<h2>What this page installs</h2>
+<p>A browser allows <code>SharedArrayBuffer</code> only on a page that was sent with two special headers. GitHub Pages cannot send them. So this page installs a small service worker (<code>sw.js</code>) that adds them. It works only inside this folder and stores no data.</p>
+<p><button id="remove">Remove the service worker</button></p>
+<p>On your own server you do not need this trick. Send these headers with the page and with the worker file:</p>
+<pre>Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp</pre>
+<script src="main.js"></script>
+</body>
+</html>
