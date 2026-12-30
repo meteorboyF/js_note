@@ -8,7 +8,8 @@ export function syntaxCheck(code, mode = 'script') {
 }
 const kids = (n) => Object.values(n).flatMap((v) => (Array.isArray(v) ? v : [v])).filter((v) => v && typeof v.type === 'string');
 const apply = (code, ins) => {
-  ins.sort((a, b) => a.at - b.at || a.pri - b.pri); let out = '', p = 0;
+  ins.sort((a, b) => a.at - b.at || (a.from !== undefined && b.from !== undefined ? b.from - a.from : 0) || a.pri - b.pri); // from: where the closed part starts. Inner parts close first, as in (a) => (b) => a + b
+  let out = '', p = 0;
   for (const i of ins) { out += code.slice(p, i.at) + i.s; p = i.at; } return out + code.slice(p);
 };
 const LOOPS = new Set(['ForStatement', 'WhileStatement', 'DoWhileStatement', 'ForInStatement', 'ForOfStatement']);
@@ -54,9 +55,9 @@ export function traceLines(code) {
   };
   const single = (s, vars) => { // body without braces
     if (s.type === 'BlockStatement') return stmts(s.body, vars);
-    ins.push({ at: s.start, s: '{' + call(s.loc.start.line, vars) + ';', pri: 2 }); walk(s, vars); ins.push({ at: s.end, s: '}', pri: -1 });
+    ins.push({ at: s.start, s: '{' + call(s.loc.start.line, vars) + ';', pri: 2 }); walk(s, vars); ins.push({ at: s.end, s: '}', pri: -1, from: s.start });
   };
-  const expr = (e, vars) => { ins.push({ at: e.start, s: `(${call(e.loc.start.line, vars)},(`, pri: 2 }, { at: e.end, s: '))', pri: -1 }); walk(e, vars); };
+  const expr = (e, vars) => { ins.push({ at: e.start, s: `(${call(e.loc.start.line, vars)},(`, pri: 2 }, { at: e.end, s: '))', pri: -1, from: e.start }); walk(e, vars); };
   function fn(n, nameHint) {
     const params = n.params.flatMap((p) => names(p)), nm = JSON.stringify(n.id?.name ?? nameHint ?? '(anonymous)');
     n.params.forEach((p) => walk(p, []));
@@ -65,7 +66,7 @@ export function traceLines(code) {
       if (!n.async && !n.generator && first) { ins.push({ at: first.start, s: `__sb.trace.in(${nm});try{`, pri: 1 }, { at: n.body.end - 1, s: '}finally{__sb.trace.out()}', pri: 3 }); }
       stmts(n.body.body, v);
     } else if (!n.async) {
-      ins.push({ at: n.body.start, s: `(()=>{__sb.trace.in(${nm});try{return `, pri: 1 }, { at: n.body.end, s: '}finally{__sb.trace.out()}})()', pri: 0 }); expr(n.body, params);
+      ins.push({ at: n.body.start, s: `(()=>{__sb.trace.in(${nm});try{return `, pri: 1 }, { at: n.body.end, s: '}finally{__sb.trace.out()}})()', pri: 0, from: n.body.start }); expr(n.body, params);
     } else expr(n.body, params);
   }
   function walk(n, vars) {
