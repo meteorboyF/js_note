@@ -14,9 +14,10 @@ export async function record(code, mem = false, wait = 0) {
   const last = steps[steps.length - 1]; steps.push({ line: null, heap: last.heap, stack: [last.stack[0]], out: logs, end: true, crash, cut });
   return steps;
 }
+const short = (v) => v.replace(/\n\s+at .*?( \{)?(?=\n|$)/g, '$1'); // an error shows its message here, not its stack trace
 const diff = (a, b) => { // variables that changed in the same frame since the previous step
   if (!a || a.stack.length !== b.stack.length) return []; const x = a.stack[a.stack.length - 1].vars, y = b.stack[b.stack.length - 1].vars;
-  return Object.keys(y).filter((k) => x[k] !== y[k] && !(x[k] === undefined && y[k][0] === '<')).map((k) => `\`${k}\` is now ${y[k]}`.replaceAll('`', ''));
+  return Object.keys(y).filter((k) => x[k] !== y[k] && !(x[k] === undefined && y[k][0] === '<')).map((k) => `\`${k}\` is now ${short(y[k])}`.replaceAll('`', ''));
 };
 export const autoSay = (s, prev) => {
   if (s.cut) return 'Recording stopped here, because this program has too many steps to show. The program itself ran on. The console shows everything it printed.' + (s.crash ? ' ' + s.crash : '');
@@ -49,7 +50,7 @@ export function stepperView(code) {
       const cur = lines[s.line - 1]; if (cur) { const d = cur.offsetTop - src.clientHeight / 2; src.scrollTop = Math.max(0, d); }
       const p = list[i - 1], same = p && p.stack.length === s.stack.length;
       stack.replaceChildren(...s.stack.map((f, d) => h('div', { class: 'frame' + (d === s.stack.length - 1 ? ' top' : '') }, h('p', { class: 'fn' }, f.name === 'global' ? 'global' : f.name + '()'),
-        h('dl', {}, Object.entries(f.vars).map(([k, v]) => h('div', { class: same && p.stack[d]?.vars[k] !== v ? 'new' : '' }, h('dt', {}, k), h('dd', { class: v[0] === '<' ? 'dim' : '' }, v)))), !Object.keys(f.vars).length && h('p', { class: 'dim small' }, 'No variables'))).reverse());
+        h('dl', {}, Object.entries(f.vars).map(([k, v]) => h('div', { class: same && p.stack[d]?.vars[k] !== v ? 'new' : '' }, h('dt', {}, k), h('dd', { class: v[0] === '<' ? 'dim' : '' }, short(v))))), !Object.keys(f.vars).length && h('p', { class: 'dim small' }, 'No variables'))).reverse());
       out.textContent = s.out.join('\n') || ' ';
     } };
 }
