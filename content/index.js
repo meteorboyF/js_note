@@ -6,7 +6,7 @@ export const parts = [
   P('C', 'Engine internals', 'Tiny tokeniser and interpreter', [['17', 'Execution context and call stack', 1], ['18', 'Scope, hoisting and TDZ', 1], ['19', 'Coercion and equality', 1], ['20', 'Memory and garbage collection', 1], ['21', 'How engines run code', 1]]),
   P('D', 'Functions, closures, this', 'Mini utility library', [['22', 'Closures', 1], ['23', 'this', 1], ['24', 'Strict mode', 1]]),
   P('E', 'Objects, prototypes, OOP', 'Validating model layer', [['25', 'Property descriptors and copying', 1], ['26', 'Prototypes', 1], ['27', 'Classes', 1], ['28', 'Proxy, Reflect and symbols', 1]]),
-  P('F', 'Async and concurrency', 'Cancellable download queue', [['29', 'Event loop', 1], ['30', 'Callbacks and promises', 1], ['31', 'async/await', 1], ['32', 'Cancellation and streams'], ['33a', 'Workers and shared memory'], ['33b', 'Service workers and offline']]),
+  P('F', 'Async and concurrency', 'Cancellable download queue', [['29', 'Event loop', 1], ['30', 'Callbacks and promises', 1], ['31', 'async/await', 1], ['32', 'Cancellation and streams', 1], ['33a', 'Workers and shared memory', 1], ['33b', 'Service workers and offline', 1]]),
   P('G', 'Modern JavaScript', 'Log analyser', [['34', 'Iterators and generators', 1], ['35', 'Collections', 1], ['36', 'Regular expressions', 1], ['37a', 'Dates, Temporal and Intl'], ['37b', 'Binary data and tagged templates'], ['38', 'Modules']]),
   P('H', 'Browser', 'Offline notes app', [['39', 'Rendering'], ['40', 'Observers and components'], ['41', 'Networking'], ['42a', 'Storage'], ['42b', 'Real time and navigation']]),
   P('I', 'Architecture', 'Mini reactive framework', [['43', 'Functional programming'], ['44', 'Design patterns'], ['45', 'Reactivity'], ['46', 'Error architecture']]),
