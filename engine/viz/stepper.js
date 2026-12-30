@@ -14,7 +14,7 @@ export async function record(code, mem = false) {
   const last = steps[steps.length - 1]; steps.push({ line: null, heap: last.heap, stack: [last.stack[0]], out: logs, end: true, crash, cut });
   return steps;
 }
-const short = (v) => v.replace(/\n\s+at .*/g, ''); // an error shows its message here, not its stack trace
+const short = (v) => v.replace(/\n\s+at .*?( \{)?(?=\n|$)/g, '$1'); // an error shows its message here, not its stack trace
 const diff = (a, b) => { // variables that changed in the same frame since the previous step
   if (!a || a.stack.length !== b.stack.length) return []; const x = a.stack[a.stack.length - 1].vars, y = b.stack[b.stack.length - 1].vars;
   return Object.keys(y).filter((k) => x[k] !== y[k] && !(x[k] === undefined && y[k][0] === '<')).map((k) => `\`${k}\` is now ${short(y[k])}`.replaceAll('`', ''));
