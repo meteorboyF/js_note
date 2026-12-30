@@ -1,0 +1,388 @@
+{
+ "by-hand": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 0 hint hidden: true"
+   }
+  ]
+ },
+ "push-pull": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "push: 6 calculations: 3"
+   },
+   {
+    "l": "log",
+    "s": "pull: 6"
+   }
+  ]
+ },
+ "dirty-checking": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok   the first digest runs everything"
+   },
+   {
+    "l": "log",
+    "s": "ok   nothing happens without a digest"
+   },
+   {
+    "l": "log",
+    "s": "ok   three rounds until all is stable"
+   },
+   {
+    "l": "log",
+    "s": "ok   the new total arrived"
+   },
+   {
+    "l": "log",
+    "s": "ok   one round if nothing changed"
+   }
+  ]
+ },
+ "digest-loop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "not stable after 10 rounds"
+   }
+  ]
+ },
+ "vdom": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok   first render"
+   },
+   {
+    "l": "log",
+    "s": "ok   only a class and one new li"
+   },
+   {
+    "l": "log",
+    "s": "ok   the input is still the same element"
+   },
+   {
+    "l": "log",
+    "s": "ok   the typed text is still there"
+   },
+   {
+    "l": "log",
+    "s": "ok   no change, no write"
+   },
+   {
+    "l": "log",
+    "s": "ok   items are removed"
+   }
+  ]
+ },
+ "no-keys": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'Ada=note for Ada', 'Bo=', 'Cy=' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'Bo=note for Ada', 'Cy=' ]"
+   }
+  ]
+ },
+ "naive-signals": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "draw: Ada Byron"
+   },
+   {
+    "l": "log",
+    "s": "draw: Ada Lovelace"
+   },
+   {
+    "l": "log",
+    "s": "draw: A. Lovelace"
+   }
+  ]
+ },
+ "signals": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok   a computed value is lazy"
+   },
+   {
+    "l": "log",
+    "s": "ok   diamond: each function once, no glitch"
+   },
+   {
+    "l": "log",
+    "s": "ok   reading again uses the stored value"
+   },
+   {
+    "l": "log",
+    "s": "ok   a batch draws once"
+   },
+   {
+    "l": "log",
+    "s": "ok   a stopped effect does nothing"
+   },
+   {
+    "l": "log",
+    "s": "ok   but a computed value is still right"
+   },
+   {
+    "l": "log",
+    "s": "ok   cleanup before the next run and at the end"
+   }
+  ]
+ },
+ "async-flush": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "directly after: 0"
+   },
+   {
+    "l": "log",
+    "s": "draw 3"
+   },
+   {
+    "l": "log",
+    "s": "a moment later: 3"
+   }
+  ]
+ },
+ "trap-escape": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "plain 1"
+   },
+   {
+    "l": "log",
+    "s": "signal 1"
+   },
+   {
+    "l": "log",
+    "s": "signal 2"
+   }
+  ]
+ },
+ "trap-await": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada page 1"
+   },
+   {
+    "l": "log",
+    "s": "page changed, no new run"
+   },
+   {
+    "l": "log",
+    "s": "Bo page 2"
+   }
+  ]
+ },
+ "trap-mutate": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 items"
+   },
+   {
+    "l": "log",
+    "s": "after push: 2"
+   },
+   {
+    "l": "log",
+    "s": "3 items"
+   }
+  ]
+ },
+ "proxy-tracking": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok   a nested property"
+   },
+   {
+    "l": "log",
+    "s": "ok   another property does not matter"
+   },
+   {
+    "l": "log",
+    "s": "ok   push on an array"
+   },
+   {
+    "l": "log",
+    "s": "ok   a new property"
+   },
+   {
+    "l": "log",
+    "s": "ok   a deleted property"
+   },
+   {
+    "l": "log",
+    "s": "ok   the same proxy each time"
+   }
+  ]
+ },
+ "proxy-destructure": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 reads seen: 0"
+   },
+   {
+    "l": "log",
+    "s": "2 reads seen: 2"
+   }
+  ]
+ },
+ "lazy-count": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "14 1"
+   }
+  ]
+ },
+ "push-count": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "who-tracks": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A 1"
+   },
+   {
+    "l": "log",
+    "s": "B 1"
+   },
+   {
+    "l": "log",
+    "s": "B 5"
+   }
+  ]
+ },
+ "tag-change": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "branch": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "off"
+   },
+   {
+    "l": "log",
+    "s": "Bo"
+   },
+   {
+    "l": "log",
+    "s": "Cy"
+   }
+  ]
+ },
+ "short-circuit": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false [ 'a' ]"
+   }
+  ]
+ },
+ "glitch-values": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 14, 34 ]"
+   }
+  ]
+ },
+ "equal-stop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false false true false"
+   }
+  ]
+ },
+ "digest-rounds": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 3"
+   }
+  ]
+ },
+ "batch-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "proxy-array": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "get push, get length, set 0, set length"
+   }
+  ]
+ },
+ "cleanup-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start 1, stop 1, start 2, stop 2"
+   }
+  ]
+ }
+}

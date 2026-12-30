@@ -8,8 +8,8 @@ export function syntaxCheck(code, mode = 'script') {
 }
 const kids = (n) => Object.values(n).flatMap((v) => (Array.isArray(v) ? v : [v])).filter((v) => v && typeof v.type === 'string');
 const apply = (code, ins) => {
-  ins.sort((a, b) => a.at - b.at || (a.from !== undefined && b.from !== undefined ? b.from - a.from : 0) || a.pri - b.pri); // from: where the closed part starts. Inner parts close first, as in (a) => (b) => a + b
-  let out = '', p = 0;
+  // `from` marks a closing part: at one position they come first, and the innermost part closes first.
+  ins.sort((a, b) => a.at - b.at || (b.from ?? -1) - (a.from ?? -1) || a.pri - b.pri); let out = '', p = 0;
   for (const i of ins) { out += code.slice(p, i.at) + i.s; p = i.at; } return out + code.slice(p);
 };
 const LOOPS = new Set(['ForStatement', 'WhileStatement', 'DoWhileStatement', 'ForInStatement', 'ForOfStatement']);
@@ -55,7 +55,7 @@ export function traceLines(code) {
   };
   const single = (s, vars) => { // body without braces
     if (s.type === 'BlockStatement') return stmts(s.body, vars);
-    ins.push({ at: s.start, s: '{' + call(s.loc.start.line, vars) + ';', pri: 2 }); walk(s, vars); ins.push({ at: s.end, s: '}', pri: -1, from: s.start });
+    ins.push({ at: s.start, s: '{' + call(s.loc.start.line, vars) + ';', pri: 2 }); walk(s, vars); ins.push({ at: s.end, s: '}', pri: 1, from: s.start });
   };
   const expr = (e, vars) => { ins.push({ at: e.start, s: `(${call(e.loc.start.line, vars)},(`, pri: 2 }, { at: e.end, s: '))', pri: -1, from: e.start }); walk(e, vars); };
   function fn(n, nameHint) {
