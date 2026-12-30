@@ -45,7 +45,7 @@ export default {
   },
   slots: {
     type: 'slotmap', title: 'Which child goes into which slot?', host: 'my-card', name: 'card',
-    note: 'The shadow tree has a slot "title", a heading line, and a slot without a name. The children never leave the light DOM. They are only shown in another place.',
+    note: 'The shadow tree has a slot "title", a line (hr), and a slot without a name. The children never leave the light DOM. They are only shown in another place.',
     shadow: [{ slot: 'title', fallback: 'No title' }, { tag: 'hr', text: '' }, { slot: '', fallback: 'Nothing here yet' }],
     light: [],
     steps: [
