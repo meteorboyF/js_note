@@ -7,12 +7,19 @@ export async function launchChrome() {
   const dir = await mkdtemp(join(tmpdir(), 'jsnote-'));
   const bin = process.env.CHROME || 'google-chrome';
   const p = spawn(bin, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-  process.once('exit', () => p.kill()); // never leave a browser behind if a check crashes
+  const stop = () => p.kill(); process.once('exit', stop); // never leave a browser behind if a check crashes
   const wsUrl = await new Promise((res, rej) => { let b = ''; const t = setTimeout(() => rej(new Error('Chrome did not start: ' + b)), 20000); p.stderr.on('data', (d) => { b += d; const m = /ws:\/\/\S+/.exec(b); if (m) { clearTimeout(t); res(m[0]); } }); p.on('error', rej); });
   const ws = new WebSocket(wsUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
   let id = 0; const wait = new Map(), subs = new Map();
-  ws.onmessage = ({ data }) => { const m = JSON.parse(data); if (m.id) { const w = wait.get(m.id); wait.delete(m.id); m.error ? w[1](new Error(m.error.message)) : w[0](m.result); } else for (const f of subs.get(m.sessionId) || []) f(m); };
-  const send = (method, params = {}, sessionId) => new Promise((a, b) => { wait.set(++id, [a, b]); ws.send(JSON.stringify({ id, method, params, sessionId })); });
+  ws.onmessage = ({ data }) => { const m = JSON.parse(data); if (m.id) { const w = wait.get(m.id); wait.delete(m.id); if (!w) return; /* answered after its time limit */ m.error ? w[1](new Error(m.error.message)) : w[0](m.result); } else for (const f of subs.get(m.sessionId) || []) f(m); };
+  // Chrome sometimes never answers. After LIMIT ms the command fails, and so does every later command to that page, so a check can never hang.
+  const LIMIT = 90000, dead = new Set();
+  const send = (method, params = {}, sessionId) => new Promise((a, b) => {
+    if (dead.has(sessionId)) return b(new Error('Chrome stopped answering on this page'));
+    const n = ++id, t = setTimeout(() => { wait.delete(n); if (sessionId) dead.add(sessionId); b(new Error(`Chrome did not answer ${method} in ${LIMIT / 1000} s`)); }, LIMIT);
+    wait.set(n, [(v) => { clearTimeout(t); a(v); }, (e) => { clearTimeout(t); b(e); }]); ws.send(JSON.stringify({ id: n, method, params, sessionId }));
+  });
+  ws.onclose = () => { for (const [, no] of wait.values()) no(new Error('Chrome closed the connection')); wait.clear(); };
   const version = (await send('Browser.getVersion')).product;
   return {
     version,
@@ -40,6 +47,6 @@ export async function launchChrome() {
       if (url) await page.goto(url);
       return page;
     },
-    async close() { try { await Promise.race([send('Browser.close'), new Promise((r) => setTimeout(r, 1500))]); } catch { /* gone */ } ws.close(); p.kill(); await new Promise((r) => setTimeout(r, 300)); await rm(dir, { recursive: true, force: true, maxRetries: 5 }).catch(() => {}); },
+    async close() { try { await Promise.race([send('Browser.close'), new Promise((r) => setTimeout(r, 1500))]); } catch { /* gone */ } ws.close(); p.kill(); process.off('exit', stop); await new Promise((r) => setTimeout(r, 300)); await rm(dir, { recursive: true, force: true, maxRetries: 5 }).catch(() => {}); },
   };
 }
