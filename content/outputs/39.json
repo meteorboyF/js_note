@@ -1,0 +1,337 @@
+{
+ "cssom": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 .price"
+   },
+   {
+    "l": "log",
+    "s": "rgb(0, 128, 0)"
+   },
+   {
+    "l": "log",
+    "s": "rgb(200, 0, 0) null"
+   }
+  ]
+ },
+ "render-tree": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "none 0 0 false"
+   },
+   {
+    "l": "log",
+    "s": "hidden 30 1 true"
+   },
+   {
+    "l": "log",
+    "s": "clear 30 1 true"
+   },
+   {
+    "l": "log",
+    "s": "contents 0 0 false"
+   }
+  ]
+ },
+ "no-between": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "script finished"
+   },
+   {
+    "l": "log",
+    "s": "changes: 3 text on the screen: Done"
+   }
+  ]
+ },
+ "thrash": {
+  "env": "Chrome 158.0.8127.107",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "mixed: 74.5 ms"
+   },
+   {
+    "l": "log",
+    "s": "reads first: 4.0 ms"
+   }
+  ]
+ },
+ "hidden-read": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "forced layouts: 2"
+   },
+   {
+    "l": "log",
+    "s": "forced layouts: 0"
+   }
+  ]
+ },
+ "transition-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "without a read: 0"
+   },
+   {
+    "l": "log",
+    "s": "with a read: 1"
+   }
+  ]
+ },
+ "block": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Two animations are running"
+   }
+  ]
+ },
+ "transform-layout": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 12, -40 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 12, 60 ]"
+   }
+  ]
+ },
+ "will-change-fixed": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "plain 0 0"
+   },
+   {
+    "l": "log",
+    "s": "hint 50 60"
+   }
+  ]
+ },
+ "stacking": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "high child"
+   }
+  ]
+ },
+ "contain-size": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "content-visibility": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "500 false"
+   },
+   {
+    "l": "log",
+    "s": "Real content"
+   }
+  ]
+ },
+ "raf-once": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "100 calls, updates so far: 0"
+   },
+   {
+    "l": "log",
+    "s": "updates: 1 width: 100px"
+   }
+  ]
+ },
+ "raf-time": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "60 Hz after half a second: 50"
+   },
+   {
+    "l": "log",
+    "s": "120 Hz after half a second: 50"
+   }
+  ]
+ },
+ "display-visibility": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "20"
+   }
+  ]
+ },
+ "opacity-click": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "cover"
+   },
+   {
+    "l": "log",
+    "s": "under"
+   }
+  ]
+ },
+ "inline-style": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "50% 150px 150"
+   }
+  ]
+ },
+ "transform-offset": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 50"
+   },
+   {
+    "l": "log",
+    "s": "30 100"
+   }
+  ]
+ },
+ "first-frame": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "count-forced": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "fixed-transform": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "50"
+   }
+  ]
+ },
+ "no-transition": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "pseudo-box": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "b 1"
+   },
+   {
+    "l": "log",
+    "s": "\"a\""
+   }
+  ]
+ },
+ "contain-strict": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "40"
+   },
+   {
+    "l": "log",
+    "s": "0 40"
+   },
+   {
+    "l": "log",
+    "s": "70"
+   }
+  ]
+ },
+ "z-group": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a1"
+   },
+   {
+    "l": "log",
+    "s": "b"
+   },
+   {
+    "l": "log",
+    "s": "a1"
+   }
+  ]
+ },
+ "rect-old": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "100 200"
+   }
+  ]
+ }
+}

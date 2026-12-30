@@ -30,6 +30,7 @@ export async function launchChrome() {
       await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }, { name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] });
       const page = {
         errors, s,
+        on(f) { subs.get(sessionId).push(f); }, // every protocol event of this page, for example trace data
         async eval(expr) { const r = await s('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; },
         async goto(u) { await s('Page.navigate', { url: u }); await page.until('document.readyState==="complete"'); },
         async until(expr, ms = 15000) { const t = Date.now(); for (;;) { try { if (await page.eval(`!!(${expr})`)) return; } catch (e) { if (!/context|navigat/i.test(e.message)) throw e; } if (Date.now() - t > ms) throw new Error('Timed out waiting for ' + expr); await new Promise((r) => setTimeout(r, 40)); } },
