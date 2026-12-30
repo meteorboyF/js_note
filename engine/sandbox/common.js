@@ -339,3 +339,52 @@ function memoryStorage({ quota = 5_000_000 } = {}) {
 //</storage>
 Object.defineProperty(root, 'memoryStorage', { value: memoryStorage, writable: true, configurable: true });
 })(typeof self !== 'undefined' ? self : globalThis);
+/* A mock of WebSocket for the lessons (module 42b shows exactly this code; tools/demo-checks/42b.mjs compares the code, and its behaviour with a real server). */
+(function (root) {
+//<socket>
+function mockWebSocket(server, { delay = 5 } = {}) {
+  return class WebSocket extends EventTarget {
+    readyState = 0;
+    #peer = {
+      send: (data) => this.#later(() => {
+        if (this.readyState === 1) this.dispatchEvent(new MessageEvent("message", { data }));
+      }),
+      close: (code = 1000, reason = "") => this.#end(code, reason),
+      onmessage: null,
+    };
+    constructor(url) {
+      super();
+      this.url = url;
+      this.#later(() => {
+        if (this.readyState !== 0) return;
+        this.readyState = 1;
+        this.dispatchEvent(new Event("open"));
+        server(this.#peer);
+      });
+    }
+    #later(work) {
+      setTimeout(work, delay);
+    }
+    #end(code, reason) {
+      if (this.readyState >= 2) return;
+      this.readyState = 2;
+      this.#later(() => {
+        this.readyState = 3;
+        const wasClean = code !== 1006;
+        this.dispatchEvent(new CloseEvent("close", { code, reason, wasClean }));
+      });
+    }
+    send(data) {
+      if (this.readyState === 0) {
+        throw new DOMException("Still connecting", "InvalidStateError");
+      }
+      if (this.readyState === 1) this.#later(() => this.#peer.onmessage?.(data));
+    }
+    close(code = 1000, reason = "") {
+      this.#end(code, reason);
+    }
+  };
+}
+//</socket>
+Object.defineProperty(root, 'mockWebSocket', { value: mockWebSocket, writable: true, configurable: true });
+})(typeof self !== 'undefined' ? self : globalThis);

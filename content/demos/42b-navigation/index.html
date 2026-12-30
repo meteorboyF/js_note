@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History and navigation: real demos</title>
+<link rel="icon" href="../../../icon.svg">
+<link rel="stylesheet" href="../kit/demo.css">
+</head>
+<body>
+<nav aria-label="Demos">
+<a href="../../../index.html#/m/42b/learn">Back to module 42b</a>
+<a href="../42b-notes/index.html">Project: offline notes</a>
+</nav>
+<main>
+<h1>History and navigation</h1>
+<p>These demos change the real address and history of this tab. Watch the address bar. Each demo returns to the start.</p>
+<script type="text/x-demo" data-title="pushState and popstate" data-about="pushState fires no event. Going back does.">
+const start = location.href;
+const here = () => location.search || "(no search)";
+const next = (type) => new Promise((resolve) => addEventListener(type, resolve, { once: true }));
+let events = 0;
+const count = () => events++;
+addEventListener("popstate", count);
+
+history.replaceState({ page: "list" }, "", start);
+history.pushState({ page: "pen" }, "", "?item=pen");
+history.pushState({ page: "bag" }, "", "?item=bag");
+log(here(), history.state, "events:", events);
+
+history.back();
+log("directly after back():", here());
+const event = await next("popstate");
+log("later:", here(), event.state, "events:", events);
+
+history.back();
+await next("popstate");
+log(here(), history.state);
+removeEventListener("popstate", count);
+</script>
+<script type="text/x-expect">
+?item=bag {"page":"bag"} events: 0
+directly after back(): ?item=bag
+later: ?item=pen {"page":"pen"} events: 1
+(no search) {"page":"list"}
+</script>
+<script type="text/x-demo" data-title="What can be a state?" data-about="The state is copied with structured clone.">
+history.replaceState({ when: new Date(0), tags: new Set(["a"]) }, "");
+log(history.state.when instanceof Date, history.state.tags.has("a"));
+try {
+  history.replaceState({ run() {} }, "");
+} catch (error) {
+  log(error.name);
+}
+try {
+  history.pushState(null, "", "https://other.example/");
+} catch (error) {
+  log(error.name);
+}
+history.replaceState(null, "");
+</script>
+<script type="text/x-expect">
+true true
+DataCloneError
+SecurityError
+</script>
+<script type="text/x-demo" data-title="The Navigation API" data-about="One event for all navigations: links, back, and code. The code tests first if it exists.">
+if (!("navigation" in window)) {
+  log("not supported here");
+} else {
+  const onNavigate = (event) => {
+    const url = new URL(event.destination.url);
+    if (!event.canIntercept || url.pathname !== location.pathname) return;
+    event.intercept({
+      async handler() {
+        await wait(20);
+        log("draw", url.search || "(start)", "type:", event.navigationType);
+      },
+    });
+  };
+  navigation.addEventListener("navigate", onNavigate);
+
+  const link = document.createElement("a");
+  link.href = "?item=pen";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  await navigation.transition.finished;
+  log(location.search, navigation.canGoBack);
+
+  await navigation.navigate("?item=bag", { state: { from: "code" } }).finished;
+  log(navigation.currentEntry.getState());
+  await navigation.back().finished;
+  await navigation.back().finished;
+  navigation.removeEventListener("navigate", onNavigate);
+}
+</script>
+<script type="text/x-expect">
+draw ?item=pen type: push
+?item=pen true
+draw ?item=bag type: push
+{"from":"code"}
+draw ?item=pen type: traverse
+draw (start) type: traverse
+</script>
+<script type="text/x-demo" data-title="WebRTC: two peers in one page" data-about="Both ends are in this page, so no server is needed. In real life, the two descriptions travel through your server.">
+const a = new RTCPeerConnection();
+const b = new RTCPeerConnection();
+a.onicecandidate = (event) => b.addIceCandidate(event.candidate ?? undefined).catch(() => {});
+b.onicecandidate = (event) => a.addIceCandidate(event.candidate ?? undefined).catch(() => {});
+
+const channel = a.createDataChannel("chat");
+const received = new Promise((resolve) => {
+  b.ondatachannel = ({ channel: other }) => {
+    other.onmessage = (event) => resolve(event.data);
+  };
+});
+channel.onopen = () => channel.send("hello, peer");
+
+await a.setLocalDescription();
+log("offer:", a.localDescription.type);
+await b.setRemoteDescription(a.localDescription);
+await b.setLocalDescription();
+log("answer:", b.localDescription.type);
+await a.setRemoteDescription(b.localDescription);
+
+log("b got:", await Promise.race([received, wait(5000).then(() => "nothing: your network settings block it")]));
+a.close();
+b.close();
+</script>
+<script type="text/x-expect">
+offer: offer
+answer: answer
+b got: hello, peer
+</script>
+</main>
+<script type="module">
+import { mount } from "../kit/demo.js";
+mount();
+</script>
+</body>
+</html>

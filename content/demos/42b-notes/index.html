@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline notes</title>
+<link rel="icon" href="../../../icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="../../../index.html#/m/42b/learn">Back to module 42b</a>
+  <h1>Offline notes</h1>
+  <p id="status" role="status">Loading</p>
+</header>
+<main>
+  <section aria-label="All notes">
+    <div class="row">
+      <input id="search" type="search" placeholder="Search" aria-label="Search notes">
+      <button id="new" type="button">New note</button>
+    </div>
+    <ul id="list"></ul>
+    <p id="empty" hidden>No notes here.</p>
+  </section>
+  <section id="editor" aria-label="Note" hidden>
+    <div id="conflict" class="conflict" hidden>
+      <h2>This note was also changed on another device</h2>
+      <p>The other version:</p>
+      <pre id="theirs"></pre>
+      <div class="row">
+        <button type="button" data-choice="mine">Keep mine</button>
+        <button type="button" data-choice="theirs">Take the other one</button>
+        <button type="button" data-choice="both">Keep both</button>
+      </div>
+    </div>
+    <label>Title <input id="title" autocomplete="off"></label>
+    <label>Text <textarea id="text" rows="10"></textarea></label>
+    <button id="delete" type="button">Delete note</button>
+  </section>
+</main>
+<footer>
+  <h2>Mock server</h2>
+  <p>There is no real server. It is a script in this page that keeps its data in localStorage. Play with it:</p>
+  <div class="row">
+    <label class="check"><input id="online" type="checkbox"> The server can be reached</label>
+    <button id="other" type="button">Change this note on another device</button>
+    <button id="lose" type="button">Lose the next answer</button>
+    <button id="wipe" type="button">Delete all demo data</button>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

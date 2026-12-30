@@ -8,7 +8,7 @@ export async function demoPages({ chrome, ok, dir, files, left }) {
     for (const f of files) {
       await p.goto(srv.base + dir + f); await p.until('window.demo?.ready'); await p.eval(`localStorage.setItem('${KEY}','{"keep":1}');0`);
       for (const [i, b] of (await p.eval('demo.boxes.map(({title,expect,vary})=>({title,expect,vary}))')).entries()) {
-        for (const turn of ['first', 'second']) { const got = await p.eval(`(async()=>{const b=demo.boxes[${i}];b.button.click();while(b.button.disabled)await new Promise(r=>setTimeout(r,10));return b.out.textContent})()`), same = b.vary ? got.split('\n').length === b.expect.split('\n').length && !/Uncaught/.test(got) : got === b.expect; ok(same, `${f} "${b.title}" (${turn} run): ${J(got)} but the page shows ${J(b.expect)}`); }
+        for (const turn of ['first', 'second']) { await p.eval(`demo.boxes[${i}].button.click();0`); await p.until(`!demo.boxes[${i}].button.disabled`).catch(() => {}); const got = await p.eval(`demo.boxes[${i}].out.textContent`), same = b.vary ? got.split('\n').length === b.expect.split('\n').length && !/Uncaught/.test(got) : got === b.expect; ok(same, `${f} "${b.title}" (${turn} run): ${J(got)} but the page shows ${J(b.expect)}`); }
       }
       const wide = await p.eval('document.documentElement.scrollWidth-document.documentElement.clientWidth'); ok(wide <= 0, `${f} is ${wide}px too wide on a phone`);
       ok((await p.eval(`localStorage.getItem('${KEY}')`)) === '{"keep":1}', `${f} changed the progress key`);
