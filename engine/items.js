@@ -4,7 +4,7 @@ import { inline } from './md.js';
 import { renderBlocks } from './render.js';
 import { jsPlay, htmlPlay, outputPane, showRecorded } from './play.js';
 import { runJS } from './runner.js';
-import { splitPage } from './md.js';
+import { splitFiles, splitPage } from './md.js';
 import { editor } from './editor.js';
 import { store } from './store.js';
 
@@ -37,6 +37,7 @@ export function drill(d, ctx, { onDone } = {}) {
   return h('section', { class: 'item', id: 'drill-' + d.id }, h('h3', {}, h('span', {}, d.title), h('span', { class: 'tag' }, d.level), status(key)), renderBlocks(d.before, ctx), staticCode(f), ask, reveal);
 }
 function staticCode(f) {
+  if (/^=== file /m.test(f.text) && f.flags[0] === 'node') { const { code, files } = splitFiles(f.text); return h('div', {}, Object.entries({ [f.mode === 'module' ? 'main.mjs' : 'main.cjs']: code, ...files }).map(([n, c]) => h('figure', { class: 'codefig' }, h('figcaption', {}, n), editor({ code: c, readOnly: true, label: n + ', read only' }).el))); }
   if (f.flags[0] !== 'play') return editor({ code: f.text, readOnly: true, label: 'Drill code, read only' }).el;
   const p = splitPage(f.text), parts = [['HTML', p.html, 'html'], ['CSS', p.css, 'css'], ['JS', p.js, 'js'], ...Object.entries(p.files).map(([n, c]) => [n, c, 'js'])].filter((x) => x[1]);
   return h('div', {}, parts.map(([n, c, l]) => h('figure', { class: 'codefig' }, h('figcaption', {}, n), editor({ code: c, lang: l, readOnly: true, label: n + ', read only' }).el)));
