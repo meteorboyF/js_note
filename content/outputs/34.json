@@ -1,0 +1,773 @@
+{
+ "by-hand": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ value: 'a', done: false }"
+   },
+   {
+    "l": "log",
+    "s": "{ value: 'b', done: false }"
+   },
+   {
+    "l": "log",
+    "s": "{ value: undefined, done: true }"
+   },
+   {
+    "l": "log",
+    "s": "{ value: undefined, done: true }"
+   }
+  ]
+ },
+ "desugar": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "loop: red"
+   },
+   {
+    "l": "log",
+    "s": "loop: green"
+   },
+   {
+    "l": "log",
+    "s": "by hand: red"
+   },
+   {
+    "l": "log",
+    "s": "by hand: green"
+   }
+  ]
+ },
+ "consumers": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'a', 'b', 'c' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'A', 'B', 'C' ]"
+   },
+   {
+    "l": "log",
+    "s": "a [ 'b', 'c' ]"
+   },
+   {
+    "l": "log",
+    "s": "9"
+   },
+   {
+    "l": "log",
+    "s": "Map(1) { 'x' => 1 } 3"
+   }
+  ]
+ },
+ "not-iterable": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: prices is not iterable",
+    "line": 2
+   }
+  ]
+ },
+ "range-class": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 2, 3 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 1, 2, 3 ] 3"
+   }
+  ]
+ },
+ "one-shot": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 2, 3 ]"
+   },
+   {
+    "l": "log",
+    "s": "[]"
+   }
+  ]
+ },
+ "iter-self": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "b"
+   },
+   {
+    "l": "log",
+    "s": "c"
+   },
+   {
+    "l": "log",
+    "s": "[]"
+   }
+  ]
+ },
+ "first-gen": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 2, 3 ]"
+   },
+   {
+    "l": "log",
+    "s": "{ value: 5, done: false } { value: 6, done: false } { value: undefined, done: true }"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "gen-facts": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "created"
+   },
+   {
+    "l": "log",
+    "s": "body starts"
+   },
+   {
+    "l": "log",
+    "s": "[ 1 ]"
+   },
+   {
+    "l": "log",
+    "s": "[]"
+   },
+   {
+    "l": "log",
+    "s": "body starts"
+   },
+   {
+    "l": "log",
+    "s": "{ value: 2, done: true }"
+   }
+  ]
+ },
+ "late-check": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "no error yet"
+   },
+   {
+    "l": "log",
+    "s": "RangeError size must be at least 1"
+   }
+  ]
+ },
+ "gen-method": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'Intro', 'Finale' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ '1. Intro', '2. Finale' ]"
+   }
+  ]
+ },
+ "endless": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "4"
+   },
+   {
+    "l": "log",
+    "s": "6"
+   },
+   {
+    "l": "log",
+    "s": "0 2 4"
+   }
+  ]
+ },
+ "ids": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "user-1 user-2"
+   }
+  ]
+ },
+ "first-next": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10"
+   },
+   {
+    "l": "log",
+    "s": "15"
+   },
+   {
+    "l": "log",
+    "s": "20"
+   }
+  ]
+ },
+ "early-exit": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "open file"
+   },
+   {
+    "l": "log",
+    "s": "line 1"
+   },
+   {
+    "l": "log",
+    "s": "line 2"
+   },
+   {
+    "l": "log",
+    "s": "close file"
+   },
+   {
+    "l": "log",
+    "s": "open file"
+   },
+   {
+    "l": "log",
+    "s": "close file"
+   },
+   {
+    "l": "log",
+    "s": "head is line 1"
+   }
+  ]
+ },
+ "closed-after-break": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "first loop 1"
+   },
+   {
+    "l": "log",
+    "s": "[]"
+   },
+   {
+    "l": "log",
+    "s": "[ 2, 3 ]"
+   }
+  ]
+ },
+ "never-started": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ value: 'x', done: true }"
+   },
+   {
+    "l": "log",
+    "s": "{ value: undefined, done: true }"
+   }
+  ]
+ },
+ "yield-star": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "got: result of part"
+   },
+   {
+    "l": "log",
+    "s": "[ 'a', 'b', 'c', 'd', 'e' ]"
+   }
+  ]
+ },
+ "tree-walk": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "src"
+   },
+   {
+    "l": "log",
+    "s": "  app.js"
+   },
+   {
+    "l": "log",
+    "s": "  lib"
+   },
+   {
+    "l": "log",
+    "s": "    a.js"
+   },
+   {
+    "l": "log",
+    "s": "    b.js"
+   },
+   {
+    "l": "log",
+    "s": "  test.js"
+   },
+   {
+    "l": "log",
+    "s": "first file: app.js"
+   }
+  ]
+ },
+ "helpers": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 9, 36, 81, 144 ]"
+   }
+  ]
+ },
+ "lazy-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "array:"
+   },
+   {
+    "l": "log",
+    "s": "  map 1"
+   },
+   {
+    "l": "log",
+    "s": "  map 2"
+   },
+   {
+    "l": "log",
+    "s": "  map 3"
+   },
+   {
+    "l": "log",
+    "s": "  filter 2"
+   },
+   {
+    "l": "log",
+    "s": "  filter 4"
+   },
+   {
+    "l": "log",
+    "s": "  filter 6"
+   },
+   {
+    "l": "log",
+    "s": "4"
+   },
+   {
+    "l": "log",
+    "s": "iterator:"
+   },
+   {
+    "l": "log",
+    "s": "  map 1"
+   },
+   {
+    "l": "log",
+    "s": "  filter 2"
+   },
+   {
+    "l": "log",
+    "s": "  map 2"
+   },
+   {
+    "l": "log",
+    "s": "  filter 4"
+   },
+   {
+    "l": "log",
+    "s": "4"
+   }
+  ]
+ },
+ "iter-from": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "[ 30, 20, 10 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'h', 'e' ]"
+   }
+  ]
+ },
+ "shared-source": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 2 6"
+   },
+   {
+    "l": "log",
+    "s": "[ 'a', 'b' ]"
+   },
+   {
+    "l": "log",
+    "s": "[]"
+   }
+  ]
+ },
+ "concat": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "[ 2, 3, 'a', 'b' ]"
+   }
+  ]
+ },
+ "concat-string": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "[ 'a', 'b', 1 ]"
+   }
+  ]
+ },
+ "zip": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ [ 'Ada', 90 ], [ 'Linus', 80 ] ]"
+   },
+   {
+    "l": "log",
+    "s": "[ [ 'Ada', 90 ], [ 'Linus', 80 ], [ 'Grace', 0 ] ]"
+   },
+   {
+    "l": "log",
+    "s": "Ada"
+   }
+  ]
+ },
+ "pages": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "request page 1"
+   },
+   {
+    "l": "log",
+    "s": "a"
+   },
+   {
+    "l": "log",
+    "s": "b"
+   },
+   {
+    "l": "log",
+    "s": "request page 2"
+   },
+   {
+    "l": "log",
+    "s": "c"
+   },
+   {
+    "l": "log",
+    "s": "finished"
+   }
+  ]
+ },
+ "async-next": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true function"
+   },
+   {
+    "l": "log",
+    "s": "{ value: 1, done: false }"
+   }
+  ]
+ },
+ "from-async": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "TypeError"
+   },
+   {
+    "l": "log",
+    "s": "[ 1, 2, 3 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 10, 20, 30 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'x', 'y' ]"
+   }
+  ]
+ },
+ "sequential": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start A"
+   },
+   {
+    "l": "log",
+    "s": "end A"
+   },
+   {
+    "l": "log",
+    "s": "got A"
+   },
+   {
+    "l": "log",
+    "s": "start B"
+   },
+   {
+    "l": "log",
+    "s": "end B"
+   },
+   {
+    "l": "log",
+    "s": "got B"
+   },
+   {
+    "l": "log",
+    "s": "---"
+   },
+   {
+    "l": "log",
+    "s": "start C"
+   },
+   {
+    "l": "log",
+    "s": "start D"
+   },
+   {
+    "l": "log",
+    "s": "end D"
+   },
+   {
+    "l": "log",
+    "s": "end C"
+   },
+   {
+    "l": "log",
+    "s": "[ 'C', 'D' ]"
+   }
+  ]
+ },
+ "result-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ value: 7, done: false }"
+   },
+   {
+    "l": "log",
+    "s": "{ value: undefined, done: true }"
+   }
+  ]
+ },
+ "gen-return": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 2 ]"
+   }
+  ]
+ },
+ "when-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "C"
+   },
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "log",
+    "s": "D"
+   }
+  ]
+ },
+ "used-up": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 0 2"
+   }
+  ]
+ },
+ "send-in": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 6 15"
+   }
+  ]
+ },
+ "star-or-not": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 2, [ 3, 4 ], 3, 4 ]"
+   }
+  ]
+ },
+ "break-finally": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "bye"
+   },
+   {
+    "l": "log",
+    "s": "after"
+   }
+  ]
+ },
+ "lazy-log": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "2 [ 1, 2 ]"
+   }
+  ]
+ },
+ "destructure-close": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 []"
+   }
+  ]
+ },
+ "own-iterator": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "y 4 []"
+   }
+  ]
+ },
+ "return-finally": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ value: 2, done: false }"
+   },
+   {
+    "l": "log",
+    "s": "{ value: 'end', done: true }"
+   }
+  ]
+ },
+ "async-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "before"
+   },
+   {
+    "l": "log",
+    "s": "in"
+   },
+   {
+    "l": "log",
+    "s": "outside"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "after"
+   }
+  ]
+ }
+}

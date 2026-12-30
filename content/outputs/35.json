@@ -1,0 +1,580 @@
+{
+ "map-basics": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "6 undefined"
+   },
+   {
+    "l": "log",
+    "s": "true 3"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "Map(2) { 'tea' => 6, 'bread' => 7 }"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "map-loop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada 36"
+   },
+   {
+    "l": "log",
+    "s": "Linus 55"
+   },
+   {
+    "l": "log",
+    "s": "[ 'Ada', 'Linus' ] [ 36, 55 ]"
+   },
+   {
+    "l": "log",
+    "s": "Ada => 36"
+   },
+   {
+    "l": "log",
+    "s": "Linus => 55"
+   }
+  ]
+ },
+ "map-brackets": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 undefined false"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   }
+  ]
+ },
+ "object-inherited": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 string"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "Map(3) { 'to' => 2, 'be' => 1, 'constructor' => 1 }"
+   }
+  ]
+ },
+ "key-types": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ '1': 'text', '[object Object]': 'Linus' }"
+   },
+   {
+    "l": "log",
+    "s": "4 number text Ada"
+   }
+  ]
+ },
+ "object-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ '2', '10', 'b', 'a' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'b', 10, 2, 'a' ]"
+   }
+  ]
+ },
+ "same-value-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "not a number zero undefined"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "composite-key": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "O"
+   }
+  ]
+ },
+ "key-collision": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "[\"x-y\",\"z\"]"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "a b c"
+   },
+   {
+    "l": "log",
+    "s": "b c a"
+   },
+   {
+    "l": "log",
+    "s": "oldest: b"
+   }
+  ]
+ },
+ "change-in-loop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "visit 1"
+   },
+   {
+    "l": "log",
+    "s": "visit 3"
+   },
+   {
+    "l": "log",
+    "s": "visit 4"
+   },
+   {
+    "l": "log",
+    "s": "[ 1, 3, 4 ]"
+   }
+  ]
+ },
+ "convert": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{}"
+   },
+   {
+    "l": "log",
+    "s": "{\"tea\":5,\"milk\":2}"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   },
+   {
+    "l": "log",
+    "s": "[[\"tea\",5],[\"milk\",2]]"
+   }
+  ]
+ },
+ "map-work": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false 2"
+   },
+   {
+    "l": "log",
+    "s": "Map(3) { 'x' => 1, 'y' => 20, 'z' => 3 }"
+   },
+   {
+    "l": "log",
+    "s": "Map(1) { 'y' => 2 }"
+   },
+   {
+    "l": "log",
+    "s": "Map(2) { 'z' => 3, 'y' => 20 }"
+   }
+  ]
+ },
+ "set-basics": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Set(2) { 'js', 'css' } 2"
+   },
+   {
+    "l": "log",
+    "s": "true true [ 'css', 'html' ]"
+   },
+   {
+    "l": "log",
+    "s": "misp"
+   }
+  ]
+ },
+ "includes-vs-has": {
+  "env": "Chrome 158.0.8127.107",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "array: 519 ms, hits: 0"
+   },
+   {
+    "l": "log",
+    "s": "set: 18 ms, hits: 0"
+   }
+  ]
+ },
+ "set-objects": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 false"
+   },
+   {
+    "l": "log",
+    "s": "[ { id: 1, n: 'Ada again' }, { id: 2, n: 'Linus' } ]"
+   }
+  ]
+ },
+ "set-methods": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "all:       [ 'Ada', 'Linus', 'Grace', 'Alan' ]"
+   },
+   {
+    "l": "log",
+    "s": "both:      [ 'Ada', 'Grace' ]"
+   },
+   {
+    "l": "log",
+    "s": "only front [ 'Linus' ]"
+   },
+   {
+    "l": "log",
+    "s": "only one:  [ 'Linus', 'Alan' ]"
+   }
+  ]
+ },
+ "permissions": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "missing: [ 'delete' ]"
+   }
+  ]
+ },
+ "set-array-arg": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: The .size property is NaN",
+    "line": 2
+   }
+  ]
+ },
+ "set-old": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Set(4) { 1, 2, 3, 4 }"
+   },
+   {
+    "l": "log",
+    "s": "Set(2) { 2, 3 }"
+   },
+   {
+    "l": "log",
+    "s": "Set(1) { 1 }"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "group-by": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 1, 3 ] [ 'Oslo', 'Rome' ]"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "2 1 undefined"
+   }
+  ]
+ },
+ "aggregate": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Map(2) { 'Oslo' => 110, 'Rome' => 75 }"
+   }
+  ]
+ },
+ "classic-upsert": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Map(2) { 'closure' => [ 3, 9 ], 'map' => [ 5 ] }"
+   }
+  ]
+ },
+ "get-or-insert": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   },
+   {
+    "l": "log",
+    "s": "Map(2) { 'a' => 1, 'b' => 2 }"
+   },
+   {
+    "l": "log",
+    "s": "Map(1) { 'closure' => [ 3, 9 ] }"
+   }
+  ]
+ },
+ "computed-lazy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "load a"
+   },
+   {
+    "l": "log",
+    "s": "load b"
+   },
+   {
+    "l": "log",
+    "s": "Map(2) { 'a' => 'A', 'b' => 'B' }"
+   }
+  ]
+ },
+ "weak": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "likes tea undefined undefined"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "lookup": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Hi - Linus"
+   },
+   {
+    "l": "log",
+    "s": "Hello - Ada"
+   },
+   {
+    "l": "log",
+    "s": "? - unknown"
+   }
+  ]
+ },
+ "visited": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "size-after": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 2"
+   }
+  ]
+ },
+ "unique": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 ban"
+   }
+  ]
+ },
+ "missing-key": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "text-or-number": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined one one"
+   }
+  ]
+ },
+ "object-key": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined second 2"
+   }
+  ]
+ },
+ "order-drill": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 2 1"
+   }
+  ]
+ },
+ "nan-zero": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true true -1"
+   }
+  ]
+ },
+ "json-map": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{\"tags\":{},\"m\":{},\"n\":1}"
+   }
+  ]
+ },
+ "merge": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "x 9 y 2 z 0"
+   }
+  ]
+ },
+ "group-keys": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'false', 'true' ] [ 2 ]"
+   },
+   {
+    "l": "log",
+    "s": "[ false, true ] undefined"
+   }
+  ]
+ },
+ "foreach-args": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "value key"
+   },
+   {
+    "l": "log",
+    "s": "x x"
+   }
+  ]
+ },
+ "grow-loop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 2, 3, 4 ]"
+   }
+  ]
+ }
+}
