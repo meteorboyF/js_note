@@ -7,7 +7,7 @@ export const parts = [
   P('D', 'Functions, closures, this', 'Mini utility library', [['22', 'Closures', 1], ['23', 'this', 1], ['24', 'Strict mode', 1]]),
   P('E', 'Objects, prototypes, OOP', 'Validating model layer', [['25', 'Property descriptors and copying', 1], ['26', 'Prototypes', 1], ['27', 'Classes', 1], ['28', 'Proxy, Reflect and symbols', 1]]),
   P('F', 'Async and concurrency', 'Cancellable download queue', [['29', 'Event loop', 1], ['30', 'Callbacks and promises', 1], ['31', 'async/await', 1], ['32', 'Cancellation and streams', 1], ['33a', 'Workers and shared memory', 1], ['33b', 'Service workers and offline', 1]]),
-  P('G', 'Modern JavaScript', 'Log analyser', [['34', 'Iterators and generators', 1], ['35', 'Collections', 1], ['36', 'Regular expressions', 1], ['37a', 'Dates, Temporal and Intl'], ['37b', 'Binary data and tagged templates'], ['38', 'Modules']]),
+  P('G', 'Modern JavaScript', 'Log analyser', [['34', 'Iterators and generators', 1], ['35', 'Collections', 1], ['36', 'Regular expressions', 1], ['37a', 'Dates, Temporal and Intl', 1], ['37b', 'Binary data and tagged templates', 1], ['38', 'Modules', 1]]),
   P('H', 'Browser', 'Offline notes app', [['39', 'Rendering'], ['40', 'Observers and components'], ['41', 'Networking'], ['42a', 'Storage'], ['42b', 'Real time and navigation']]),
   P('I', 'Architecture', 'Mini reactive framework', [['43', 'Functional programming'], ['44', 'Design patterns'], ['45', 'Reactivity'], ['46', 'Error architecture']]),
   P('J', 'Production', 'Typed, tested package', [['47', 'Performance'], ['48', 'Security'], ['49', 'TypeScript'], ['50a', 'Tooling'], ['50b', 'Testing'], ['51', 'Node']]),
