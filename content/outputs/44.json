@@ -1,0 +1,576 @@
+{
+ "factory": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "circle 3.14"
+   },
+   {
+    "l": "log",
+    "s": "square 9.00"
+   }
+  ]
+ },
+ "factory-private": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "500 undefined"
+   }
+  ]
+ },
+ "module-singleton": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the module runs"
+   },
+   {
+    "l": "log",
+    "s": "1 true"
+   },
+   {
+    "l": "log",
+    "s": "the module runs"
+   },
+   {
+    "l": "log",
+    "s": "false 0"
+   }
+  ]
+ },
+ "lazy-single": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "start"
+   },
+   {
+    "l": "log",
+    "s": "creating the cache"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "async-single": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "bad, opened: 2"
+   },
+   {
+    "l": "log",
+    "s": "good, opened: 1"
+   }
+  ]
+ },
+ "options-object": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ url: '/users', method: 'GET', headers: {}, retries: 2 }"
+   }
+  ]
+ },
+ "builder": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ text: 'SELECT * FROM users WHERE age >= $1', values: [ 18 ] }"
+   },
+   {
+    "l": "log",
+    "s": "{\n  text: 'SELECT * FROM users WHERE age >= $1 AND city = $2 LIMIT 10',\n  values: [ 18, 'Rome' ]\n}"
+   }
+  ]
+ },
+ "builder-shared": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'active', 'age < 30', 'age > 60' ] true"
+   }
+  ]
+ },
+ "module-iife": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "count is 1"
+   },
+   {
+    "l": "log",
+    "s": "count is 2"
+   },
+   {
+    "l": "log",
+    "s": "[ 'increase' ] undefined"
+   }
+  ]
+ },
+ "facade": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "take pen"
+   },
+   {
+    "l": "log",
+    "s": "paid"
+   },
+   {
+    "l": "log",
+    "s": "{ ok: true, label: 'pen for Ada' }"
+   },
+   {
+    "l": "log",
+    "s": "{ ok: false, reason: 'sold out' }"
+   }
+  ]
+ },
+ "adapter": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Rome: 25 degrees"
+   },
+   {
+    "l": "log",
+    "s": "Oslo: 5 degrees"
+   }
+  ]
+ },
+ "promisify": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "content of a.txt"
+   },
+   {
+    "l": "log",
+    "s": "Error: not found"
+   }
+  ]
+ },
+ "decorator": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "square(4) = 16"
+   },
+   {
+    "l": "log",
+    "s": "square(5) = 25"
+   },
+   {
+    "l": "log",
+    "s": "25"
+   },
+   {
+    "l": "log",
+    "s": "(4) = 16"
+   },
+   {
+    "l": "log",
+    "s": "(4) = 16"
+   }
+  ]
+ },
+ "decorator-this": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "I am nobody"
+   },
+   {
+    "l": "log",
+    "s": "I am Ada"
+   }
+  ]
+ },
+ "proxy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "80"
+   },
+   {
+    "l": "log",
+    "s": "ReferenceError: No property \"prot\""
+   },
+   {
+    "l": "log",
+    "s": "TypeError: \"port\" is read-only"
+   }
+  ]
+ },
+ "strategy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1000 800 0"
+   },
+   {
+    "l": "log",
+    "s": "999"
+   },
+   {
+    "l": "log",
+    "s": "[ 'coupon', 500 ] [ 'student', 4000 ]"
+   }
+  ]
+ },
+ "command": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'b' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'a', 'b' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'a' ]"
+   },
+   {
+    "l": "log",
+    "s": "true true false"
+   },
+   {
+    "l": "log",
+    "s": "[ 'b' ]"
+   }
+  ]
+ },
+ "command-data": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'a', 'b' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 'a' ]"
+   }
+  ]
+ },
+ "observer": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "log: 90"
+   },
+   {
+    "l": "log",
+    "s": "log: 120"
+   },
+   {
+    "l": "log",
+    "s": "too expensive!"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "observer-leak": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "old view draws 1"
+   },
+   {
+    "l": "log",
+    "s": "new view draws 1"
+   }
+  ]
+ },
+ "observer-throws": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "reported: bug in the first observer"
+   },
+   {
+    "l": "log",
+    "s": "second observer"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught Error: bug in the first observer",
+    "line": 2
+   }
+  ]
+ },
+ "event-target": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "items: 1"
+   },
+   {
+    "l": "log",
+    "s": "only the first time"
+   },
+   {
+    "l": "log",
+    "s": "items: 2"
+   }
+  ]
+ },
+ "pubsub": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "welcome Ada"
+   },
+   {
+    "l": "log",
+    "s": "load the cart of Ada"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "load the cart of Bo"
+   },
+   {
+    "l": "log",
+    "s": "1 0"
+   }
+  ]
+ },
+ "mediator": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false \"\" true"
+   }
+  ]
+ },
+ "state-machine": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false idle"
+   },
+   {
+    "l": "log",
+    "s": "show spinner"
+   },
+   {
+    "l": "log",
+    "s": "true loading"
+   },
+   {
+    "l": "log",
+    "s": "false loading"
+   },
+   {
+    "l": "log",
+    "s": "hide spinner"
+   },
+   {
+    "l": "log",
+    "s": "true failed"
+   }
+  ]
+ },
+ "same-object-single": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 true"
+   }
+  ]
+ },
+ "factory-fresh": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 1"
+   }
+  ]
+ },
+ "strategy-default": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4 16 4"
+   }
+  ]
+ },
+ "unsubscribe": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "B 1"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "wrapper-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "in A"
+   },
+   {
+    "l": "log",
+    "s": "in B"
+   },
+   {
+    "l": "log",
+    "s": "out B"
+   },
+   {
+    "l": "log",
+    "s": "out A"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "chain-this": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 true"
+   }
+  ]
+ },
+ "undo-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "16"
+   },
+   {
+    "l": "log",
+    "s": "8"
+   },
+   {
+    "l": "log",
+    "s": "5"
+   }
+  ]
+ },
+ "machine-ignore": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "broken"
+   }
+  ]
+ },
+ "bus-late": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A 1"
+   },
+   {
+    "l": "log",
+    "s": "A 2"
+   },
+   {
+    "l": "log",
+    "s": "B 2"
+   }
+  ]
+ },
+ "event-sync": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "before"
+   },
+   {
+    "l": "log",
+    "s": "listener"
+   },
+   {
+    "l": "log",
+    "s": "after"
+   }
+  ]
+ },
+ "notify-while": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "proxy-identity": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "105 5 false"
+   }
+  ]
+ }
+}
