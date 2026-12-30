@@ -1,0 +1,467 @@
+{
+ "two-kinds": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[]"
+   },
+   {
+    "l": "log",
+    "s": "still visible: TypeError"
+   }
+  ]
+ },
+ "hierarchy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "NotFoundError / User 7 does not exist / NOT_FOUND / false"
+   },
+   {
+    "l": "log",
+    "s": "true true true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "is-error": {
+  "env": "Chrome 158.0.8127.107",
+  "vary": true,
+  "lines": [
+   {
+    "l": "log",
+    "s": "true false"
+   }
+  ]
+ },
+ "translate": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ name: 'Ada' }"
+   },
+   {
+    "l": "log",
+    "s": "NETWORK <- TypeError"
+   },
+   {
+    "l": "log",
+    "s": "HTTP_404 <- undefined"
+   },
+   {
+    "l": "log",
+    "s": "BAD_RESPONSE <- SyntaxError"
+   }
+  ]
+ },
+ "lost-cause": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "result": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10"
+   },
+   {
+    "l": "log",
+    "s": "not a whole number"
+   },
+   {
+    "l": "log",
+    "s": "must be from 1 to 99"
+   },
+   {
+    "l": "log",
+    "s": "not a whole number"
+   }
+  ]
+ },
+ "border": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ message: 'Not possible: the name is taken', busy: false }"
+   },
+   {
+    "l": "log",
+    "s": "{ message: 'Something went wrong. We have been informed.', busy: false } [ 'open: TypeError' ]"
+   }
+  ]
+ },
+ "floating": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "saved!"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught (in promise) Error: save failed",
+    "line": 2
+   }
+  ]
+ },
+ "global-handlers": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught Error: bug in a handler",
+    "line": 8
+   },
+   {
+    "l": "log",
+    "s": "error event: bug in a handler"
+   },
+   {
+    "l": "log",
+    "s": "the page is still alive"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught (in promise) Error: nobody waited for me",
+    "line": 12
+   },
+   {
+    "l": "log",
+    "s": "rejection: nobody waited for me"
+   }
+  ]
+ },
+ "node-global": {
+  "env": "Node 22.22.1",
+  "lines": [
+   {
+    "l": "log",
+    "s": "fatal: Cannot read properties of undefined (reading 'x')"
+   },
+   {
+    "l": "log",
+    "s": "other work may run on a broken state"
+   }
+  ]
+ },
+ "jitter": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "delay of attempt 3: 800 ms"
+   },
+   {
+    "l": "log",
+    "s": "without jitter, most in 10 ms: 1000"
+   },
+   {
+    "l": "log",
+    "s": "with jitter, most in 10 ms: 22"
+   }
+  ]
+ },
+ "retry": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "data after 4 tries [ 100, 200, 400 ]"
+   },
+   {
+    "l": "log",
+    "s": "a bug calls: 1 waits: 0"
+   }
+  ]
+ },
+ "breaker": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 Error closed reached: 1"
+   },
+   {
+    "l": "log",
+    "s": "10 Error open reached: 2"
+   },
+   {
+    "l": "log",
+    "s": "20 CircuitOpenError open reached: 2"
+   },
+   {
+    "l": "log",
+    "s": "50 CircuitOpenError open reached: 2"
+   },
+   {
+    "l": "log",
+    "s": "120 fine closed reached: 3"
+   },
+   {
+    "l": "log",
+    "s": "130 fine closed reached: 4"
+   }
+  ]
+ },
+ "resilient": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ data: [ 'saved news' ], old: true }"
+   },
+   {
+    "l": "log",
+    "s": "2 requests, although 5 tries were allowed"
+   }
+  ]
+ },
+ "user-and-log": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{\n  user: 'No connection. Your text is still here. Please try again.',\n  log: {\n    ref: 'a7f3',\n    code: 'NETWORK',\n    causes: [ 'Error: saveNote failed', 'TypeError: Failed to fetch' ],\n    details: { noteId: 5, token: '[removed]' }\n  }\n}"
+   },
+   {
+    "l": "log",
+    "s": "Something went wrong. Reference: b810"
+   }
+  ]
+ },
+ "project-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "todo  a signal can be read and written"
+   },
+   {
+    "l": "log",
+    "s": "todo  an effect runs again"
+   },
+   {
+    "l": "log",
+    "s": "todo  a template with text"
+   },
+   {
+    "l": "log",
+    "s": "todo  a function in a template stays up to date"
+   }
+  ]
+ },
+ "project-solution": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ok   the diamond runs once, without a glitch"
+   },
+   {
+    "l": "log",
+    "s": "ok   an error is given to each reader"
+   },
+   {
+    "l": "log",
+    "s": "ok   and it recovers"
+   },
+   {
+    "l": "log",
+    "s": "ok   a circle is reported"
+   },
+   {
+    "l": "log",
+    "s": "ok   an effect ends everything inside"
+   },
+   {
+    "l": "log",
+    "s": "ok   text from data stays text"
+   },
+   {
+    "l": "log",
+    "s": "ok   only the parts change"
+   },
+   {
+    "l": "log",
+    "s": "ok   nothing runs after the end"
+   },
+   {
+    "l": "log",
+    "s": "ok   the order is right"
+   },
+   {
+    "l": "log",
+    "s": "ok   the element was moved, not created again"
+   },
+   {
+    "l": "log",
+    "s": "ok   only the removed row has ended"
+   },
+   {
+    "l": "log",
+    "s": "ok   then all rows have ended"
+   },
+   {
+    "l": "log",
+    "s": "ok   the boundary replaces only its part"
+   },
+   {
+    "l": "log",
+    "s": "ok   try again"
+   },
+   {
+    "l": "log",
+    "s": "ok   a tick changes the number"
+   },
+   {
+    "l": "log",
+    "s": "ok   the filter"
+   }
+  ]
+ },
+ "which-kind": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "handled"
+   },
+   {
+    "l": "log",
+    "s": "passed on: TypeError"
+   }
+  ]
+ },
+ "cause-chain": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "disk full"
+   }
+  ]
+ },
+ "backoff": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "100 200 400 800 1000 1000"
+   }
+  ]
+ },
+ "count-tries": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "gave up 3"
+   }
+  ]
+ },
+ "multiply": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "27"
+   }
+  ]
+ },
+ "return-await": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "caught outside"
+   },
+   {
+    "l": "log",
+    "s": "caught inside"
+   }
+  ]
+ },
+ "stringify-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{\"code\":\"X1\"} {\"message\":\"boom\"}"
+   }
+  ]
+ },
+ "name-field": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "B: x true"
+   }
+  ]
+ },
+ "result-forgotten": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "NaN false"
+   }
+  ]
+ },
+ "breaker-count": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "refused"
+   },
+   {
+    "l": "log",
+    "s": "open"
+   }
+  ]
+ },
+ "finally-hides": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "fine"
+   }
+  ]
+ },
+ "all-settled": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "frf 1,3"
+   },
+   {
+    "l": "log",
+    "s": "no 2 1,3,1,3"
+   }
+  ]
+ }
+}
