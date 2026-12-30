@@ -2,7 +2,7 @@
 const P = (id, title, project, mods) => ({ id, title, project, mods: mods.map(([mid, t, ready]) => ({ id: mid, title: t, ready: !!ready, part: id })) });
 export const parts = [
   P('A', 'Basics from zero', 'Expense tracker in the console', [['01', 'Setup and tools', 1], ['02', 'Variables and types', 1], ['03', 'Operators and truthiness', 1], ['04', 'Conditions and loops', 1], ['05', 'Strings', 1], ['06', 'Numbers and Math', 1], ['07', 'Functions', 1], ['08', 'Arrays', 1], ['09', 'Objects', 1], ['10', 'Errors and debugging', 1]]),
-  P('B', 'DOM and jQuery', 'Task board, in jQuery and then vanilla', [['11', 'DOM', 1], ['12', 'Events', 1], ['13', 'Forms and validation'], ['14', 'jQuery fundamentals'], ['15', 'jQuery events and effects'], ['16a', 'jQuery AJAX and plugins'], ['16b', 'jQuery to vanilla JS']]),
+  P('B', 'DOM and jQuery', 'Task board, in jQuery and then vanilla', [['11', 'DOM', 1], ['12', 'Events', 1], ['13', 'Forms and validation'], ['14', 'jQuery fundamentals', 1], ['15', 'jQuery events and effects', 1], ['16a', 'jQuery AJAX and plugins', 1], ['16b', 'jQuery to vanilla JS', 1]]),
   P('C', 'Engine internals', 'Tiny tokeniser and interpreter', [['17', 'Execution context and call stack', 1], ['18', 'Scope, hoisting and TDZ', 1], ['19', 'Coercion and equality', 1], ['20', 'Memory and garbage collection', 1], ['21', 'How engines run code', 1]]),
   P('D', 'Functions, closures, this', 'Mini utility library', [['22', 'Closures', 1], ['23', 'this', 1], ['24', 'Strict mode', 1]]),
   P('E', 'Objects, prototypes, OOP', 'Validating model layer', [['25', 'Property descriptors and copying', 1], ['26', 'Prototypes', 1], ['27', 'Classes', 1], ['28', 'Proxy, Reflect and symbols', 1]]),
