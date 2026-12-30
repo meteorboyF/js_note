@@ -1,0 +1,277 @@
+{
+ "no-storage": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "localStorage SecurityError"
+   },
+   {
+    "l": "log",
+    "s": "sessionStorage SecurityError"
+   }
+  ]
+ },
+ "memory-storage": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "dark 1"
+   }
+  ]
+ },
+ "ls-basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada"
+   },
+   {
+    "l": "log",
+    "s": "null"
+   },
+   {
+    "l": "log",
+    "s": "null 0"
+   }
+  ]
+ },
+ "ls-text": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "51"
+   },
+   {
+    "l": "log",
+    "s": "open"
+   },
+   {
+    "l": "log",
+    "s": "[object Object]"
+   }
+  ]
+ },
+ "ls-safe": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "{ theme: 'light' }"
+   },
+   {
+    "l": "log",
+    "s": "true { theme: 'dark' }"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   }
+  ]
+ },
+ "ls-lost": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ 'from B' ]"
+   }
+  ]
+ },
+ "cookie-parse": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "de a=b=c null"
+   }
+  ]
+ },
+ "tx-model": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ [ 'ada', 70 ], [ 'linus', 30 ] ]"
+   },
+   {
+    "l": "log",
+    "s": "no account nobody [ [ 'ada', 70 ], [ 'linus', 30 ] ]"
+   }
+  ]
+ },
+ "clone-vs-json": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "string {} false"
+   },
+   {
+    "l": "log",
+    "s": "true Set(1) { 'a' } true"
+   }
+  ]
+ },
+ "clone-class": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false hi undefined"
+   },
+   {
+    "l": "log",
+    "s": "DataCloneError"
+   }
+  ]
+ },
+ "quota": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "saved full short"
+   }
+  ]
+ },
+ "d-type": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "string 71"
+   }
+  ]
+ },
+ "d-missing": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "null"
+   },
+   {
+    "l": "log",
+    "s": "null"
+   }
+  ]
+ },
+ "d-false": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "dark"
+   }
+  ]
+ },
+ "d-undefined": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "SyntaxError"
+   }
+  ]
+ },
+ "d-date": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "string 1970-01-01T00:00:00.000Z"
+   }
+  ]
+ },
+ "d-loop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "d-cookie-equals": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "abc 3"
+   }
+  ]
+ },
+ "d-clone": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "TypeError"
+   }
+  ]
+ },
+ "d-samesite": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ true, false, false ]"
+   },
+   {
+    "l": "log",
+    "s": "false true"
+   }
+  ]
+ },
+ "d-quota-old": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "QuotaExceededError"
+   },
+   {
+    "l": "log",
+    "s": "123"
+   }
+  ]
+ },
+ "d-upgrade": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "create notes, add index, create tags"
+   },
+   {
+    "l": "log",
+    "s": "create tags"
+   }
+  ]
+ },
+ "d-tx-rollback": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undone"
+   },
+   {
+    "l": "log",
+    "s": "{ a: 2 }"
+   }
+  ]
+ }
+}

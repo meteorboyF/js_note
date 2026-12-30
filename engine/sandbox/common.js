@@ -306,3 +306,36 @@ function mockFetch(routes, { delay = 5 } = {}) {
 //</mock>
 Object.defineProperty(root, 'mockFetch', { value: mockFetch, writable: true, configurable: true });
 })(typeof self !== 'undefined' ? self : globalThis);
+/* A model of localStorage in memory for the lessons (module 42a shows exactly this code; tools/demo-checks/42a.mjs compares them). */
+(function (root) {
+//<storage>
+function memoryStorage({ quota = 5_000_000 } = {}) {
+  const data = new Map();
+  return {
+    get length() {
+      return data.size;
+    },
+    key(index) {
+      return [...data.keys()][index] ?? null;
+    },
+    getItem(key) {
+      return data.get(String(key)) ?? null;
+    },
+    setItem(key, value) {
+      const [name, text] = [String(key), String(value)];
+      let size = name.length + text.length;
+      for (const [k, v] of data) if (k !== name) size += k.length + v.length;
+      if (size > quota) throw new DOMException("Storage is full", "QuotaExceededError");
+      data.set(name, text);
+    },
+    removeItem(key) {
+      data.delete(String(key));
+    },
+    clear() {
+      data.clear();
+    },
+  };
+}
+//</storage>
+Object.defineProperty(root, 'memoryStorage', { value: memoryStorage, writable: true, configurable: true });
+})(typeof self !== 'undefined' ? self : globalThis);
