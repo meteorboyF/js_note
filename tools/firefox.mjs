@@ -7,6 +7,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { modules } from '../content/index.js';
 import { parseModule, runnables, splitPage } from '../engine/md.js';
+import { libCode } from '../engine/libs.js';
 import { serve } from './serve.mjs';
 // The Ubuntu snap build of Firefox cannot read /tmp, so its profile goes in the snap's own folder.
 const snap = join(homedir(), 'snap/firefox/common'), dir = await mkdtemp(join(existsSync(snap) ? snap : tmpdir(), 'jsnote-ff-')), srv = await serve();
@@ -25,7 +26,8 @@ try {
   for (const { id: mod } of modules.filter((m) => (process.argv.length < 3 ? m.ready : process.argv.includes(m.id) && (m.ready || process.env.DRAFT)))) {
     const C = new URL('../content/', import.meta.url), m = parseModule(await readFile(new URL(mod + '.md', C), 'utf8')), rec = JSON.parse(await readFile(new URL(`outputs/${mod}.json`, C), 'utf8')), list = runnables(m).filter((r) => r.fence.flags[0] !== 'node'); let same = 0;
     await Promise.all(list.map(async ({ id: ex, fence: f }) => {
-      const o = JSON.stringify(f.flags[0] === 'play' ? { ...splitPage(f.text), wait: +f.wait || 0 } : { mode: f.mode || 'script', wait: +f.wait || 0 });
+      const lib = await libCode(f.lib, (x) => readFile(new URL('../vendor/jquery/' + x, import.meta.url), 'utf8'));
+      const o = JSON.stringify(f.flags[0] === 'play' ? { ...splitPage(f.text), lib, wait: +f.wait || 0 } : { mode: f.mode || 'script', wait: +f.wait || 0 });
       const r = await ev(f.flags[0] === 'play' ? `page(${o})` : `js(${JSON.stringify(f.text)},${o})`), shape = (t) => (f.flags.includes('vary') || f.vary !== undefined ? t.replace(/\d+/g, '#') : t), got = r.ev.filter((e) => e.k === 'log' || e.k === 'uncaught').map((e) => shape(e.text)), want = rec[ex].lines.map((l) => shape(l.s)); // random examples: compare the form only
       if (JSON.stringify(got) === JSON.stringify(want)) return same++;
       const type = (x) => (/^Uncaught/.test(x) ? /(\w*Error)/.exec(x)?.[1] || x : x), wording = JSON.stringify(got.map(type)) === JSON.stringify(want.map(type)); if (!wording) bad++;

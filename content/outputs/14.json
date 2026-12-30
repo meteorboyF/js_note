@@ -1,0 +1,640 @@
+{
+ "compare": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "open seen checked"
+   },
+   {
+    "l": "log",
+    "s": "color: green; font-weight: bold;"
+   }
+  ]
+ },
+ "not-loaded": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught ReferenceError: $ is not defined",
+    "line": 1
+   }
+  ]
+ },
+ "four-jobs": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "1 Three"
+   },
+   {
+    "l": "log",
+    "s": "One"
+   },
+   {
+    "l": "log",
+    "s": "end of the script"
+   },
+   {
+    "l": "log",
+    "s": "the page is ready"
+   }
+  ]
+ },
+ "ready": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "this line comes before both"
+   },
+   {
+    "l": "log",
+    "s": "first"
+   },
+   {
+    "l": "log",
+    "s": "second"
+   }
+  ]
+ },
+ "selectors": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "4"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "Home Blog"
+   },
+   {
+    "l": "log",
+    "s": "3 Admin"
+   },
+   {
+    "l": "log",
+    "s": "Blog"
+   }
+  ]
+ },
+ "not-css": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught SyntaxError: Failed to execute 'querySelectorAll' on 'Document': 'li:first' is not a valid selector.",
+    "line": 1
+   }
+  ]
+ },
+ "escape": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0"
+   },
+   {
+    "l": "log",
+    "s": "Ada"
+   }
+  ]
+ },
+ "wrapper": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 true true"
+   },
+   {
+    "l": "log",
+    "s": "false false"
+   },
+   {
+    "l": "log",
+    "s": "function undefined"
+   },
+   {
+    "l": "log",
+    "s": "undefined object"
+   }
+  ]
+ },
+ "mixing": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Hello"
+   },
+   {
+    "l": "log",
+    "s": "undefined undefined"
+   }
+  ]
+ },
+ "mixing-error": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: $(...)[0].addClass is not a function",
+    "line": 1
+   }
+  ]
+ },
+ "empty-set": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 true undefined"
+   },
+   {
+    "l": "log",
+    "s": "this if is always true"
+   },
+   {
+    "l": "log",
+    "s": "this is the right test"
+   }
+  ]
+ },
+ "get-set": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Ada"
+   },
+   {
+    "l": "log",
+    "s": "[ 'same', 'same' ]"
+   },
+   {
+    "l": "log",
+    "s": "x xy"
+   }
+  ]
+ },
+ "setter-function": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1. TEA2. MILK"
+   }
+  ]
+ },
+ "traversal": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "Bag"
+   },
+   {
+    "l": "log",
+    "s": "PenDelete | CupDelete"
+   },
+   {
+    "l": "log",
+    "s": "2 cart"
+   },
+   {
+    "l": "log",
+    "s": "1 3"
+   }
+  ]
+ },
+ "filtering": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "ac bd"
+   },
+   {
+    "l": "log",
+    "s": "c d"
+   },
+   {
+    "l": "log",
+    "s": "bc 5"
+   },
+   {
+    "l": "log",
+    "s": "true true"
+   },
+   {
+    "l": "log",
+    "s": "cd"
+   }
+  ]
+ },
+ "chain-end": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "<li class=\"first item\">a</li><li class=\"item\">b</li><li class=\"last item\">c</li>"
+   }
+  ]
+ },
+ "manipulate": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "<li>Header</li><li class=\"user\" title=\"First\">Ada &lt;admin&gt;</li><li>Linus</li>"
+   }
+  ]
+ },
+ "append-difference": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 0"
+   }
+  ]
+ },
+ "append-many": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "<b>*</b> 2"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "attr-prop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false true"
+   },
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "page.html"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "attr-checked": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "first time: true"
+   },
+   {
+    "l": "log",
+    "s": "after a click by the user: false"
+   }
+  ]
+ },
+ "data": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number true"
+   },
+   {
+    "l": "log",
+    "s": "2 string"
+   },
+   {
+    "l": "log",
+    "s": "string string"
+   },
+   {
+    "l": "log",
+    "s": "99 42"
+   }
+  ]
+ },
+ "data-cache": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "css": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "b c on true"
+   },
+   {
+    "l": "log",
+    "s": "rgb(0, 0, 255)"
+   },
+   {
+    "l": "log",
+    "s": "margin-left: 20px; background-color: yellow;"
+   },
+   {
+    "l": "log",
+    "s": "200 220 222"
+   }
+  ]
+ },
+ "show-hide": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "none"
+   },
+   {
+    "l": "log",
+    "s": "inline-block"
+   },
+   {
+    "l": "log",
+    "s": "display: block; true"
+   }
+  ]
+ },
+ "each": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "0 Tea true"
+   },
+   {
+    "l": "log",
+    "s": "1 Milk true"
+   },
+   {
+    "l": "log",
+    "s": "2 Cake true"
+   },
+   {
+    "l": "log",
+    "s": "[ 'Tea', 'Milk', 'Cake' ] true"
+   }
+  ]
+ },
+ "arrow-this": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "LI"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "LI"
+   }
+  ]
+ },
+ "map-flatten": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "[ '1', '3' ]"
+   },
+   {
+    "l": "log",
+    "s": "[ 0, 0, 1, 10, 2, 20 ]"
+   }
+  ]
+ },
+ "cache": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 AdaLinusGrace"
+   }
+  ]
+ },
+ "stale": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   }
+  ]
+ },
+ "length-of-set": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 0"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "text-all": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "xy"
+   },
+   {
+    "l": "log",
+    "s": "x"
+   }
+  ]
+ },
+ "truthy-empty": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "yes"
+   },
+   {
+    "l": "log",
+    "s": "no"
+   }
+  ]
+ },
+ "ready-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "log",
+    "s": "C"
+   },
+   {
+    "l": "log",
+    "s": "B"
+   }
+  ]
+ },
+ "wrapper-element": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 0"
+   },
+   {
+    "l": "log",
+    "s": "0 1"
+   }
+  ]
+ },
+ "find-filter": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "end-chain": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "UL"
+   }
+  ]
+ },
+ "data-types": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "number string"
+   },
+   {
+    "l": "log",
+    "s": "true undefined"
+   }
+  ]
+ },
+ "data-attr": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 5"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "each-stop": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "3"
+   }
+  ]
+ },
+ "stale-set": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 1 ab"
+   }
+  ]
+ },
+ "map-get": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2 false true"
+   },
+   {
+    "l": "log",
+    "s": "1+3"
+   }
+  ]
+ },
+ "append-clone": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "xy"
+   }
+  ]
+ }
+}

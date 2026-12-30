@@ -57,7 +57,7 @@ export function quiz(q, ctx, { onDone } = {}) {
 export function challenge(c, ctx) {
   const key = keyOf(ctx, 'challenge', c.id), isPage = c.lang === 'html', results = h('div', { class: 'results', 'aria-live': 'polite' }); let play, shown = 0;
   const saved = store.code(key), onCode = (v) => store.code(key, v === null ? null : structuredClone(v));
-  if (isPage) { const p = splitPage(c.starter); play = htmlPlay({ page: p, title: 'Your page', saved, onCode }); }
+  if (isPage) { const p = splitPage(c.starter); play = htmlPlay({ page: p, title: 'Your page', lib: c.lib, saved, onCode }); }
   else play = jsPlay({ code: c.starter, title: 'Your code', saved, onCode, step: false });
   const show = (rs) => {
     if (!rs) { store.record(key, false, c.title); return results.replaceChildren(verdict(false, 'Your code crashed before the tests could run. Fix the error in the console first.')); }
@@ -77,7 +77,7 @@ export function challenge(c, ctx) {
     if (shown === c.hints.length) hintB.remove(); else hintB.lastChild.textContent = `Show hint ${shown + 1} of ${c.hints.length}`;
   }) : null;
   const sol = h('details', { class: 'more' }, h('summary', {}, 'Show the solution')); sol.addEventListener('toggle', () => {
-    if (sol.open && !sol.querySelector('.more-body')) sol.append(h('div', { class: 'more-body' }, isPage ? htmlPlay({ page: splitPage(c.solution), title: 'Solution' }).el : jsPlay({ code: c.solution, title: 'Solution', step: false }).el, renderBlocks(c.explain, ctx)));
+    if (sol.open && !sol.querySelector('.more-body')) sol.append(h('div', { class: 'more-body' }, isPage ? htmlPlay({ page: splitPage(c.solution), title: 'Solution', lib: c.lib }).el : jsPlay({ code: c.solution, title: 'Solution', step: false }).el, renderBlocks(c.explain, ctx)));
   });
   return h('section', { class: 'item', id: 'challenge-' + c.id }, h('h3', {}, h('span', {}, c.title), h('span', { class: 'tag' }, c.level), status(key)), renderBlocks(c.prompt, ctx), play.el, h('div', { class: 'row' }, testB, hintB), results, hints, sol);
 }

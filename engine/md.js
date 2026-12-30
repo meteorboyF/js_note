@@ -87,7 +87,7 @@ export function parseModule(src) {
         const [id, title, level] = cells(s.head), c = { id, title, level, prompt: [], hints: [], explain: [] };
         for (const sub of split(s.text, '###')) {
           const b = blocks(sub.text);
-          if (sub.head === null) { for (const x of b) { if (x.t === 'fence' && ['starter', 'solution', 'tests'].includes(x.flags[0])) { c[x.flags[0]] = x.text; if (x.flags[0] === 'starter') c.lang = x.lang; if (x.fn) c.fn = x.fn; } else c.prompt.push(x); } }
+          if (sub.head === null) { for (const x of b) { if (x.t === 'fence' && ['starter', 'solution', 'tests'].includes(x.flags[0])) { c[x.flags[0]] = x.text; if (x.flags[0] === 'starter') { c.lang = x.lang; c.lib = x.lib; } if (x.fn) c.fn = x.fn; } else c.prompt.push(x); } }
           else if (/^Hint/.test(sub.head)) c.hints.push(b); else if (/^Explain/.test(sub.head)) c.explain = b; else throw new Error('Unknown challenge part: ' + sub.head);
         }
         for (const k of ['starter', 'solution', 'tests']) if (c[k] === undefined) throw new Error(`Challenge ${id} has no ${k}`);

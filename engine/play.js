@@ -3,6 +3,7 @@ import { h, btn, icon, copy } from './ui.js';
 import { editor } from './editor.js';
 import { runJS, runHTML } from './runner.js';
 import { splitPage } from './md.js';
+import { libCode } from './libs.js';
 
 export function outputPane() {
   const list = h('div', { class: 'out-list' }), label = h('span', { class: 'out-label' }, 'Console');
@@ -64,10 +65,9 @@ export function htmlPlay({ text, page, title, rec, auto = false, lib = '', files
   const tb = tabs.map(([, name], i) => h('button', { type: 'button', class: 'ftab', onclick: () => show(i) }, name));
   const frame = h('div', { class: 'preview', hidden: true }); let job = null;
   const jsI = tabs.findIndex(([k]) => k === 'js'); out.onLine = jsI < 0 ? null : (n) => { show(jsI); eds[jsI].goto(n); };
-  const libs = { jquery3: 'jquery-3.8.0.min.js', jquery4: 'jquery-4.1.0.min.js' };
   const run = async (tests = null, on = () => {}) => {
     job?.stop(); out.clear(); out.status('Console'); frame.hidden = false;
-    const code = lib ? await (await fetch(new URL('../vendor/jquery/' + libs[lib], import.meta.url))).text() : '';
+    const code = await libCode(lib, async (f) => (await fetch(new URL('../vendor/jquery/' + f, import.meta.url))).text());
     job = runHTML(frame, { ...cur, lib: code, tests, title: (title || 'Example') + ' preview' }, (d) => { out.add(d); on(d); }); return job;
   };
   const copyB = btn('Copy', 'copy', () => copy(eds[tb.findIndex((b) => b.getAttribute('aria-pressed') === 'true')].value, copyB));

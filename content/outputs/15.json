@@ -1,0 +1,471 @@
+{
+ "on-basic": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "you clicked Cup"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "on-forms": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "typed: abc"
+   },
+   {
+    "l": "log",
+    "s": "finished"
+   },
+   {
+    "l": "log",
+    "s": "limit is 5"
+   }
+  ]
+ },
+ "return-false": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "card clicked"
+   }
+  ]
+ },
+ "handler-throws": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "uncaught",
+    "s": "Uncaught Error: broken",
+    "line": 1
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught Error: broken too",
+    "line": 5
+   },
+   {
+    "l": "log",
+    "s": "DOM, second listener"
+   }
+  ]
+ },
+ "missing-handler": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "delete"
+   },
+   {
+    "l": "log",
+    "s": "two clicks, one message"
+   }
+  ]
+ },
+ "delegation": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "left: 1"
+   },
+   {
+    "l": "log",
+    "s": "left: 0"
+   }
+  ]
+ },
+ "off-one": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hello"
+   },
+   {
+    "l": "log",
+    "s": "only once"
+   },
+   {
+    "l": "log",
+    "s": "hello"
+   },
+   {
+    "l": "log",
+    "s": "no more handlers"
+   }
+  ]
+ },
+ "namespace": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "menu"
+   },
+   {
+    "l": "log",
+    "s": "stats"
+   },
+   {
+    "l": "log",
+    "s": "stats"
+   }
+  ]
+ },
+ "namespace-instance": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "click.dropdown1 click.dropdown2"
+   }
+  ]
+ },
+ "double-handler": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "one click, saved 3 times"
+   }
+  ]
+ },
+ "trigger": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "added Pen count is 2"
+   },
+   {
+    "l": "log",
+    "s": "added Cup count is 3"
+   }
+  ]
+ },
+ "trigger-native": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "jQuery handler"
+   },
+   {
+    "l": "log",
+    "s": "---"
+   },
+   {
+    "l": "log",
+    "s": "DOM listener"
+   },
+   {
+    "l": "log",
+    "s": "jQuery handler"
+   }
+  ]
+ },
+ "custom-event": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "save item 5 ?"
+   },
+   {
+    "l": "log",
+    "s": "cancelled"
+   }
+  ]
+ },
+ "fade": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1. next line, display is block"
+   },
+   {
+    "l": "log",
+    "s": "2. moving? true"
+   },
+   {
+    "l": "log",
+    "s": "3. the callback, display is none"
+   }
+  ]
+ },
+ "animate": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "left: 80px; width: 120px; opacity: 0.5;"
+   }
+  ]
+ },
+ "animate-color": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "rgb(255, 0, 0)"
+   }
+  ]
+ },
+ "promise": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "one is finished"
+   },
+   {
+    "l": "log",
+    "s": "one is finished"
+   },
+   {
+    "l": "log",
+    "s": "one is finished"
+   },
+   {
+    "l": "log",
+    "s": "all are finished"
+   }
+  ]
+ },
+ "queue-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "items in the queue: 3"
+   },
+   {
+    "l": "log",
+    "s": "changed while it is hidden"
+   },
+   {
+    "l": "log",
+    "s": "visible again: Ready"
+   }
+  ]
+ },
+ "two-elements": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "B is finished"
+   },
+   {
+    "l": "log",
+    "s": "A is finished"
+   }
+  ]
+ },
+ "hover-queue": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "without stop: 10"
+   },
+   {
+    "l": "log",
+    "s": "with stop(true): 1"
+   }
+  ]
+ },
+ "stop-delay": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A: 60 seconds are over already?"
+   }
+  ]
+ },
+ "always": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "stopped early"
+   },
+   {
+    "l": "log",
+    "s": "always"
+   }
+  ]
+ },
+ "reduced-motion": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "callback"
+   },
+   {
+    "l": "log",
+    "s": "none"
+   }
+  ]
+ },
+ "off-new-function": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "hi"
+   }
+  ]
+ },
+ "one-click": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "12"
+   }
+  ]
+ },
+ "new-element": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "delegated"
+   }
+  ]
+ },
+ "this-delegated": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "P B DIV"
+   }
+  ]
+ },
+ "order-delegated": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3"
+   },
+   {
+    "l": "log",
+    "s": "2"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "namespace-off": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "b"
+   },
+   {
+    "l": "log",
+    "s": "-"
+   },
+   {
+    "l": "log",
+    "s": "b"
+   },
+   {
+    "l": "log",
+    "s": "c"
+   }
+  ]
+ },
+ "false-bubble": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "second"
+   }
+  ]
+ },
+ "queue-code-order": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "block 2"
+   },
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "log",
+    "s": "B"
+   }
+  ]
+ },
+ "stop-first": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "second"
+   }
+  ]
+ },
+ "callback-count": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "2"
+   }
+  ]
+ },
+ "trigger-args": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 2"
+   },
+   {
+    "l": "log",
+    "s": "[ 1, 2 ] undefined"
+   }
+  ]
+ },
+ "queue-stuck": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "A"
+   },
+   {
+    "l": "log",
+    "s": "none 2"
+   }
+  ]
+ }
+}

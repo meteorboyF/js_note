@@ -1,0 +1,494 @@
+{
+ "versions": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3.8.0 4.1.0"
+   },
+   {
+    "l": "log",
+    "s": "undefined true"
+   }
+  ]
+ },
+ "removed": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3: 11 of 11"
+   },
+   {
+    "l": "log",
+    "s": "4: 0 of 11"
+   },
+   {
+    "l": "log",
+    "s": "not in 4: push sort splice"
+   }
+  ]
+ },
+ "trim-null": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "\"\" true"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of undefined (reading 'trim')",
+    "line": 3
+   }
+  ]
+ },
+ "px": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 adds px to: width margin-top padding border-width left font-size letter-spacing border-radius gap"
+   },
+   {
+    "l": "log",
+    "s": "4 adds px to: width margin-top padding border-width left"
+   }
+  ]
+ },
+ "attr-boolean": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "\"checked\" if: yes"
+   },
+   {
+    "l": "log",
+    "s": "\"\" if: no"
+   },
+   {
+    "l": "log",
+    "s": "true true"
+   }
+  ]
+ },
+ "attr-false": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "<b id=\"a\" data-x=\"false\" aria-hidden=\"false\"></b>"
+   },
+   {
+    "l": "log",
+    "s": "<b id=\"b\" aria-hidden=\"false\"></b>"
+   }
+  ]
+ },
+ "toggle-class": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "\"\" \"x y\""
+   }
+  ]
+ },
+ "ajax-versions": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "3 TypeError"
+   },
+   {
+    "l": "log",
+    "s": "3 data types: script json"
+   },
+   {
+    "l": "log",
+    "s": "4 contentType is false"
+   },
+   {
+    "l": "log",
+    "s": "4 data types: json"
+   }
+  ]
+ },
+ "small-changes": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true \"1\""
+   },
+   {
+    "l": "log",
+    "s": "false \"\""
+   }
+  ]
+ },
+ "legacy": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "page is now 2 Page 2"
+   }
+  ]
+ },
+ "pairs": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "20 pairs, different: attrMissing, data"
+   },
+   {
+    "l": "log",
+    "s": "[ undefined, null ] [ 7, '7' ]"
+   }
+  ]
+ },
+ "diff-null": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "with ?. it is fine"
+   },
+   {
+    "l": "uncaught",
+    "s": "Uncaught TypeError: Cannot read properties of null (reading 'classList')",
+    "line": 3
+   }
+  ]
+ },
+ "diff-many": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "item one all | item all"
+   }
+  ]
+ },
+ "diff-delegation": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "target: i match: button"
+   },
+   {
+    "l": "log",
+    "s": "items left: 0"
+   }
+  ]
+ },
+ "bridge": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "old listener: undefined"
+   },
+   {
+    "l": "log",
+    "s": "---"
+   },
+   {
+    "l": "log",
+    "s": "old listener: 2"
+   },
+   {
+    "l": "log",
+    "s": "new listener: 2"
+   }
+  ]
+ },
+ "fetch-wrapper": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "/api/users?q=a+b"
+   },
+   {
+    "l": "log",
+    "s": "{\"name\":\"Ada\"}"
+   },
+   {
+    "l": "log",
+    "s": "/api/missing: status 404"
+   }
+  ]
+ },
+ "fade-vanilla": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "the code goes on, hidden: false"
+   },
+   {
+    "l": "log",
+    "s": "hidden: true"
+   }
+  ]
+ },
+ "storage-blocked": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "SecurityError"
+   }
+  ]
+ },
+ "memory-storage": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "5 string"
+   },
+   {
+    "l": "log",
+    "s": "null 1"
+   }
+  ]
+ },
+ "board-start": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "todo  the title is cleaned"
+   },
+   {
+    "l": "log",
+    "s": "todo  an empty title is refused"
+   },
+   {
+    "l": "log",
+    "s": "todo  it moves to Doing"
+   },
+   {
+    "l": "log",
+    "s": "todo  Doing has one task"
+   },
+   {
+    "l": "log",
+    "s": "todo  it cannot go left of To do"
+   }
+  ]
+ },
+ "board-jquery": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "added | 3:Buy milk,Write <b>tests</b>,Call Ada | 0: | 0:"
+   },
+   {
+    "l": "log",
+    "s": "moved | 1:Write <b>tests</b> | 1:Call Ada | 1:Buy milk"
+   },
+   {
+    "l": "log",
+    "s": "edited | 1:Write <b>tests</b> | 1:Call Grace | 1:Buy milk"
+   },
+   {
+    "l": "log",
+    "s": "deleted, filtered | 0: | 1:Call Grace | 0:"
+   },
+   {
+    "l": "log",
+    "s": "status: Deleted: Write <b>tests</b>"
+   }
+  ]
+ },
+ "board-vanilla": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "added | 3:Buy milk,Write <b>tests</b>,Call Ada | 0: | 0:"
+   },
+   {
+    "l": "log",
+    "s": "moved | 1:Write <b>tests</b> | 1:Call Ada | 1:Buy milk"
+   },
+   {
+    "l": "log",
+    "s": "edited | 1:Write <b>tests</b> | 1:Call Grace | 1:Buy milk"
+   },
+   {
+    "l": "log",
+    "s": "deleted, filtered | 0: | 1:Call Grace | 0:"
+   },
+   {
+    "l": "log",
+    "s": "status: Deleted: Write <b>tests</b>"
+   }
+  ]
+ },
+ "strict-null": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "undefined"
+   },
+   {
+    "l": "log",
+    "s": "null"
+   }
+  ]
+ },
+ "one-or-all": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1"
+   },
+   {
+    "l": "log",
+    "s": "1"
+   }
+  ]
+ },
+ "append-text": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "1 <i>x</i>"
+   }
+  ]
+ },
+ "attr-version": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "no"
+   },
+   {
+    "l": "log",
+    "s": "yes"
+   }
+  ]
+ },
+ "px-version": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "margin-left: 5px;"
+   }
+  ]
+ },
+ "each-parameters": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "y"
+   },
+   {
+    "l": "log",
+    "s": "y"
+   },
+   {
+    "l": "log",
+    "s": "0,1 B,B"
+   }
+  ]
+ },
+ "data-number": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "6"
+   },
+   {
+    "l": "log",
+    "s": "51"
+   }
+  ]
+ },
+ "target-closest": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "return-value": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "true"
+   },
+   {
+    "l": "log",
+    "s": "true"
+   }
+  ]
+ },
+ "extend-undefined": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10"
+   },
+   {
+    "l": "log",
+    "s": "undefined"
+   }
+  ]
+ },
+ "toggle-undefined": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "false false"
+   },
+   {
+    "l": "log",
+    "s": "0"
+   }
+  ]
+ },
+ "bubble-custom": {
+  "env": "Chrome 158.0.8127.107",
+  "lines": [
+   {
+    "l": "log",
+    "s": "10"
+   },
+   {
+    "l": "log",
+    "s": "10"
+   },
+   {
+    "l": "log",
+    "s": "21"
+   }
+  ]
+ }
+}

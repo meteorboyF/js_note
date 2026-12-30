@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { modules } from '../content/index.js';
 import { parseModule, runnables, splitPage } from '../engine/md.js';
+import { libCode } from '../engine/libs.js';
 import { KINDS, simulate } from '../engine/viz/scriptmodel.js';
 import { bitsOf, exact } from '../engine/viz/floatmodel.js';
 import { runCase } from '../engine/viz/arraymodel.js';
@@ -57,7 +58,7 @@ const slow = async (u, req, res) => {
 const srv = await serve(0, slow), chromes = await Promise.all([launchChrome(), launchChrome()]), chrome = chromes[0], harnesses = await Promise.all(['a', 'b', 'c', 'd'].map((n, i) => chromes[i % 2].page(srv.base.replace('127.0.0.1', n + '.localhost') + 'tools/harness.html'))); // own hostname each, so each gets its own process; two browsers, because one browser's main process is the limit
 try {
   await Promise.all(harnesses.map((h) => h.until('window.ready'))); let turn = 0; const harness = { eval: (x) => harnesses[turn++ % harnesses.length].eval(x) };
-  const js = (code, o = {}) => harness.eval(`js(${J(code)},${J(o)})`), page = (o) => harness.eval(`page(${J(o)})`), jq = async (lib) => (lib ? readFile(new URL(`../vendor/jquery/${lib === 'jquery3' ? 'jquery-3.8.0' : 'jquery-4.1.0'}.min.js`, import.meta.url), 'utf8') : '');
+  const js = (code, o = {}) => harness.eval(`js(${J(code)},${J(o)})`), page = (o) => harness.eval(`page(${J(o)})`), jq = (lib) => libCode(lib, (f) => readFile(new URL('../vendor/jquery/' + f, import.meta.url), 'utf8'));
   const todo = modules.filter((m) => (only.length ? only.includes(m.id) && (m.ready || draft) : m.ready)).filter((m, i) => i % shard[1] === shard[0] - 1);
   const jobs = [], pages = [], again = [], saves = []; // again: timing cases that a busy machine disturbed get one more run, alone
   for (const { id } of todo) {
@@ -78,7 +79,7 @@ try {
     });
     if (!record) ok(Object.keys(old).length === runnables(m).length, id, 'the output file has extra or missing entries');
     for (const c of m.challenges) for (const k of ['solution', 'starter']) jobs.push(async () => {
-      const w = `${id} challenge ${c.id} ${k}`, r = c.lang === 'html' ? await page({ ...splitPage(c[k]), tests: c.tests }) : await js(c[k], { tests: c.tests }), t = r.ev.find((e) => e.k === 'tests')?.results;
+      const w = `${id} challenge ${c.id} ${k}`, r = c.lang === 'html' ? await page({ ...splitPage(c[k]), lib: await jq(c.lib), tests: c.tests }) : await js(c[k], { tests: c.tests }), t = r.ev.find((e) => e.k === 'tests')?.results;
       if (k === 'solution') ok(t?.length && t.every((x) => x.pass), w, 'fails: ' + J(t?.filter((x) => !x.pass) ?? lines(r.ev))); else ok(!t || t.some((x) => !x.pass), w, 'the unfinished starter passes every test');
     });
     const extra = new URL(`./module-checks/${id}.mjs`, import.meta.url); // optional: checks that only this module needs
@@ -87,7 +88,7 @@ try {
     for (const [v, d] of Object.entries(defs)) {
       if (!['stepper', 'memory', 'expression', 'text', 'arraylab', 'float', 'scriptload'].includes(d.type)) { // tools/viz-checks/TYPE.mjs compares the view with real execution
         const own = await import(`./viz-checks/${d.type}.mjs`).catch((e) => ({ error: e })); if (own.error) { fail(`${id} visualiser ${v}`, `no check for type ${d.type}: ${own.error.message}`); continue; }
-        jobs.push(() => own.default({ id, name: v, def: d, js, page, harness, chrome, lines, J, ok: (c, msg) => ok(c, `${id} visualiser ${v}`, msg) })); continue;
+        jobs.push(() => own.default({ id, name: v, def: d, js, page, jq, harness, chrome, lines, J, ok: (c, msg) => ok(c, `${id} visualiser ${v}`, msg) })); continue;
       }
       if (['stepper', 'memory'].includes(d.type)) jobs.push(async () => {
         const w = `${id} visualiser ${v}`, tr = await js(d.code, { traced: d.type === 'memory' ? 'mem' : true }), real = await js(d.code), got = tr.ev.find((e) => e.k === 'trace').data.map((s) => s.line);
